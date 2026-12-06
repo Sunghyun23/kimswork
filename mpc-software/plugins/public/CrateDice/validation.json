@@ -29,7 +29,7 @@
   "tests": {
     "ubsan_core": 27,
     "ubsan_sampler": 808,
-    "ubsan_workspace": 15,
+    "ubsan_workspace": 21,
     "repeat_timing": 112,
     "repeat_audio_assertions": 316293,
     "repeat_audio_cases": 9,
@@ -54,5 +54,11 @@
     "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "2c525740730db4cda4f012890d6c369b6d305a2e03a2cd9796a122c43bcde9fa",
     "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "230e30462d75aea4131f32426f2a41617aa774bc55576ad8745b90fab46f5593"
   },
-  "screenshot": "design/device-0.3.1/folder-parent.png"
+  "screenshot": "design/device-0.3.1/folder-parent.png",
+  "lock_regression": {
+    "cycles": 3,
+    "result": "pass: unlock changes kick sample; relock preserves it; saved lock values agree",
+    "device": "not reproduced: screenshots show open locks but current portable kit has a single candidate for several roles; remote coordinate input unavailable",
+    "status": "awaiting owner distinction between unchanged sample and stuck cyan lock"
+  }
 }

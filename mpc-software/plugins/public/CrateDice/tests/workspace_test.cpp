@@ -11,6 +11,14 @@ int main(){auto root=crate::fs::temp_directory_path()/("crate-workspace-"+std::t
  press(crate::OpenRow0+1);press(crate::UseFolder);wait([&]{return p.getInt(crate::View)==2&&p.displayText(crate::SourceInfo).find("1 active")!=std::string::npos;},"source registered");check(true,"add source");
  press(crate::Close);press(66);wait([&]{std::vector<uint8_t>b;p.saveExtraState(b);std::istringstream in(std::string(b.begin(),b.end()));return !crate::decodeKit(in).pads[0].sample.empty();},"roll assigns samples");check(true,"roll");
  std::vector<uint8_t> before;p.saveExtraState(before);std::istringstream in(std::string(before.begin(),before.end()));auto k=crate::decodeKit(in);p.set(4,1);press(66);std::vector<uint8_t> after;p.saveExtraState(after);std::istringstream in2(std::string(after.begin(),after.end()));auto locked=crate::decodeKit(in2);check(k.pads[0].sample==locked.pads[0].sample,"locked kick preserved");
+ // An unlock must reach the randomizer as well as the saved kit state.
+ for(int cycle=0;cycle<3;++cycle){
+  p.set(4,0);press(66);
+  wait([&]{std::vector<uint8_t>b;p.saveExtraState(b);std::istringstream src(std::string(b.begin(),b.end()));auto current=crate::decodeKit(src);return !current.pads[0].locked&&current.pads[0].sample!=locked.pads[0].sample;},"unlocked kick rolls again");
+  check(true,"lock off restores sample randomization");
+  std::vector<uint8_t>b;p.saveExtraState(b);std::istringstream src(std::string(b.begin(),b.end()));locked=crate::decodeKit(src);
+  p.set(4,1);press(66);std::vector<uint8_t>c;p.saveExtraState(c);std::istringstream src2(std::string(c.begin(),c.end()));auto held=crate::decodeKit(src2);check(held.pads[0].locked&&held.pads[0].sample==locked.pads[0].sample,"relocked kick remains fixed");
+ }
  p.set(crate::Q0+1,-12);wait([&]{return std::abs(p.get(1)+12)<.01;},"Q-Link level routing");check(true,"QLink level");
  p.set(crate::QB0,7);p.set(crate::QB0+2,80);wait([&]{return p.getInt(crate::RepeatRate)==7&&p.get(crate::RepeatAccent)==80;},"Q-Link B repeat routing");check(true,"repeat bank routes to rate/accent");
  press(crate::SaveOpen);wait([&]{return p.getInt(crate::View)==5;},"save view");press(crate::NameClear);press(crate::Key0);press(crate::Key0);wait([&]{return p.displayText(crate::KitTitle)=="AA";},"repeated keyboard characters");check(true,"name AA");
