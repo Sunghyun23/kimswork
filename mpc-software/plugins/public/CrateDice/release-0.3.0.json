@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-06",
+  "version": "0.3.0",
+  "status": "published public preview",
+  "source_commit": "9c7f1e8d9ddc4c471d2bb3296328a89ade93312b",
+  "tag": "crate-dice/v0.3.0",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.3.0",
+  "asset": "crate-dice-0.3.0-mpc.zip",
+  "asset_sha256": "920d3500b4a6cc2fad1417fc1a0c78dd3092f7bd3b891048e1512228721d8a38",
+  "anonymous_download_matches": true,
+  "pages": {
+    "run_id": 47639514074,
+    "url": "https://github.com/Sunghyun23/kimswork/actions/runs/47639514074",
+    "build": "success",
+    "deploy": "success",
+    "site": "https://kimswork.app/plugins/crate-dice/",
+    "manual": "https://kimswork.app/plugins/crate-dice/manual/",
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "status": 200,
+        "bytes": 9639,
+        "sha256": "194f64fcd61ff1ada2f1d1de54cf1c276bea9b43626b26d97c98a52b71582c64"
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "status": 200,
+        "bytes": 13481,
+        "sha256": "cbac7fef5aaaf457782e5853a9ea6ad6eb187bb9056cc8f8ec4ef9be6db4d91c"
+      },
+      {
+        "path": "software/",
+        "status": 200,
+        "bytes": 7204,
+        "sha256": "839c7766eecbe9b24a228003bfd79d60ec5af807dce22be4b37ea9bd49892779"
+      },
+      {
+        "path": "software/instruments/",
+        "status": 200,
+        "bytes": 5126,
+        "sha256": "0456b68711c8036382a05f6f77c0124755db77f4a7cef6b391c4a0cde2b49991"
+      },
+      {
+        "path": "images/crate-dice-main-0.3.0.webp",
+        "status": 200,
+        "bytes": 354180,
+        "sha256": "9e1194683d5e03e36ab463c088c6470aa1b8684fa39e16fc27fbbfc4744284f8"
+      },
+      {
+        "path": "images/crate-dice-samples-0.3.0.webp",
+        "status": 200,
+        "bytes": 300742,
+        "sha256": "8ec2054ab743c990059aadaff6a4b5a90fde99e017450da90c616f61d35d0273"
+      },
+      {
+        "path": "images/crate-dice-save-0.3.0.webp",
+        "status": 200,
+        "bytes": 315786,
+        "sha256": "c4470b5768cddb249ec2182efa210abc820a4c52d317de9b7cf75e1b2c6058b2"
+      },
+      {
+        "path": "images/crate-dice-export-0.3.0.webp",
+        "status": 200,
+        "bytes": 323306,
+        "sha256": "d68bfb25294f441b05c544cc24b4796facd35f83d4352d0de635f566026858ee"
+      }
+    ]
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "installed_drive": "internal NVMe",
+    "runtime_file_sha256_matches": 338,
+    "samples_resolved_in_native_export": 14,
+    "screenshots": "design/device-0.3.0/captures.json",
+    "personal_content_preserved": true,
+    "public_sample_payloads": 0
+  },
+  "remaining_acceptance": [
+    "physical Q-Link rotation",
+    "physical held-pad Note Repeat",
+    "native MPC project recall",
+    "worst-case hardware CPU",
+    "physical performance of exported XPM"
+  ]
+}
