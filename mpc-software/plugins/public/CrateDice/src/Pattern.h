@@ -7,7 +7,7 @@
 #include "Repeat.h"
 namespace crate {
 struct PatternSettings {std::array<int,4> rules{{2,2,2,1}};int division=3;float swing=15,humanize=0,accent=100;uint32_t seed=1;};
-struct PatternHit {double beat=0;int lane=0;float velocity=0;};
+struct PatternHit {double beat=0;int lane=0;float velocity=0;int chance=100;uint16_t key=0;bool edited=false;uint8_t gridBar=0;};
 struct Pattern {std::array<PatternHit,128> hits{};int count=0;};
 inline Pattern makePattern(const PatternSettings&s){
  Pattern p;uint32_t state=s.seed?s.seed:1;auto draw=[&](){state^=state<<13;state^=state>>17;state^=state<<5;return state;};

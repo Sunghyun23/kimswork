@@ -125,3 +125,26 @@ Card locks protect each pad's rhythm from ROLL PATTERN, independently of MAIN sa
 Select a pad and choose **PAD LENGTH: 1 BAR / 2 BARS / 4 BARS** in PATTERN. Lengths belong to individual pads and are retained by Roll Pattern and project recall. A two/four-bar phrase uses deterministic bar variations; shorter lanes repeat exactly at their own period. The longest enabled, loaded, non-Off lane sets the overall cycle and MIDI export length. Disabled or missing lanes do not extend it. Four-part mode uses the first loaded matching pad for each role and its length; select that pad on MAIN to edit its length.
 
 **VIEW BAR 1–4** displays one bar at a time in the eight-block mini cards and selected-pad sixteen-step detail. It is a view control, not a regeneration or playback command; unavailable pages clamp to the last active bar. MIDI repeats short lanes through the full cycle and writes end-of-track at 3840/7680/15360 ticks (960PPQ). Existing915 parameter IDs remain unchanged;18 new parameters append to933.
+
+## 0.5.0 candidate: touch step sequencer
+
+The approved space-style concept is `design/sequencer/approved-pattern-concept.png`. PATTERN displays four lanes × sixteen touch steps, with PADS1–4/5–8/9–12/13–16 pages and per-lane1/2/4-bar dropdowns and rhythm locks. MAIN and physical MIDI pads still play drums; there is no pad-command/step-entry mode and no physical LED claim. New projects use16 PAD generation; D MORE retains legacy4 PART mode.
+
+Tap an empty cell to add a note. Tap an existing note to select it; tap the already-selected note to erase it. Amber outlines show selection; bar height shows velocity. VIEW BAR changes the editing window only. Short phrases repeat their own local bars: editing BAR3 of a1-bar lane edits its sole bar. The playback cursor is shown only on the displayed global bar. Missing/disabled/Off lanes do not sound or extend the cycle; adding a step enables that lane and selects16 PAD mode.
+
+Q-Link banks match the bottom editor:
+
+| Bank | Controls1–4 |
+|---|---|
+| A STEP | Velocity1–127, Nudge−50…+50ms, Chance0–100% in2% increments, Ratchet1/2/3/4/6/8x |
+| B GROOVE | Selected division, Swing, Accent, Humanize |
+| C LANE | Rule, selected length, Enabled, selected pad |
+| D MORE | Preview BPM,4 PART/16 PAD mode, Preview, Follow Host |
+
+Turning a control shows its edit bank. Rhythm locks preserve both generated seeds and manual steps during Roll Pattern; unlocked enabled lanes return to newly generated rhythms. Lengths and sample assignments stay intact. Global Swing/Accent/Humanize also affect edited steps, while explicit step overrides take precedence over generated events in that16th cell. STEP values are nominal before global groove. Probability is deterministic per cycle and changes between cycles; all ratchets of a cell share its probability decision.
+
+COPY captures the selected lane's visible16-cell bar (velocity/nudge/chance/ratchet), PASTE writes it to the selected lane/bar, and CLEAR BAR mutes only that lane/bar. Generated subdivisions are represented by the nearest supported ratchet count; this is a step-grid copy rather than an arbitrary-resolution event copy. EXPORT MIDI bakes one cycle's probability decisions, retains velocities and nudges, and ends short gates before the next same-note attack. MIDI goes to a file; no live MIDI output to MPC tracks.
+
+Host projects and host presets preserve edited patterns. SAVE KIT continues to save sound assignments/settings only. Existing933 parameter IDs/order remain unchanged;1180 append to2113 total, including1024 compact hidden step overrides.0=generated,1=erased,2+=packed edits. Generation and editing use preallocated separate worker/audio buffers; no audio-thread allocation or I/O. Host chunk I/O quiesces pending worker edits before snapshots/restores.
+
+Candidate status: builds and automated acceptance are recorded in validation.json. Actual0.5.0 touchscreen, physical Q-Link and audio acceptance must be recorded separately; a runtime layout composition is not a device screenshot. No new public release or website update is implied.

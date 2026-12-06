@@ -260,65 +260,64 @@ for key in ['Repeat Rate','Rate']:
  replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
 replacements.append(O(('key',H('Repeat')),('value',['Off','On'])))
 tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['928 150 338 385','14 480 250 55']),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
-# Pattern mode is a view selection only; each mode keeps its own generation state.
-patternUI=[panel('0 0 1280 628','plain'),heading('PATTERN','20 6 370 45',30),radio('4 PART',0,2,'Pattern Mode','14 58 180 40'),radio('16 PAD',1,2,'Pattern Mode','206 58 180 40'),heading('VIEW BAR','770 62 130 30',18),*[radio(str(i+1),i,4,'View Bar',f'{910+i*88} 58 78 40') for i in range(4)]]
-four=[]
-for col in range(16):
- x=204+col*64;four.append(heading(str(col+1),f'{x} 101 58 26',17))
-for lane,title in enumerate(['KICK','SNARE','HI-HAT','PERC']):
- y=134+lane*66;four.append(heading(title,f'14 {y} 176 56',23))
- for col in range(16):
-  x=204+col*64;four.append(g.entry('pattern step','Button',g.button_data(plate(58,56,'amber'),plate(58,56),1,1),f'{x} {y} 58 56','No','Show','Always',remap=[('Data',H('Pattern Cell '+str(lane*16+col)))]))
-for col in range(16):
- x=204+col*64;four.append(conditional(panel(f'{x} 401 58 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')))
-for i,key in enumerate(['Kick Rule','Snare Rule','Hat Rule','Perc Rule']):
- x=20+i*310;four.extend([heading(key.upper(),f'{x} 419 300 26',19),boundKnob(key,'Pattern Rule Q '+str(i+1),f'{x+10} 448 48 48',True),label('',f'{x+62} 446 230 46',24,H(key))])
-define('CDPatternFour',four)
-sixteen=[]
+# Soulfi-inspired step editor: four lanes, 16 native-size touch cells, independent phrase lengths.
+logo=Image.new('RGBA',(56,44));d=ImageDraw.Draw(logo);d.ellipse((13,5,43,35),outline='#c5eaf3',width=2);d.ellipse((2,16,54,29),outline='#82d7e8',width=2);d.ellipse((44,6,50,12),fill='#74f0f5');save(logo,'seq-orbit.png')
+patternUI=[panel('0 0 1280 628','plain'),img('seq-orbit.png','20 5 56 44'),heading('CRATE DICE / PATTERN','88 5 470 45',28),heading('VIEW BAR','618 8 120 36',18),label('','1060 8 202 36',18,H('Cycle Length'))]
+for i in range(4):
+ b=f'{748+i*75} 6 66 40';patternUI.extend([panel(b),heading(str(i+1),b,19)]);entry=radio(str(i+1),i,4,'View Bar',b);patternUI.append(conditional(entry,'RangedEnabling/'+str(1 if i==0 else 2 if i==1 else 4)+'/1023/1024/'+H('Cycle Length')))
+for i in range(4):patternUI.append(radio('PADS '+str(i*4+1)+' - '+str(i*4+4),i,4,'Pad Page',f'{20+i*312} 57 304 44'))
+for i in range(16):patternUI.append(heading(str(i+1),f'{274+i*61} 105 55 25',17))
+# Velocity height is data-driven, not a decorative equalizer glyph.
+strip=Image.new('RGBA',(55,54*128))
+for frame in range(128):
+ cell=Image.open(out/plate(55,54)).convert('RGBA');d=ImageDraw.Draw(cell)
+ if frame:
+  height=max(3,round(40*frame/127));d.rounded_rectangle((10,47-height,44,47),3,fill='#51dbe8');d.rounded_rectangle((1,1,53,52),5,outline='#3c9eae',width=1)
+ strip.alpha_composite(cell,(0,frame*54))
+save(strip,'seq-velocity.png')
+sel=Image.new('RGBA',(55,54));ImageDraw.Draw(sel).rounded_rectangle((1,1,53,52),5,outline='#f1bd67',width=3);save(sel,'seq-selection.png')
+def dynamicCommand(key,handle,b,size=20):
+ entry=button('',key,b);typ=next(v for k,v in next(v for k,v in entry if k=='componentData') if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');x,y,w,h=map(int,b.split());parts.insert(-1,label('',f'6 0 {w-12} {h}',size,handle,left=True));return entry
+define('CDLengthMenu',[g.entry('length choices','MenuOverlay',g.menu_overlay_data(),'0 0 1280 800','No','Show','Always')],bg='ff0c1521',hide=True)
 for row in range(4):
- for col in range(4):
-  pad=(3-row)*4+col;x=14+col*225;y=112+row*70;w=219;h=64
-  sixteen.append(g.entry('pattern pad selection','Button',g.button_data(plate(w,h,'selected'),plate(w,h),pad,16),f'{x} {y} {w} {h}','No','Show','Always',remap=[('Data','Parameter 65')]))
-  # Dynamic role filmstrip: same permanent role frame handles as MAIN.
-  strip=Image.new('RGBA',(219,26*16))
-  for role,title in enumerate(['Unknown','Kick','Snare','Clap','Snap','Closed Hat','Open Hat','Hat','Perc','Tom','Crash','Ride','FX','Texture','Sub','Loop']):
-   d=ImageDraw.Draw(strip);text=str(pad+1)+' '+title.upper();size=17
-   while typeface(size,600).getlength(text)>148:size-=1
-   d.text((9,role*26+13),text,font=typeface(size,600),fill=roleColors[role],anchor='lm')
-  save(strip,'pattern-role-'+str(pad)+'.png');sixteen.append(img('pattern-role-'+str(pad)+'.png',f'{x} {y+2} 219 26',H('Role Frame '+str(pad+1)),16))
-  for step in range(8):
-   sixteen.append(g.entry('mini step','Button',g.button_data(plate(16,12,'amber'),plate(16,12),1,1),f'{x+10+step*18} {y+39} 16 12','No','Show','Always',remap=[('Data',H('Pattern Mini '+str(pad*8+step)))]))
-  sixteen.append(g.entry('pattern enabled LED','Button',g.button_data(plate(8,8,'amber'),plate(8,8),1,1),f'{x+145} {y+27} 8 8','No','Show','Always',remap=[('Data',H('Pattern Pad On '+str(pad+1)))]))
-  glow=Image.new('RGBA',(219,64));ImageDraw.Draw(glow).rounded_rectangle((2,2,216,61),6,outline='#9cffff',width=3);save(glow,'pattern-pad-hit.png');sixteen.append(conditional(img('pattern-pad-hit.png',f'{x} {y} 219 64'),'IndexedEnabling/1/2/'+H('Pad Activity '+str(pad+1))))
-  sixteen.append(g.entry('pattern pad select hit','Button',g.button_data('hit.png','hit.png',pad,16),f'{x} {y} {w} {h}','Yes','Show','Always',remap=[('Data','Parameter 65')]))
-  sixteen.append(g.entry('pattern lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'{x+163} {y+8} 48 48','No','Show','Always',remap=[('Data',H('Pattern Pad Lock '+str(pad+1)))]))
-sixteen.extend([panel('928 112 338 274'),label('','941 123 312 42',22,H('Selected Pad')),heading('SELECTED PATTERN','941 168 312 28',18)])
-for step in range(16):
- x=941+(step%4)*80;y=203+(step//4)*44
- sixteen.append(g.entry('selected pattern step','Button',g.button_data(plate(72,38,'amber'),plate(72,38),1,1),f'{x} {y} 72 38','No','Show','Always',remap=[('Data',H('Selected Pattern Cell '+str(step)))]))
- sixteen.append(heading(str(step+1),f'{x} {y} 72 38',16))
-for i,title in enumerate(['PAD RULE','ENABLED','PATTERN LOCK','SELECT PAD']):
- x=20+i*310;sixteen.append(heading(title,f'{x} 419 300 26',19))
- if i==1:sixteen.extend([radio('OFF',0,2,'Selected Pattern On',f'{x+10} 448 134 44'),radio('ON',1,2,'Selected Pattern On',f'{x+156} 448 134 44')])
- elif i==2:sixteen.extend([radio('OPEN',0,2,'Selected Pattern Lock',f'{x+10} 448 134 44'),radio('LOCK',1,2,'Selected Pattern Lock',f'{x+156} 448 134 44')])
- else:sixteen.extend([boundKnob(title,'Pattern Rule Q '+str(i+1),f'{x+10} 448 48 48',True),label('',f'{x+62} 446 230 46',24,H('Pattern Rule Q '+str(i+1)))])
-define('CDPatternSixteen',sixteen)
-for mode,component in enumerate(['CDPatternFour','CDPatternSixteen']):patternUI.append(conditional(inst(component,'0 0 1280 628'),'IndexedEnabling/'+str(mode)+'/2/'+H('Pattern Mode')))
-for i,key in enumerate(['Pattern Division','Pattern Swing','Pattern Accent','Pattern Humanize']):
- x=20+i*310;patternUI.extend([heading('DIVISION' if i==0 else key.upper(),f'{x} 502 300 24',18),boundKnob(key,key,f'{x+10} 527 48 48',True),label('',f'{x+62} 525 230 46',23,H(key))])
-patternUI.extend([radio('FOLLOW HOST',1,1,'Follow Host','242 579 216 44'),radio('PREVIEW',1,1,'Pattern Preview','20 579 210 44'),button('EXPORT MIDI','Export MIDI','722 579 224 44'),boundKnob('BPM','Preview BPM','470 577 48 48',True),label('','524 579 150 44',22,H('Preview BPM')),label('','20 94 170 18',13,H('Status')),button('ROLL PATTERN','Roll Pattern','958 579 300 44','amber')])
-patternUI.extend([heading('PAD LENGTH','420 10 170 36',18),*[radio(str(n)+' BAR'+('S' if n>1 else ''),i,3,'Selected Length',f'{600+i*168} 6 156 44') for i,n in enumerate([1,2,4])]])
+ y=132+row*70;patternUI.append(panel(f'20 {y} 1240 66'))
+ patternUI.append(dynamicCommand('Select Lane '+str(row),H('Lane Title '+str(row)),f'24 {y} 178 24',18))
+ # A single touch opens the native choices; overlay owns input and hides guides.
+ lengthName='CDLaneLength'+str(row);children=[panel('0 0 174 42'),label('','8 0 144 42',18,H('Lane Length '+str(row)),left=True),img('caret.png','150 0 20 40')]
+ children.append(g.entry('length touch','Slider',O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','Local/2/lengthHit'+str(row))),'0 0 174 42','No','Show','Always'))
+ define(lengthName,children,[g.action('Mouse Down','Show Overlay',H('Lane Length '+str(row)),'CDLengthMenu')]);patternUI.append(inst(lengthName,f'24 {y+24} 174 42'))
+ patternUI.append(g.entry('lane lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'210 {y+9} 48 48','No','Show','Always',remap=[('Data',H('Lane Lock '+str(row)))]))
+ for col in range(16):
+  cell=row*16+col;x=274+col*61
+  children=[img('seq-velocity.png','0 0 55 54',H('Cell Level '+str(cell)),128),conditional(img('seq-selection.png','0 0 55 54'),'IndexedEnabling/1/2/'+H('Pattern Cell '+str(cell)))]
+  children.append(g.entry('step touch','Button',g.button_data('hit.png','hit.png',1,1),'0 0 55 54','No','Show','Always',remap=[('Data',H('Edit Cell '+str(cell)))]))
+  name='CDStepCell'+str(cell);define(name,children);patternUI.append(inst(name,f'{x} {y+6} 55 54'))
+for col in range(16):patternUI.append(conditional(conditional(panel(f'{274+col*61} 410 55 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')),'IndexedEnabling/1/2/'+H('Pattern Mini 127')))
+patternUI.append(label('','20 417 502 38',20,H('Edit Context'),left=True))
+for i,title in enumerate(['A STEP','B GROOVE','C LANE','D MORE']):patternUI.append(radio(title,i,4,'Edit Bank',f'{548+i*178} 417 170 40'))
+banks=[(['VELOCITY','NUDGE','CHANCE','RATCHET'],['Velocity','Nudge','Chance','Ratchet']),(['DIVISION','SWING','ACCENT','HUMANIZE'],['Pattern Division','Pattern Swing','Pattern Accent','Pattern Humanize']),(['RULE','LENGTH','ENABLED','SELECT PAD'],['Pattern Rule Q 1','Selected Length','Selected Pattern On','Selected Pad']),(['PREVIEW BPM','MODE','PREVIEW','FOLLOW HOST'],['Preview BPM','Pattern Mode','Pattern Preview','Follow Host'])]
+for bank,(titles,keys) in enumerate(banks):
+ children=[]
+ for i,(title,key) in enumerate(zip(titles,keys)):
+  x=20+i*312;children.extend([heading(title,f'{x+76} 468 218 26',18),boundKnob(title,65 if key=='Selected Pad' else key,f'{x+12} 487 48 48',True),label('',f'{x+76} 500 218 40',25,'Parameter 65' if key=='Selected Pad' else H(key))])
+ define('CDStepBank'+str(bank),children);patternUI.append(conditional(inst('CDStepBank'+str(bank),'0 0 1280 628'),'IndexedEnabling/'+str(bank)+'/4/'+H('Edit Bank')))
+patternUI.append(label('','20 548 1240 24',17,H('Status'),left=True))
+for title,key,b,kind in [('PREVIEW','Pattern Preview','20 579 166 44','dark'),('FOLLOW HOST','Follow Host','198 579 194 44','dark'),('COPY','Copy Bar','404 579 100 44','dark'),('PASTE','Paste Bar','512 579 100 44','dark'),('CLEAR BAR','Clear Bar','624 579 120 44','dark'),('EXPORT MIDI','Export MIDI','756 579 204 44','dark'),('ROLL PATTERN','Roll Pattern','972 579 286 44','amber')]:
+ if key in ('Pattern Preview','Follow Host'):patternUI.append(radio(title,1,1,key,b))
+ else:patternUI.append(button(title,key,b,kind))
 define('CDPattern',patternUI)
-patternTab=O(('version',3),('tabName','PATTERN'),('fnKeyIndex',1),('fnKeySubIndex',0),('qlinkBoundsData',['14 416 1248 80','14 499 1248 76','466 575 216 50']),('componentName','CDPattern'),('initialSize','0 0 1280 628'),('scale',1.0))
-for key in ['Kick Rule','Snare Rule','Hat Rule','Perc Rule']:replacements.append(O(('key',H(key)),('value',['Off','Sparse','Groove','Busy'])))
+patternTab=O(('version',3),('tabName','PATTERN'),('fnKeyIndex',1),('fnKeySubIndex',0),('qlinkBoundsData',['20 465 1240 80']*4),('componentName','CDPattern'),('initialSize','0 0 1280 628'),('scale',1.0))
+for key in ['Kick Rule','Snare Rule','Hat Rule','Perc Rule','Pattern Rule Q 1']:replacements.append(O(('key',H(key)),('value',['Off','Sparse','Groove','Busy'])))
 for key in ['Hat Division','Pattern Division']:replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
+for row in range(4):replacements.append(O(('key',H('Lane Length '+str(row))),('value',['1 BAR','2 BARS','4 BARS'])))
+for key,values in [('Ratchet',['1x','2x','3x','4x','6x','8x']),('Selected Length',['1 BAR','2 BARS','4 BARS']),('Pattern Mode',['4 PART','16 PAD']),('Selected Pattern On',['Off','On']),('Follow Host',['Off','On']),('Pattern Preview',['Off','On']),('Velocity',[str(i) for i in range(1,128)]),('Nudge',[str(i)+' ms' for i in range(-50,51)]),('Chance',[str(i)+'%' for i in range(101)])]:replacements.append(O(('key',H(key)),('value',values)))
 tui=O(('pageData',O(('version',1),('componentDefinitions',O(('version',2),('importFiles',[]),('localComponentDefinitions',defs))),('replacementStrings',replacements),('info',O(('version',1),('type','CompleteDescription'))),('tabs',[tab,patternTab]))))
 q={i:-1 for i in range(1,17)}
 for number,key in zip([13,9,5,1],['Sample / Item','Level','Tune','Decay']):q[number]=names[key]
 for number,key in zip([14],['Rate']):q[number]=names[key]
 qlinks=O(('version',4),('info',O(('version',1),('type','CompleteDescription'))),('Screen Mode Q-Links',O(('version',4),('map',[O(('Tab',1),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))]))),('Program Mode Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))
 patternQ={i:-1 for i in range(1,17)}
-for number,key in zip([13,9,5,1,14,10,6,2,15],['Pattern Rule Q 1','Pattern Rule Q 2','Pattern Rule Q 3','Pattern Rule Q 4','Pattern Division','Pattern Swing','Pattern Accent','Pattern Humanize','Preview BPM']):patternQ[number]=names[key]
+for number,key in zip([13,9,5,1,14,10,6,2,15,11,7,3,16,12,8,4],['Velocity','Nudge','Chance','Ratchet','Pattern Division','Pattern Swing','Pattern Accent','Pattern Humanize','Pattern Rule Q 1','Selected Length','Selected Pattern On','Selected Pad','Preview BPM','Pattern Mode','Pattern Preview','Follow Host']):patternQ[number]=65 if key=='Selected Pad' else names[key]
 page=next(v for k,v in qlinks if k=='Screen Mode Q-Links');maps=next(v for k,v in page if k=='map');maps.append(O(('Tab',2),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in patternQ.items()]))))
 (out/'TUI.json').write_text(g.dump_json(tui)+'\n');(out/'Q-Links.json').write_text(g.dump_json(qlinks)+'\n')
 print('Crate Dice MAIN, paged browsers, forms and native-size assets:',out)

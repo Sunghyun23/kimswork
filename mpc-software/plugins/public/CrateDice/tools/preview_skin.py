@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Offline layout composition from generated runtime TUI/assets, not a device capture."""
 from pathlib import Path
-import json,re
+import json,re,sys
 from PIL import Image,ImageDraw,ImageFont
-P=Path(__file__).resolve().parents[1];S=P/'skins';doc=json.loads((S/'TUI.json').read_text())['pageData'];defs={x['key']:x['value'] for x in doc['componentDefinitions']['localComponentDefinitions']};meta=json.loads((P/'build/params.json').read_text())['params'];canvas=Image.new('RGBA',(1280,628),'#171411')
+P=Path(__file__).resolve().parents[1];S=P/'skins';doc=json.loads((S/'TUI.json').read_text())['pageData'];defs={x['key']:x['value'] for x in doc['componentDefinitions']['localComponentDefinitions']};paramFile=Path(sys.argv[sys.argv.index('--params')+1]) if '--params' in sys.argv else P/'build/params.json';meta=json.loads(paramFile.read_text())['params'];canvas=Image.new('RGBA',(1280,628),'#171411')
 def value(h):
  if h.startswith('Parameter '):return meta[int(h.split()[1])]['default']
  return 0
@@ -35,4 +35,4 @@ def render(entries,ox=0,oy=0,binding='Parameter 0'):
    style=data['textStyle'];text=data.get('text','')
    if data['type']=='Value' and handle.startswith('Parameter '):text=meta[int(handle.split()[1])]['display']+suffix
    font=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial.ttf',max(10,int(style['font']['height']*.85)));d=ImageDraw.Draw(canvas);left='left' in style['justification'];d.text((x if left else x+w/2,y+h/2),text,font=font,fill='#'+style['colour'][-6:],anchor='lm' if left else 'mm')
-render(defs['CDRoot']['componentsData']);target=P/'build/qa';target.mkdir(exist_ok=True);canvas.convert('RGB').save(target/'main-runtime-composition.png');print(target/'main-runtime-composition.png')
+pattern='--pattern' in sys.argv;render(defs['CDPattern' if pattern else 'CDRoot']['componentsData']);target=P/'build/qa';target.mkdir(exist_ok=True);canvas.convert('RGB').save(target/('pattern-runtime-composition.png' if pattern else 'main-runtime-composition.png'));print(target/('pattern-runtime-composition.png' if pattern else 'main-runtime-composition.png'))

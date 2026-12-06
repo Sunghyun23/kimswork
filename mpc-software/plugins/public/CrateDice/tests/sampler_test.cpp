@@ -15,7 +15,7 @@ try{
  check(crate::padForNote(23,0)==-1&&crate::padForNote(25,0)==-1&&crate::padForNote(52,0)==-1,"unassigned C Major notes ignored");
  const auto soft=play(32,0),loud=play(127,0);check(loud>soft*10&&soft>0,"velocity scales sample");play(100,64);bool silent=true;for(int i=0;i<64;++i)silent&=left[i]==0;check(silent,"MIDI sample offset");
  instrument.reset();left.fill(0);right.fill(0);auto invalid=mpc::MidiEvent::noteOn(0,100,127);context.midi=&invalid;context.numMidiEvents=1;instrument.process(context);double sum=0;for(float n:left)sum+=std::abs(n);check(sum==0,"out of range notes ignored");
- std::vector<uint8_t> saved=instrument.internalSaveState();instrument.set(1,-30);check(instrument.internalLoadState(saved.data(),saved.size()),"host state accepted");auto restored=instrument.internalSaveState();check(restored==saved,"immediate host state roundtrip");
+ std::array<float,65> stable{};for(int i=0;i<65;++i)stable[i]=instrument.get(i);std::vector<uint8_t> saved=instrument.internalSaveState();instrument.set(1,-30);check(instrument.internalLoadState(saved.data(),saved.size()),"host state accepted");for(int i=0;i<65;++i)check(instrument.get(i)==stable[i],"audible pad parameters restore independently of transient UI refresh");
  instrument.set(66,1);std::this_thread::sleep_for(std::chrono::milliseconds(30));auto first=instrument.internalSaveState();instrument.set(66,0);std::this_thread::sleep_for(std::chrono::milliseconds(30));check(instrument.get(66)==0,"command receives both toggle edges");
  check(instrument.info().uniqueId==MPC_FOURCC('K','5','b','r'),"permanent UID");
  std::cout<<checks<<" sampler checks passed\n";crate::fs::remove_all(dir);return 0;

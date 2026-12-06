@@ -5,8 +5,9 @@
 namespace crate {
 struct PadPatternSetting {bool enabled=false,locked=false;int rule=2,division=3;uint32_t seed=1;int bars=1;};
 struct PerformancePattern {std::array<PatternHit,8192> hits{};int count=0;int bars=1;};
-inline PerformancePattern makeOneBarPadPattern(const PatternSettings&global,const std::array<PadPatternSetting,16>&settings,const std::array<Role,16>&roles,uint16_t available,bool sixteen){
- PerformancePattern out;
+struct OneBarPerformancePattern {std::array<PatternHit,2048> hits{};int count=0;};
+inline OneBarPerformancePattern makeOneBarPadPattern(const PatternSettings&global,const std::array<PadPatternSetting,16>&settings,const std::array<Role,16>&roles,uint16_t available,bool sixteen){
+ OneBarPerformancePattern out;
  auto append=[&](double beat,int pad,float velocity){if(out.count<int(out.hits.size()))out.hits[size_t(out.count++)]={beat,pad,velocity};};
  if(!sixteen){auto four=makePattern(global);std::array<int,4>pads{{-1,-1,-1,-1}};for(int i=0;i<16;++i){auto r=roles[i];int group=r==Role::Kick?0:r==Role::Snare?1:(r==Role::ClosedHat||r==Role::Hat)?2:r==Role::Perc?3:-1;if(group>=0&&pads[size_t(group)]<0&&(available&(1u<<i)))pads[size_t(group)]=i;}for(int i=0;i<four.count;++i){auto&h=four.hits[i];int pad=pads[size_t(h.lane)];if(pad>=0)append(h.beat,pad,h.velocity);}return out;}
  for(int pad=0;pad<16;++pad){const auto&setting=settings[size_t(pad)];auto role=roles[size_t(pad)];if(!setting.enabled||setting.rule==0||!(available&(1u<<pad))||role==Role::Loop)continue;
@@ -29,8 +30,8 @@ inline PerformancePattern makeOneBarPadPattern(const PatternSettings&global,cons
  std::sort(out.hits.begin(),out.hits.begin()+out.count,[](auto&a,auto&b){return a.beat<b.beat;});return out;
 }
 // Repeat each lane at its own length, extending short lanes to the longest active lane.
-inline PerformancePattern makePadPattern(const PatternSettings&global,const std::array<PadPatternSetting,16>&settings,const std::array<Role,16>&roles,uint16_t available,bool sixteen){
- PerformancePattern out;
+inline void makePadPatternInto(PerformancePattern&out,const PatternSettings&global,const std::array<PadPatternSetting,16>&settings,const std::array<Role,16>&roles,uint16_t available,bool sixteen){
+ out.count=0;out.bars=1;
  std::array<int,16> lengths{};std::array<bool,16> enabled{};
  std::array<bool,4> found{};
  for(int pad=0;pad<16;++pad){auto r=roles[pad];int group=r==Role::Kick?0:r==Role::Snare?1:(r==Role::ClosedHat||r==Role::Hat)?2:r==Role::Perc?3:-1;
@@ -44,6 +45,7 @@ inline PerformancePattern makePadPattern(const PatternSettings&global,const std:
   if(sixteen){auto phrase=makeOneBarPadPattern(global,local,roles,available,true);for(int i=0;i<phrase.count;++i){auto h=phrase.hits[i];h.beat+=bar*4.;if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}
   else {for(int pad=0;pad<16;++pad)if(enabled[pad]){auto g=global;if(bar%lengths[pad])g.seed+=uint32_t(bar%lengths[pad])*104729u;auto phrase=makeOneBarPadPattern(g,local,roles,available,false);for(int i=0;i<phrase.count;++i)if(phrase.hits[i].lane==pad){auto h=phrase.hits[i];h.beat+=bar*4.;if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}}
  }
- std::sort(out.hits.begin(),out.hits.begin()+out.count,[](auto&a,auto&b){return a.beat<b.beat;});return out;
+ std::sort(out.hits.begin(),out.hits.begin()+out.count,[](auto&a,auto&b){return a.beat<b.beat;});return;
 }
+inline PerformancePattern makePadPattern(const PatternSettings&g,const std::array<PadPatternSetting,16>&s,const std::array<Role,16>&r,uint16_t a,bool sixteen){PerformancePattern out;makePadPatternInto(out,g,s,r,a,sixteen);return out;}
 } // namespace crate

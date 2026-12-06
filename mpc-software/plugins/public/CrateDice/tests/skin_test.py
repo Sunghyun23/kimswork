@@ -23,7 +23,7 @@ q=json.loads((s/'Q-Links.json').read_text());mapping=q['Screen Mode Q-Links']['m
 assert [mapping[f'Q-Link {i}'] for i in (14,10,6,2)]==[504,-1,-1,-1]
 assert all(v==-1 for k,v in mapping.items() if int(k.split()[-1]) not in (13,9,5,1,14))
 knobs=[value for key,value in defs.items() if key.startswith('CDKnob')]
-assert len(knobs)==15
+assert len(knobs)==20
 assert all('Q-Link' in json.dumps(value) for value in knobs), 'Touch must select its own mapped Q-Link bank'
 print('Skin assets, 16 independent48px locks, overlays and Q-Link routing passed')
 
@@ -36,5 +36,7 @@ assert [t["tabName"] for t in doc["tabs"]]==["MAIN","PATTERN"]
 assert len([e for e in main if e["componentData"].get("data",{}).get("image")=="pad-hit.png"])==16
 assert len(q["Screen Mode Q-Links"]["map"])==2
 
-sixteen=defs["CDPatternSixteen"]["componentsData"]
-assert len([e for e in sixteen if e["componentData"].get("data",{}).get("onImage")=="lock-on.png"])==16
+sequence=defs["CDPattern"]["componentsData"]
+assert len([e for e in sequence if e["componentData"].get("data",{}).get("onImage")=="lock-on.png"])==4
+assert len([name for name in defs if name.startswith("CDStepCell")])==64
+assert defs["CDLengthMenu"]["hideQLinkBounds"] is True
