@@ -4,7 +4,7 @@ A folder-based drum-kit sampler and randomizer for MPC standalone. Manufacturer 
 
 ## Current device candidate
 
-0.3.2 keeps the registered randomization library when loading a named kit, including source ON/OFF states. Collected WAVs remain playback dependencies; stale per-pad source restrictions fall back to all active sources. Only an empty library bootstraps from the loaded kit's sources. Full host project recall still restores its saved library. 0.3.1 also corrected Notes / C Major A1 to MIDI24 and added the header UP FOLDER button. The public download remains0.3.0; current candidate acceptance is in validation.json.
+0.4.0 adds per-pad Repeat settings, MIDI-driven pad-hit highlights and an independent PATTERN tab. 0.3.2 keeps the registered randomization library when loading a named kit, including source ON/OFF states. Collected WAVs remain playback dependencies; stale per-pad source restrictions fall back to all active sources. Only an empty library bootstraps from the loaded kit's sources. Full host project recall still restores its saved library. 0.3.1 also corrected Notes / C Major A1 to MIDI24 and added the header UP FOLDER button. The public download remains0.3.0; current candidate acceptance is in validation.json.
 
 ## Interface and workflow
 
@@ -13,19 +13,31 @@ The current design is a clean midnight-navy space theme with restrained cyan con
 1. **+ FOLDER** opens the storage browser. Open a drive, navigate to a sample folder, then choose **USE THIS FOLDER**. Use the header’s **UP FOLDER** to go to the parent directory. Discovery includes subfolders. Add up to32 roots; **LIBRARY** enables, disables, removes or rescans them. Original files are never modified.
 2. **ROLL KIT** changes samples for unlocked pads using role and enabled-source restrictions. No available candidate leaves the old assignment in place. Percussion avoids duplicates when possible. Level, Tune and Decay remain unchanged. Large independent lock buttons protect sample assignments; manual selection remains available.
 3. Touch a pad to select it. Use the right-hand sample arrows or **CHOOSE SAMPLE**, **SOURCE** and **ROLE**. **PLAY** auditions the selected pad. Sample/role/source lists open a left sidebar while preserving the main page underneath.
-4. MAIN Q-Link A: **Sample → Level → Tune → Decay**. Q-Link B: **Rate → Swing → Accent → Humanize**. The first control moves the cursor in lists. Other list controls are inactive, protecting the underlying sound. Save/export forms use the first two controls for name position and character.
+4. MAIN Q-Link A: **Sample → Level → Tune → Decay**. Q-Link B: **selected-pad Repeat Rate**. The first control moves the cursor in lists. Other list controls are inactive, protecting the underlying sound. Save/export forms use the first two controls for name position and character.
 5. **SAVE KIT** saves a named `.cdkit`, optionally with its WAV dependencies. **LOAD KIT** recalls it while keeping an existing library and its source ON/OFF states. Saving an existing name requires a second confirmation press; **SAVE AS NEW** chooses an unused name. Portable-kit replacement preserves the previous directory under `Content/Kits/.History/`.
 6. **EXPORT XPM** creates a new folder containing a native drum-program `.xpm` and its used PCM24 WAV files. Choose a destination folder or use `Content/Exports/`. Export never overwrites an existing folder. Decay is printed into the WAVs; Level, Tune and choke groups remain native program settings.
 
-The plugin opens MAIN after custom-state restoration. Explicit kit files contain playback settings and source roots, not browser cursors or open dialogs. Older version1 `.cdkit` files remain readable; new files use version2 with source roots. Portable kits use relative sample paths. Moving a reference-only kit does not move its source samples.
+The plugin opens MAIN after custom-state restoration. Explicit kit files contain playback settings and source roots, not browser cursors or open dialogs. Older version1 `.cdkit` files remain readable; new files use version3 with source roots and per-pad Repeat settings. Portable kits use relative sample paths. Moving a reference-only kit does not move its source samples.
 
 ## Note Repeat
 
-Switch **REPEAT** on, then hold a physical MIDI pad. The first hit plays immediately; subsequent hits follow host BPM. Releasing the note stops future hits while the final one-shot tail may finish. The switch alone does not start playback. PLAY remains a one-shot audition.
+Select a pad, switch its **REPEAT** on, then hold that physical MIDI pad. Each of the16 pads independently stores On/Off and Rate. The settings row and Q-Link B edit the selected pad; other pads are unchanged. The first hit plays immediately; subsequent hits follow host BPM. Releasing the note stops future hits while the final one-shot tail may finish. The switch alone does not start playback. PLAY remains a one-shot audition.
 
-Rate offers15 choices:1/4,1/8,1/16,1/32,1/64, each straight, T(triplet) or DOT(dotted). Default1/16. Swing delays alternating hits while preserving each pair's length; Accent introduces a strong/weak/medium/weak velocity cycle. Humanize adds bounded timing/velocity variation without accumulating timing drift. Initial strike velocity is retained. Q-Link B modifies these settings; B is inactive in browsers/forms. Global Repeat settings are host-project parameters, not part of `.cdkit` or XPM sound-kit exports. No generated MIDI output to MPC tracks is claimed.
+Rate offers15 choices:1/4,1/8,1/16,1/32,1/64, each straight, T(triplet) or DOT(dotted). Default1/16. Initial strike velocity is retained. Swing, Accent and Humanize belong to the PATTERN tab, not pad Repeat. Q-Link B edits the selected pad's Repeat Rate; B is inactive in browsers/forms. Repeat settings are saved in host projects and named `.cdkit` files. XPM exports remain one-shot sound kits; repeat playback is not printed as MIDI. No generated MIDI output to MPC tracks is claimed.
 
 Layout/bank changes, reset and CC120/123 clear held repeats. An enabled switch recalled from a project stays silent until a new note is received. Core repeat timing and audio are tested locally. Remote touchscreen settings and actual audition audio are verified on MPC XL; physical repeat and Q-Link rotation remain pending.
+
+## Pattern tab (0.4.0 candidate)
+
+A separate bottom **PATTERN** tab plays the current kit. **ROLL PATTERN** creates a new one-bar phrase, preserving sample assignments and pad Repeat settings; **ROLL KIT** on MAIN changes unlocked samples without regenerating the phrase. Kick avoids the snare backbeats, snare retains beats2/4, hats use strong/weak/medium/weak accents, and percussion supports the groove. Generation principles and the count-in guard are adapted from this repository's MIT Groove Dice implementation; this is not an imported MIDI library.
+
+Q-Link A edits Kick/Snare/Hat/Perc rules (Off/Sparse/Groove/Busy). Q-Link B edits Hat Division, Swing, Accent and Humanize. Q-Link C1 edits Preview BPM. All15 straight/T/DOT divisions are available. The16-step overview shows generated hits; triplet/substep hits are grouped in their containing16th cell. It is a read-only overview, not a step editor. Rule/division edits apply without pressing Dice. Current role assignments choose the first available loaded Kick/Snare/Closed Hat(or generic Hat)/Perc pad; missing roles remain silent.
+
+**PREVIEW** plays independently at Preview BPM. **FOLLOW HOST** takes priority and follows valid MPC musical transport/BPM; stopping the host stops new pattern hits. The Groove Dice count-in guard is reused, but Crate Dice physical record/count-in acceptance is separate from automated tests. **EXPORT MIDI** writes a type0 `.mid` to the plugin's `Content/Exports` folder, with960PPQ, one4/4 bar, tempo, note lengths, velocities, swing and humanize offsets. It uses the current C Major/Chromatic pad mapping; load the MIDI onto the Crate Dice track in MPC. Files get a unique suffix rather than being overwritten. This is file export, not live MIDI routing. Pattern Seed/rules are host-project parameters; named sound kits do not replace them. No MIDI output/recording into MPC sequencer notes is supported by the SDK.
+
+Humanize uses a fixed bounded variation per generated phrase, so subsequent loop repetitions remain stable.
+
+MAIN pad outlines flash for approximately120ms on incoming MIDI hits, repeated hits, generated pattern hits and auditions. This is a software screen indicator, not physical-pad LED control.
 
 ## Pad layout and classification
 

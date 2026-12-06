@@ -18,3 +18,7 @@ subprocess.run([str(out/"repeat_test")],check=True)
 
 subprocess.run(["clang++","-std=c++17","-O1","-g","-Wall","-Wextra","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests/repeat_sampler_test.cpp"),"-o",str(out/"repeat_sampler_test")],check=True)
 subprocess.run([str(out/"repeat_sampler_test")],check=True)
+subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=undefined',str(p/'tests/pattern_test.cpp'),'-o',str(out/'pattern_test')],check=True)
+subprocess.run([str(out/'pattern_test')],check=True)
+subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=undefined',str(p/'tests/midi_test.cpp'),'-o',str(out/'midi_test')],check=True)
+subprocess.run([str(out/'midi_test')],check=True)

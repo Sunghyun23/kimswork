@@ -7,4 +7,5 @@ inline constexpr int padForNote(int note,int layout){
     for(int pad=0;pad<16;++pad)if(notes[pad]==note)return pad;
     return -1;
 }
+inline constexpr int noteForPad(int pad,int layout){if(pad<0||pad>=16)return -1;for(int note=0;note<128;++note)if(padForNote(note,layout)==pad)return note;return -1;}
 }

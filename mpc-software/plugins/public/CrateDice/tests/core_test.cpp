@@ -33,6 +33,7 @@ int main(int argc,char**argv){int count=0;auto check=[&](bool value,const char*m
  auto failKit=portable;rejected=false;try{crate::collectKit(failKit,dir/"Failed");}catch(...){rejected=true;}check(rejected&&!crate::fs::exists(dir/"Failed")&&!crate::fs::exists(dir/"Failed.writing"),"failed collect cleans up");
  rejected=false;try{crate::collectKit(moved,dir/"Portable");}catch(...){rejected=true;}check(rejected,"no overwrite portable folder");
  std::ostringstream encoded;crate::encodeKit(moved,encoded);std::istringstream decoded(encoded.str());check(crate::decodeKit(decoded).pads[0].sample==moved.pads[0].sample,"memory state roundtrip");
+ auto repeatKit=crate::emptyKit();repeatKit.pads[0].repeat=true;repeatKit.pads[0].repeatRate=7;std::ostringstream v3;crate::encodeKit(repeatKit,v3);std::istringstream read3(v3.str());auto round3=crate::decodeKit(read3);check(round3.pads[0].repeat&&round3.pads[0].repeatRate==7&&!round3.pads[1].repeat,"per-pad repeat kit v3");auto legacy=v3.str();legacy.replace(legacy.find("KIT 3"),5,"KIT 2");legacy=legacy.substr(0,legacy.find("REPEAT\n"));std::istringstream read2(legacy);check(!crate::decodeKit(read2).pads[0].repeat,"legacy v2 kit defaults repeat off");
  auto limited=crate::scan({{dir/"Portable",true}},0);check(limited.truncated,"bounded scan");
  std::cout<<count<<" checks passed\n";crate::fs::remove_all(dir);return 0;
  }catch(const std::exception&e){std::cerr<<e.what()<<'\n';crate::fs::remove_all(dir);return 1;}}

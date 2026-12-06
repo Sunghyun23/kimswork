@@ -103,3 +103,11 @@ Exporting does not give you redistribution rights to commercial source samples. 
 Physical Q-Link rotation, physical held-pad Repeat, native MPC project recall, physical performance of the exported XPM and worst-case hardware CPU are not certified by those checks. The first release remains a public preview. No commercial samples, personal kit manifests or device credentials are bundled.
 
 WAV playback supports mono/stereo files, 8–192 kHz, at most 16 MiB and 16 seconds per file, with a 128 MiB decoded kit budget. Missing/unsupported files can leave pads unavailable. UI and file work runs on a worker; audio callbacks perform no file access, allocation or locks.
+
+## 0.4.0 candidate: pad repeat and pattern player
+
+Select a pad on MAIN and enable its REPEAT, then hold that physical pad. Repeat rate is independent per pad, edited with MAIN Q-Link B1. Incoming MIDI and sounding pad hits flash their screen outlines.
+
+PATTERN is a separate bottom tab. Its generator borrows Groove Dice's musical kick motifs, snare beats2/4, hat accents and supporting percussion. It plays the current loaded kit. Q-Link A adjusts the four part rules; B adjusts Hat Division/Swing/Accent/Humanize; C1 adjusts Preview BPM. PREVIEW uses the local tempo; FOLLOW HOST takes priority and follows MPC. ROLL PATTERN regenerates rhythm only, while MAIN ROLL KIT replaces unlocked samples only.
+
+EXPORT MIDI writes a one-bar type0 MIDI file to `Content/Exports`, preserving pad note mapping, velocities and groove timing. Import it into an MPC sequence track using Crate Dice. Existing exports are retained with unique names. XPM remains the sound-kit export; MIDI is the separate performance export. This candidate is not yet a public release; physical held-pad/Q-Link/record-count-in acceptance is listed separately from automated tests.

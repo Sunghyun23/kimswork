@@ -20,7 +20,7 @@ int main(){auto root=crate::fs::temp_directory_path()/("crate-workspace-"+std::t
   p.set(4,1);press(66);std::vector<uint8_t>c;p.saveExtraState(c);std::istringstream src2(std::string(c.begin(),c.end()));auto held=crate::decodeKit(src2);check(held.pads[0].locked&&held.pads[0].sample==locked.pads[0].sample,"relocked kick remains fixed");
  }
  p.set(crate::Q0+1,-12);wait([&]{return std::abs(p.get(1)+12)<.01;},"Q-Link level routing");check(true,"QLink level");
- p.set(crate::QB0,7);p.set(crate::QB0+2,80);wait([&]{return p.getInt(crate::RepeatRate)==7&&p.get(crate::RepeatAccent)==80;},"Q-Link B repeat routing");check(true,"repeat bank routes to rate/accent");
+ p.set(crate::QB0,7);p.set(crate::QB0+2,80);wait([&]{return p.getInt(crate::RepeatRate)==7&&p.get(crate::RepeatAccent)==25;},"Q-Link B repeat routing");check(true,"repeat rate routes to selected pad; groove controls inactive");
  press(crate::SaveOpen);wait([&]{return p.getInt(crate::View)==5;},"save view");press(crate::NameClear);press(crate::Key0);press(crate::Key0);wait([&]{return p.displayText(crate::KitTitle)=="AA";},"repeated keyboard characters");check(true,"name AA");
  p.set(crate::IncludeSamples,1);press(crate::SaveNow);wait([&]{return crate::fs::exists(root/"Plugin/Content/Kits/AA/Kit.cdkit");},"portable save");check(p.getInt(crate::View)==0,"save returns main");
  press(crate::SaveOpen);press(crate::SaveNow);check(p.getInt(crate::View)==5,"overwrite requires second save");press(crate::SaveNow);wait([&]{return p.getInt(crate::View)==0;},"portable overwrite");check(crate::fs::exists(root/"Plugin/Content/Kits/.History/AA/Kit.cdkit"),"previous portable kit preserved");
