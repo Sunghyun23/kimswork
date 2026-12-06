@@ -21,6 +21,12 @@ int main(int argc,char**argv){int count=0;auto check=[&](bool value,const char*m
  std::set<crate::fs::path> perc;for(int i=8;i<12;++i)perc.insert(k.pads[i].sample);check(perc.size()==4,"distinct perc");check(k.pads[1].sample.empty(),"no pool preserves empty");
  for(auto&pad:k.pads)pad.locked=true;auto report=crate::roll(k,c,100);check(report.changed==0&&report.locked==16,"all locked");
  for(auto&pad:k.pads)pad.locked=false;k.pads[0].source=dir/"other";auto sample=k.pads[0].sample;crate::roll(k,c,5);check(k.pads[0].sample==sample,"source restriction");
+ // Individual sound Dice changes one sample and keeps every other setting/lock.
+ for(auto&pad:k.pads)pad.locked=false;k.pads[0].source=dir;k.pads[0].sample=c.samples[0].path;auto isolatedBefore=k;
+ auto one=crate::rollPad(k,c,99,0);check(one.changed==1&&k.pads[0].sample!=isolatedBefore.pads[0].sample,"individual kick chooses a different candidate");
+ for(int pad=1;pad<16;++pad)check(k.pads[pad].sample==isolatedBefore.pads[pad].sample&&k.pads[pad].locked==isolatedBefore.pads[pad].locked,"individual sound Dice preserves other pads");
+ check(k.pads[0].tune==-5&&k.pads[0].decay==250,"individual sound Dice preserves tune and decay");k.pads[0].locked=true;auto heldSample=k.pads[0].sample;check(crate::rollPad(k,c,100,0).locked==1&&k.pads[0].sample==heldSample,"individual sound lock enforced");k.pads[0].locked=false;
+ auto percBefore=k;crate::rollPad(k,c,101,8);for(int pad=9;pad<12;++pad)check(k.pads[8].sample!=k.pads[pad].sample&&k.pads[pad].sample==percBefore.pads[pad].sample,"individual percussion avoids occupied samples without moving them");
  k.name="Quote \" / Unicode kit";crate::saveKit(k,dir/"test.cdkit");auto loaded=crate::loadKit(dir/"test.cdkit");check(loaded.name==k.name&&loaded.pads[0].sample==k.pads[0].sample&&loaded.pads[0].tune==-5,"kit roundtrip");
  bool rejected=false;try{crate::saveKit(k,dir/"test.cdkit");}catch(...){rejected=true;}check(rejected,"no implicit overwrite");
  auto bad=k;bad.pads[1].decay=std::numeric_limits<float>::quiet_NaN();rejected=false;try{crate::saveKit(bad,dir/"bad.cdkit");}catch(...){rejected=true;}check(rejected,"reject NaN");check(!crate::fs::exists(dir/"bad.cdkit"),"no bad final file");

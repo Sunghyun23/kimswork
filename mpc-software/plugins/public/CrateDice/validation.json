@@ -1,33 +1,33 @@
 {
   "date": "2026-12-07",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "status": "local candidate installed and remotely checked; not published",
   "previous_release_evidence": "release-0.3.0.json",
   "identity": {
     "vendor": "kim",
     "uid": "K5br",
-    "parameters": 2164,
-    "compatibility": "first2148 IDs/order unchanged;16 appended locked-window masks"
+    "parameters": 2212,
+    "compatibility": "first2164 IDs/order unchanged;32 individual commands and16 legacy-mode seed overrides appended"
   },
   "changes": [
-    "Preallocated scratch fixes reproduced32KiB native render-stack termination; cache audio and worker patterns",
-    "Incoming MIDI selects lane/page without drawing; host idle subscription delivers UI notifications",
-    "Same-pad hits skip full refresh; same-page selection uses focused controls/captions",
-    "Random active primary Kick/Snare + one timekeeper +0\u20132weighted accents; locked settings/windows remain",
-    "Grid-aware collision ownership; all unlocked manual lanes regenerate; sound-kit Dice independent",
-    "Canonical duplicate initialization suppression prevents first-kick assignment and audition; explicit preview retained"
+    "16 individual sample Dice on MAIN; source/role restrictions and percussion deduplication retained",
+    "16 individual rhythm Dice across four PATTERN pages; target edits cleared across its1/2/4bar phrase",
+    "Independent sample/rhythm locks disable the corresponding Dice; engine also rejects locked commands",
+    "Individual rhythm Dice preserves Enabled, Division, Density, Roll Amount, Length, all other lanes and kit",
+    "4PART individual seed override preserves other lanes; global4PART Dice clears unlocked overrides",
+    "Existing full Roll Kit/Roll Pattern and all Q-Link mappings retained"
   ],
   "tests": {
-    "ubsan_core": 29,
+    "ubsan_core": 50,
     "ubsan_sampler": 872,
-    "ubsan_workspace": 1264,
+    "ubsan_workspace": 1318,
     "repeat_timing": 112,
     "repeat_audio_assertions": 316303,
     "legacy_pattern_checks": 1885958,
     "midi_export_checks": 5843,
     "sixteen_pad_checks": 58939,
     "step_editor_checks": 1283472,
-    "random_rhythm_checks": 11107,
+    "random_rhythm_checks": 11125,
     "manual_density_checks": 984,
     "startup_silence_checks": 1412,
     "startup_negative_control": "Without duplicate suppression the same test fails: host replay silently assigns first kick",
@@ -48,37 +48,28 @@
     },
     "builds": "native/arm32/arm64 pass",
     "sdk_validator": "0 errors,0 warnings",
-    "skin_contract": "pass;64cells,16page-specific direct lane selectors,20knobs,4banks",
-    "host_simulator": "18PASS,1WARN,0FAIL;32frame/30second procedural-sample fixture; all2164 parameters restore; known extra-kit re-save normalization warning"
+    "skin_contract": "PASS:32 individual commands each bound exactly once;32 disabled hit surfaces; page+lock conditions;40px Dice,48px locks;64touch cells;Q-Link routing unchanged",
+    "host_simulator": "18PASS,1WARN,0FAIL;32frame/30second procedural fixture;2212 params restore; known extra-kit re-save normalization warning"
   },
   "device": {
     "model": "MPC XL",
     "os": "3.10.1.12",
     "drive": "internal /nvme",
-    "installed_files_sha256_exact": 501,
+    "installed_files_sha256_exact": 504,
     "personal_content_files_preserved": 69,
     "sd_access": "none",
-    "reload": "header plugin picker <none> then Crate Dice, successful without app restart; Ready/No sample assigned and85%hat default prove current build",
-    "startup_audio": {
-      "source": "actual Remote Screen USB-audio recording of unload/load",
-      "duration_seconds": 50.26,
-      "sample_rate": 44100,
-      "channels": 2,
-      "format": "PCM16",
-      "samples_per_channel": 2216192,
-      "peak": "exact zero / -inf dBFS",
-      "rms": "exact zero / -inf dBFS"
-    },
-    "random_instrumentation": "0.5.6 broad stage:7\u21929\u21927\u21924active, locked Perc note unchanged and Roll Kit preserved pattern. Final0.5.7:5\u21925\u21923active with primary anchors and one timekeeper; live Dice/Preview stable",
-    "selection": "MAIN pads2/3/13 details and PATTERN titles3/12 remote-tested in prior stage; current title3 and current controls verified; owner physical input153+events confirms correct mapping and functional UI after NeedIdle fix",
+    "reload": "Existing QA Crate Dice track unloaded/reloaded through header; new individual buttons and Pad1 sample/rhythm changed status confirm0.5.8; other Fabric XL track preserved",
     "physical_qlink": "not physically rotated in this task; mappings/proxies tested",
-    "diagnostic_capture": "QA marker and trace absent in final readback",
-    "screenshot": "design/device-0.5.7/pattern.png",
-    "limit": "No reproduced Internal Error during remote checks; exact original hardware crash cause not proven; end-to-end physical UI latency not measured"
+    "limit": "Remote touch acceptance completed; physical Q-Link unchanged and not rotated; this task did not repeat startup audio measurement (0.5.7 evidence preserved separately)",
+    "individual_dice": "MAIN Pad1 sample changed wet14 to wet18, other15 assignments unchanged visually; sample lock disabled Dice and held assignment. PATTERN Kick changed steps while Snare stayed; rhythm lock held Kick; Snare independent command and pages5-8/9-12/13-16 correctly target6/11/16; disabled lanes stayedOFF",
+    "screenshots": [
+      "design/device-0.5.8/main.png",
+      "design/device-0.5.8/pattern.png"
+    ]
   },
   "binary_sha256": {
-    "native/crate-dice.dylib": "1e1b6e21ff5b518bb96cacd67c8a029e5bf1d66270c838b7eeb321cc43281313",
-    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "f69d0e996b46b1a9070f2ac879e2a44623ad1fd81684a66f4bedc8eb22c57d39",
-    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "cd7199feef1525d0eafa1644573a7ae43d6c1774d69ea8e2eb2d78feb8462959"
+    "native/crate-dice.dylib": "1301670978a262aaf2b8623804457fc5884e659fddb9641c55918a383ef5445b",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "d29159ea60e47ee1881a41f19294e65223b6c8cd636ef0befbf10e4f0956502a",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "7c835e8733b5dbd7e47a7be2904f090c9c7be79cf6837ef8b15d5983d94e073b"
   }
 }

@@ -3,14 +3,14 @@
 #include "Core.h"
 #include "Pattern.h"
 namespace crate {
-struct PadPatternSetting {bool enabled=false,locked=false;int rule=2,division=3;uint32_t seed=1;int bars=1;int density=60,roll=20;uint16_t ownerMask=0;};
+struct PadPatternSetting {bool enabled=false,locked=false;int rule=2,division=3;uint32_t seed=1;int bars=1;int density=60,roll=20;uint16_t ownerMask=0;bool ownSeed=false;};
 struct PerformancePattern {std::array<PatternHit,8192> hits{};int count=0;int bars=1;};
 struct OneBarPerformancePattern {std::array<PatternHit,2048> hits{};int count=0;std::array<uint16_t,16> ownerMasks{};};
 inline uint32_t patternDraw(uint32_t&state){if(!state)state=1;state^=state<<13;state^=state>>17;state^=state<<5;return state;}
 inline bool rhythmAnchor(Role role){return role==Role::Kick||role==Role::Snare;}
 inline void makeOneBarPadPatternInto(OneBarPerformancePattern&out,const PatternSettings&global,const std::array<PadPatternSetting,16>&input,const std::array<Role,16>&roles,uint16_t available,bool sixteen){
  out.count=0;auto settings=input;
- if(!sixteen){std::array<bool,4>found{};for(int pad=0;pad<16;++pad){auto r=roles[pad];int group=r==Role::Kick?0:r==Role::Snare?1:(r==Role::ClosedHat||r==Role::Hat)?2:r==Role::Perc?3:-1;settings[pad].enabled=group>=0&&!found[size_t(group)]&&(available&(1u<<pad))&&global.rules[size_t(group)]>0;if(group>=0&&(available&(1u<<pad)))found[size_t(group)]=true;settings[pad].rule=group>=0?global.rules[size_t(group)]:0;settings[pad].seed=input[pad].locked?input[pad].seed:global.seed;settings[pad].division=input[pad].division;}}
+ if(!sixteen){std::array<bool,4>found{};for(int pad=0;pad<16;++pad){auto r=roles[pad];int group=r==Role::Kick?0:r==Role::Snare?1:(r==Role::ClosedHat||r==Role::Hat)?2:r==Role::Perc?3:-1;settings[pad].enabled=group>=0&&!found[size_t(group)]&&(available&(1u<<pad))&&global.rules[size_t(group)]>0;if(group>=0&&(available&(1u<<pad)))found[size_t(group)]=true;settings[pad].rule=group>=0?global.rules[size_t(group)]:0;settings[pad].seed=(input[pad].locked||input[pad].ownSeed)?input[pad].seed:global.seed;settings[pad].division=input[pad].division;}}
  auto active=[&](int pad){return settings[pad].enabled&&settings[pad].rule>0&&(available&(1u<<pad))&&roles[pad]!=Role::Loop;};
  // Preserve captured locked windows even when Dice changes active instruments.
  // Assign at least one compatible grid cell before distributing spare cells.

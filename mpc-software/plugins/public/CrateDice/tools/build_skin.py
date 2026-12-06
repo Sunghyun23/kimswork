@@ -87,7 +87,7 @@ save(knob,'knob.png')
 small=Image.new('RGBA',(48,48*127))
 for frame in range(127):small.alpha_composite(knob.crop((0,frame*88,88,(frame+1)*88)).resize((48,48),Image.Resampling.LANCZOS),(0,frame*48))
 save(small,'knob-small.png')
-for state,ink in [('on','#08232e'),('off','#d5e5f1')]:
+for state,ink in [('on','#08232e'),('off','#d5e5f1'),('muted','#526273')]:
  im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im);d.line([(16,1),(30,8),(30,24),(16,31),(2,24),(2,8),(16,1)],fill=ink,width=2);d.line([(2,8),(16,15),(30,8)],fill=ink,width=2);d.line([(16,15),(16,31)],fill=ink,width=2)
  for xx,yy in [(16,7),(7,16),(10,24),(23,15),(23,23)]:d.ellipse((xx-1,yy-1,xx+1,yy+1),fill=ink)
  save(im,'dice-'+state+'.png')
@@ -111,8 +111,8 @@ for pad in range(16):
   if role==7 and pad==6:name+=' 2'
   text=str(pad+1)+' '+name;font=typeface(21,600);d=ImageDraw.Draw(strip)
   size=21
-  while d.textbbox((0,0),text,font=font)[2]>147:size-=1;font=typeface(size,600)
-  d.line((5,role*36+2,213,role*36+2),fill=roleColors[role],width=3);d.text((64,role*36+22),text,font=font,fill='#edf5ff',anchor='lm')
+  while d.textbbox((0,0),text,font=font)[2]>105:size-=1;font=typeface(size,600)
+  d.line((5,role*36+2,213,role*36+2),fill=roleColors[role],width=3);d.text((108,role*36+22),text,font=font,fill='#edf5ff',anchor='lm')
  save(strip,'role-'+str(pad)+'.png')
 
 def img(file,b,handle=None,frames=None):
@@ -140,7 +140,11 @@ def conditional(entry,handle):
  bounds=next(v for k,v in entry if k=='bounds');bounds[0]=('version',2)
  for i,(key,value) in enumerate(bounds):
   if key=='showWhenDataModelInvalid':bounds[i]=(key,'Hide')
- bounds.append(('additionalInvalidatingHandles',[handle]));return entry
+
+ for index,(key,value) in enumerate(bounds):
+  if key=='additionalInvalidatingHandles':bounds[index]=(key,value+[handle]);break
+ else:bounds.append(('additionalInvalidatingHandles',[handle]))
+ return entry
 counter=0
 # Known-working continuous reset surface: visual press ends when the finger lifts;
 # command itself toggles on Mouse Down and the engine accepts both edges.
@@ -155,6 +159,14 @@ def button(text,key,b,kind='dark',enabled=None):
  define(name,children,[g.action('Mouse Down','Toggle Switch',H(key),''),g.action('Mouse Down','Toggle Switch',local,'')])
  entry=inst(name,b)
  return conditional(entry,'NonZero/'+H(enabled)) if enabled else entry
+def diceButton(key,lock,b):
+ global counter
+ counter+=1;name='CDDice'+str(counter);local='Local/2/dicePress'+str(counter);x,y,w,h=map(int,b.split())
+ surface=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','ResetOnGestureEnd/'+local))
+ active=[g.entry('dice press','Button',g.button_data(plate(w,h,'amber'),plate(w,h),1,1),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',local)]),img('dice-off.png',f'{(w-32)//2} {(h-32)//2} 32 32'),g.entry('dice hit','Slider',surface,f'0 0 {w} {h}','No','Show','Always')]
+ define(name,active,[g.action('Mouse Down','Toggle Switch',H(key),''),g.action('Mouse Down','Toggle Switch',local,'')])
+ disabled=name+'Locked';define(disabled,[panel(f'0 0 {w} {h}'),img('dice-muted.png',f'{(w-32)//2} {(h-32)//2} 32 32'),g.entry('disabled dice hit','Slider',surface,f'0 0 {w} {h}','No','Show','Always')])
+ return [conditional(inst(name,b),'IndexedEnabling/0/2/'+H(lock)),conditional(inst(disabled,b),'IndexedEnabling/1/2/'+H(lock))]
 def radio(text,index,count,key,b):
  x,y,w,h=map(int,b.split());name='Radio'+str(len(defs));define(name,[g.entry('radio','Button',g.button_data(plate(w,h,'selected'),plate(w,h),index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))]),heading(text,f'0 0 {w} {h}',20),g.entry('radio hit','Button',g.button_data('hit.png','hit.png',index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))])]);return inst(name,b)
 def boundKnob(title,key,b,small=False):
@@ -176,12 +188,13 @@ for row in range(4):
   main.append(g.entry('pad artwork','Button',g.button_data(plate(w,h,'selected'),plate(w,h),pad,16),f'{x} {y} {w} {h}','No','Show','Always',remap=[('Data','Parameter 65')]))
   main.append(img('role-'+str(pad)+'.png',f'{x} {y} 219 36',H('Role Frame '+str(pad+1)),16))
   for bin in range(16):main.append(img('wave-bars.png',f'{x+13+bin*12} {y+61} 6 16',H('Wave '+str(pad*16+bin)),512))
-  main.append(label('',f'{x+64} {y+35} 149 23',17,H('Sample '+str(pad+1)),left=True))
+  main.append(label('',f'{x+108} {y+35} 105 23',17,H('Sample '+str(pad+1)),left=True))
   glow=Image.new('RGBA',(w,h));gd=ImageDraw.Draw(glow);gd.rounded_rectangle((2,2,w-3,h-3),6,outline='#9cffff',width=3);gd.rectangle((62,3,w-10,7),fill='#9cffff');save(glow,'pad-hit.png')
   main.append(conditional(img('pad-hit.png',f'{x} {y} {w} {h}'),'IndexedEnabling/1/2/'+H('Pad Activity '+str(pad+1))))
-  main.append(conditional(heading('R',f'{x+w-24} {y+9} 20 24',17),'IndexedEnabling/1/2/'+H('Pad Repeat '+str(pad+1))))
+  main.append(conditional(heading('R',f'{x+69} {y+45} 20 16',14),'IndexedEnabling/1/2/'+H('Pad Repeat '+str(pad+1))))
   main.append(g.entry('select pad','Button',g.button_data('hit.png','hit.png',pad,16),f'{x} {y} {w} {h}','Yes','Show','Always',remap=[('Data','Parameter 65')]))
   main.append(g.entry('pad lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'{x+8} {y+8} 48 48','No','Show','Always',remap=[('Data',H('Lock '+str(pad+1)))]))
+  main.extend(diceButton('Roll Sample '+str(pad+1),'Lock '+str(pad+1),f'{x+62} {y+12} 40 40'))
 main.extend([panel('928 110 338 425'),label('','940 119 314 35',24,'Parameter 376'),panel('941 163 314 42'),button('<','Sample Prev','941 163 46 42'),label('','991 163 213 42',18,H('Sample Name')),button('>','Sample Next','1209 163 46 42'),button('CHOOSE','Choose Sample','941 216 149 42'),button('PLAY','Audition','1098 216 68 42','amber'),radio('REPEAT',1,1,'Repeat','1174 216 81 42'),dynamicButton('SOURCE:', 'Pad Sources',H('Pad Source'),'941 272 314 40'),roleButton('941 323 314 40')])
 for i,(title,key) in enumerate([('LEVEL','Pad Level'),('TUNE','Pad Tune'),('DECAY','Pad Decay')]):
  x=942+i*105;main.append(heading(title,f'{x} 374 99 27',19));main.append(boundKnob(title,['Level','Tune','Decay'][i],f'{x+5} 398 88 88'));main.append(panel(f'{x+3} 491 93 30'));main.append(label('',f'{x+3} 491 93 30',20,'WithSuffix['+{'LEVEL':' dB','TUNE':' st','DECAY':' ms'}[title]+']/'+H(key)))
@@ -266,16 +279,16 @@ patternUI=[panel('0 0 1280 628','plain'),img('seq-orbit.png','20 5 56 44'),headi
 for i in range(4):
  b=f'{748+i*75} 6 66 40';patternUI.extend([panel(b),heading(str(i+1),b,19)]);entry=radio(str(i+1),i,4,'View Bar',b);patternUI.append(conditional(entry,'RangedEnabling/'+str(1 if i==0 else 2 if i==1 else 4)+'/1023/1024/'+H('Cycle Length')))
 for i in range(4):patternUI.append(radio('PADS '+str(i*4+1)+' - '+str(i*4+4),i,4,'Pad Page',f'{20+i*312} 57 304 44'))
-for i in range(16):patternUI.append(heading(str(i+1),f'{274+i*61} 105 55 25',17))
+for i in range(16):patternUI.append(heading(str(i+1),f'{324+i*58} 105 54 25',17))
 # Velocity height is data-driven, not a decorative equalizer glyph.
-strip=Image.new('RGBA',(55,54*128))
+strip=Image.new('RGBA',(54,54*128))
 for frame in range(128):
- cell=Image.open(out/plate(55,54)).convert('RGBA');d=ImageDraw.Draw(cell)
+ cell=Image.open(out/plate(54,54)).convert('RGBA');d=ImageDraw.Draw(cell)
  if frame:
   height=max(3,round(40*frame/127));d.rounded_rectangle((10,47-height,44,47),3,fill='#51dbe8');d.rounded_rectangle((1,1,53,52),5,outline='#3c9eae',width=1)
  strip.alpha_composite(cell,(0,frame*54))
 save(strip,'seq-velocity.png')
-sel=Image.new('RGBA',(55,54));ImageDraw.Draw(sel).rounded_rectangle((1,1,53,52),5,outline='#f1bd67',width=3);save(sel,'seq-selection.png')
+sel=Image.new('RGBA',(54,54));ImageDraw.Draw(sel).rounded_rectangle((1,1,53,52),5,outline='#f1bd67',width=3);save(sel,'seq-selection.png')
 def dynamicCommand(key,handle,b,size=20):
  entry=button('',key,b);typ=next(v for k,v in next(v for k,v in entry if k=='componentData') if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');x,y,w,h=map(int,b.split());parts.insert(-1,label('',f'6 0 {w-12} {h}',size,handle,left=True));return entry
 define('CDLengthMenu',[g.entry('length choices','MenuOverlay',g.menu_overlay_data(),'0 0 1280 800','No','Show','Always')],bg='ff0c1521',hide=True)
@@ -291,12 +304,15 @@ for row in range(4):
  children.append(g.entry('length touch','Slider',O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','Local/2/lengthHit'+str(row))),'0 0 174 42','No','Show','Always'))
  define(lengthName,children,[g.action('Mouse Down','Show Overlay',H('Lane Length '+str(row)),'CDLengthMenu')]);patternUI.append(inst(lengthName,f'24 {y+24} 174 42'))
  patternUI.append(g.entry('lane lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'210 {y+9} 48 48','No','Show','Always',remap=[('Data',H('Lane Lock '+str(row)))]))
+ for page in range(4):
+  for entry in diceButton('Roll Lane '+str(page*4+row+1),'Pattern Pad Lock '+str(page*4+row+1),f'264 {y+13} 40 40'):
+   patternUI.append(conditional(entry,'IndexedEnabling/'+str(page)+'/4/'+H('Pad Page')))
  for col in range(16):
-  cell=row*16+col;x=274+col*61
-  children=[img('seq-velocity.png','0 0 55 54',H('Cell Level '+str(cell)),128),conditional(img('seq-selection.png','0 0 55 54'),'IndexedEnabling/1/2/'+H('Pattern Cell '+str(cell)))]
-  children.append(g.entry('step touch','Button',g.button_data('hit.png','hit.png',1,1),'0 0 55 54','No','Show','Always',remap=[('Data',H('Edit Cell '+str(cell)))]))
-  name='CDStepCell'+str(cell);define(name,children);patternUI.append(inst(name,f'{x} {y+6} 55 54'))
-for col in range(16):patternUI.append(conditional(conditional(panel(f'{274+col*61} 410 55 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')),'IndexedEnabling/1/2/'+H('Pattern Mini 127')))
+  cell=row*16+col;x=324+col*58
+  children=[img('seq-velocity.png','0 0 54 54',H('Cell Level '+str(cell)),128),conditional(img('seq-selection.png','0 0 54 54'),'IndexedEnabling/1/2/'+H('Pattern Cell '+str(cell)))]
+  children.append(g.entry('step touch','Button',g.button_data('hit.png','hit.png',1,1),'0 0 54 54','No','Show','Always',remap=[('Data',H('Edit Cell '+str(cell)))]))
+  name='CDStepCell'+str(cell);define(name,children);patternUI.append(inst(name,f'{x} {y+6} 54 54'))
+for col in range(16):patternUI.append(conditional(conditional(panel(f'{324+col*58} 410 54 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')),'IndexedEnabling/1/2/'+H('Pattern Mini 127')))
 patternUI.append(label('','20 417 502 38',20,H('Edit Context'),left=True))
 for i,title in enumerate(['A STEP','B GROOVE','C LANE','D MORE']):patternUI.append(radio(title,i,4,'Edit Bank',f'{548+i*178} 417 170 40'))
 banks=[(['VELOCITY','NUDGE','CHANCE','RATCHET'],['Velocity','Nudge','Chance','Ratchet']),(['RULE','SWING','ACCENT','HUMANIZE'],['Pattern Rule Q 1','Pattern Swing','Pattern Accent','Pattern Humanize']),(['DIVISION','DENSITY','ROLL AMOUNT','LENGTH'],['Pattern Division','Density','Roll Amount','Selected Length']),(['PREVIEW BPM','MODE','ENABLED','SELECT PAD'],['Preview BPM','Pattern Mode','Selected Pattern On','Selected Pad'])]

@@ -2,6 +2,8 @@
 
 Version 0.3.0 · public preview · manufacturer kim
 
+Local development0.5.8 adds individual Dice controls (not yet in the public0.3.0 download). On MAIN, each small die changes that pad's sample only. On PATTERN, each lane's die regenerates its full1/2/4-bar rhythm and replaces its manual edits, preserving Enabled, Division, Density, Roll Amount and Length. Other lanes and sound assignments stay intact. Locked targets show a disabled gray die; sample and rhythm locks remain independent. Bottom Roll Kit/Roll Pattern still operate globally. Actual MPC XL captures and verification are recorded in the project's validation.json.
+
 Crate Dice builds playable drum kits from WAV folders already on your MPC drives. It includes no sample library. The actual-device screenshots show a personal test library, which is not part of the download.
 
 ## Install and open

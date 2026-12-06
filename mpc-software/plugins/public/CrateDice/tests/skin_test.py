@@ -51,3 +51,22 @@ for page in range(4):
   assert hit["componentData"]["data"]["numButtonsInGroup"]==16
   assert hit["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 65"}]
 print("16 lane-title selection surfaces target Selected Pad without step commands")
+
+dice={name:value for name,value in defs.items() if name.startswith('CDDice')}
+assert len(dice)==64
+commands=[]
+for name,value in dice.items():
+ assert value['componentsData'][-1]['componentData']['type']=='Slider'
+ if name.endswith('Locked'):
+  assert not value.get('actions'), 'Disabled Dice must consume the touch without a command'
+ else:
+  commands.append(json.dumps(value))
+for index in range(2164,2196):
+ assert sum(f'"Parameter {index}"' in command for command in commands)==1
+for page_name in ('CDMain','CDPattern'):
+ entries=[e for e in defs[page_name]['componentsData'] if e['componentData']['type'].startswith('CDDice')]
+ assert len(entries)==32
+ for e in entries:
+  assert list(map(int,e['bounds']['bounds'].split()))[2:]==[40,40]
+  assert len(e['bounds'].get('additionalInvalidatingHandles',[]))==(2 if page_name=='CDPattern' else 1)
+print('32 individual Dice commands, disabled hit surfaces and page/lock visibility passed')

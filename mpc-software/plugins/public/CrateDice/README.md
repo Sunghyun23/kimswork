@@ -1,6 +1,14 @@
 # Crate Dice
 
-Current local candidate: **0.5.7**. Public download remains **0.3.0**. The current candidate fixes silent loading and physical-pad display synchronization, reduces same-page selection work, and adds restrained random instrumentation. See `validation.json` for evidence and remaining hardware limits.
+Current local candidate: **0.5.8**. Public download remains **0.3.0**. Individual Dice buttons now change one pad's sample on MAIN or one lane's rhythm on PATTERN. See `validation.json` for tests and actual MPC XL touchscreen checks.
+
+## Individual Dice
+
+MAIN: the small die beside each lock changes only that pad's sample, using its role and enabled source folders. Level, Tune, Decay, Repeat and all rhythms stay unchanged. No alternative sample means the assignment stays unchanged. It does not automatically audition the new sample; use PLAY or a physical pad.
+
+PATTERN: the die beside each lane lock regenerates that lane's complete1/2/4-bar phrase and clears its manual step overrides. Enabled (including OFF), Division, Density, Roll Amount and Length stay unchanged, as do every other lane and all sample assignments. In legacy4 PART mode only the primary lane for each supported role plays; individual Dice does not change the mode or enable unsupported lanes.
+
+Sample locks and rhythm locks are separate. A locked target's die is gray and inactive; the engine also rejects its command. Unlock it before regenerating. Bottom **ROLL KIT** and **ROLL PATTERN** retain their existing whole-kit/whole-pattern behavior. Q-Link assignments are unchanged. The current build is installed on internal NVMe; personal Content is preserved and SD was not accessed.
 
 A folder-based drum-kit sampler and randomizer for MPC standalone. Manufacturer **kim**, permanent UID **K5br**, version **0.3.0 public preview**. MIT source; no commercial samples or factory sample library are bundled.
 

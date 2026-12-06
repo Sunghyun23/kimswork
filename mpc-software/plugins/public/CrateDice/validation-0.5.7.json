@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-07",
+  "version": "0.5.7",
+  "status": "local candidate installed and remotely checked; not published",
+  "previous_release_evidence": "release-0.3.0.json",
+  "identity": {
+    "vendor": "kim",
+    "uid": "K5br",
+    "parameters": 2164,
+    "compatibility": "first2148 IDs/order unchanged;16 appended locked-window masks"
+  },
+  "changes": [
+    "Preallocated scratch fixes reproduced32KiB native render-stack termination; cache audio and worker patterns",
+    "Incoming MIDI selects lane/page without drawing; host idle subscription delivers UI notifications",
+    "Same-pad hits skip full refresh; same-page selection uses focused controls/captions",
+    "Random active primary Kick/Snare + one timekeeper +0\u20132weighted accents; locked settings/windows remain",
+    "Grid-aware collision ownership; all unlocked manual lanes regenerate; sound-kit Dice independent",
+    "Canonical duplicate initialization suppression prevents first-kick assignment and audition; explicit preview retained"
+  ],
+  "tests": {
+    "ubsan_core": 29,
+    "ubsan_sampler": 872,
+    "ubsan_workspace": 1264,
+    "repeat_timing": 112,
+    "repeat_audio_assertions": 316303,
+    "legacy_pattern_checks": 1885958,
+    "midi_export_checks": 5843,
+    "sixteen_pad_checks": 58939,
+    "step_editor_checks": 1283472,
+    "random_rhythm_checks": 11107,
+    "manual_density_checks": 984,
+    "startup_silence_checks": 1412,
+    "startup_negative_control": "Without duplicate suppression the same test fails: host replay silently assigns first kick",
+    "limited_stack": {
+      "before": "32KiB render thread terminated exit138",
+      "after": "32KiB thread passed1200 live-edit +1200 cached blocks,268800 finite sample checks",
+      "nested_pattern_frame_bytes": {
+        "before": 49936,
+        "after": 784
+      },
+      "scope": "native measurements; no hardware stack size inferred"
+    },
+    "idle_ui_regression": "PASS: MIDI26\u2192pad2 with UI idle only, no screen touch/value polling; callbacks on UI thread",
+    "same_page_host_notifications": {
+      "full_refresh": 61,
+      "focused_refresh": 11,
+      "scope": "native focused test; not hardware latency milliseconds"
+    },
+    "builds": "native/arm32/arm64 pass",
+    "sdk_validator": "0 errors,0 warnings",
+    "skin_contract": "pass;64cells,16page-specific direct lane selectors,20knobs,4banks",
+    "host_simulator": "18PASS,1WARN,0FAIL;32frame/30second procedural-sample fixture; all2164 parameters restore; known extra-kit re-save normalization warning"
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "internal /nvme",
+    "installed_files_sha256_exact": 501,
+    "personal_content_files_preserved": 69,
+    "sd_access": "none",
+    "reload": "header plugin picker <none> then Crate Dice, successful without app restart; Ready/No sample assigned and85%hat default prove current build",
+    "startup_audio": {
+      "source": "actual Remote Screen USB-audio recording of unload/load",
+      "duration_seconds": 50.26,
+      "sample_rate": 44100,
+      "channels": 2,
+      "format": "PCM16",
+      "samples_per_channel": 2216192,
+      "peak": "exact zero / -inf dBFS",
+      "rms": "exact zero / -inf dBFS"
+    },
+    "random_instrumentation": "0.5.6 broad stage:7\u21929\u21927\u21924active, locked Perc note unchanged and Roll Kit preserved pattern. Final0.5.7:5\u21925\u21923active with primary anchors and one timekeeper; live Dice/Preview stable",
+    "selection": "MAIN pads2/3/13 details and PATTERN titles3/12 remote-tested in prior stage; current title3 and current controls verified; owner physical input153+events confirms correct mapping and functional UI after NeedIdle fix",
+    "physical_qlink": "not physically rotated in this task; mappings/proxies tested",
+    "diagnostic_capture": "QA marker and trace absent in final readback",
+    "screenshot": "design/device-0.5.7/pattern.png",
+    "limit": "No reproduced Internal Error during remote checks; exact original hardware crash cause not proven; end-to-end physical UI latency not measured"
+  },
+  "binary_sha256": {
+    "native/crate-dice.dylib": "1e1b6e21ff5b518bb96cacd67c8a029e5bf1d66270c838b7eeb321cc43281313",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "f69d0e996b46b1a9070f2ac879e2a44623ad1fd81684a66f4bedc8eb22c57d39",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "cd7199feef1525d0eafa1644573a7ae43d6c1774d69ea8e2eb2d78feb8462959"
+  }
+}

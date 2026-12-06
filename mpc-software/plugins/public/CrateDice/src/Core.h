@@ -99,6 +99,12 @@ inline RollReport roll(Kit& kit,const Catalog& c,uint32_t seed) {
         if(p.role==Role::Perc)usedPerc.insert(p.sample);
     }return report;
 }
+// Isolate sound Dice while treating other percussion assignments as occupied.
+inline RollReport rollPad(Kit&kit,const Catalog&catalog,uint32_t seed,int pad){
+ RollReport result;if(pad<0||pad>=16)return result;if(kit.pads[pad].locked){result.locked=1;return result;}
+ auto isolated=kit;for(int i=0;i<16;++i)if(i!=pad)isolated.pads[i].locked=true;
+ result=roll(isolated,catalog,seed);result.locked=0;kit.pads[pad].sample=isolated.pads[pad].sample;return result;
+}
 inline void checkText(const std::string& s) {if(s.size()>8192||s.find_first_of("\r\n\0",0,3)!=std::string::npos)throw std::runtime_error("Invalid text field");}
 inline void validate(const Kit& k) {
     checkText(k.name);if(k.sources.size()>32)throw std::runtime_error("Too many sources");for(const auto&source:k.sources)checkText(source.path.string());if(k.name.empty())throw std::runtime_error("Empty kit name");
