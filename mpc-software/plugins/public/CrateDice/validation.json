@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "version": "0.5.8",
-  "status": "local candidate installed and remotely checked; not published",
+  "status": "0.5.8 public preview release candidate; device and package checks complete",
   "previous_release_evidence": "release-0.3.0.json",
   "identity": {
     "vendor": "kim",
@@ -71,5 +71,13 @@
     "native/crate-dice.dylib": "1301670978a262aaf2b8623804457fc5884e659fddb9641c55918a383ef5445b",
     "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "d29159ea60e47ee1881a41f19294e65223b6c8cd636ef0befbf10e4f0956502a",
     "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "7c835e8733b5dbd7e47a7be2904f090c9c7be79cf6837ef8b15d5983d94e073b"
+  },
+  "publication": {
+    "authorized": "2026-12-07: owner requested release and latest actual-device website screenshots",
+    "package_files": 441,
+    "clean_runtime_files": 439,
+    "bundled_audio_files": 0,
+    "personal_content_in_package": false,
+    "sha256": "fa7bd044463d149ce2aa6a05e0fd9526ffa8c64374b266805bb07829a7296279"
   }
 }
