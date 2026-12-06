@@ -30,3 +30,12 @@ subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-
 subprocess.run([str(out/'random_pattern_test')],check=True)
 subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=undefined',str(p/'tests/density_test.cpp'),'-o',str(out/'density_test')],check=True)
 subprocess.run([str(out/'density_test')],check=True)
+
+subprocess.run(["clang++","-std=c++17","-O2","-g","-Wall","-Wextra","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests/render_stress_test.cpp"),"-o",str(out/"render_stress_test")],check=True)
+subprocess.run([str(out/"render_stress_test")],check=True)
+
+subprocess.run(["clang++","-std=c++17","-O1","-g","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests/idle_selection_test.cpp"),"-o",str(out/"idle_selection_test")],check=True)
+subprocess.run([str(out/"idle_selection_test")],check=True)
+
+subprocess.run(["clang++","-std=c++17","-O1","-g","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests/startup_silence_test.cpp"),"-o",str(out/"startup_silence_test")],check=True)
+subprocess.run([str(out/"startup_silence_test")],check=True)

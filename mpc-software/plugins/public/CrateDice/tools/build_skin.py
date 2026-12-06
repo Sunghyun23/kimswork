@@ -281,7 +281,11 @@ def dynamicCommand(key,handle,b,size=20):
 define('CDLengthMenu',[g.entry('length choices','MenuOverlay',g.menu_overlay_data(),'0 0 1280 800','No','Show','Always')],bg='ff0c1521',hide=True)
 for row in range(4):
  y=132+row*70;patternUI.append(panel(f'20 {y} 1240 66'))
- patternUI.append(dynamicCommand('Select Lane '+str(row),H('Lane Title '+str(row)),f'24 {y} 178 24',18))
+ # Direct Selected Pad binding works without a note edit, and lights the row title.
+ for page in range(4):
+  name=f'CDLaneSelect{page}_{row}'
+  define(name,[g.entry('selected lane','Button',g.button_data(plate(178,24,'selected'),plate(178,24),page*4+row,16),'0 0 178 24','No','Show','Always',remap=[('Data','Parameter 65')]),label('','6 0 166 24',18,H('Lane Title '+str(row)),left=True),g.entry('select lane hit','Button',g.button_data('hit.png','hit.png',page*4+row,16),'0 0 178 24','No','Show','Always',remap=[('Data','Parameter 65')])])
+  patternUI.append(conditional(inst(name,f'24 {y} 178 24'),'IndexedEnabling/'+str(page)+'/4/'+H('Pad Page')))
  # A single touch opens the native choices; overlay owns input and hides guides.
  lengthName='CDLaneLength'+str(row);children=[panel('0 0 174 42'),label('','8 0 144 42',18,H('Lane Length '+str(row)),left=True),img('caret.png','150 0 20 40')]
  children.append(g.entry('length touch','Slider',O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','Local/2/lengthHit'+str(row))),'0 0 174 42','No','Show','Always'))

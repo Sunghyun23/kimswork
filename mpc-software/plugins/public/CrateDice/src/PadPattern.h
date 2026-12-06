@@ -3,22 +3,26 @@
 #include "Core.h"
 #include "Pattern.h"
 namespace crate {
-struct PadPatternSetting {bool enabled=false,locked=false;int rule=2,division=3;uint32_t seed=1;int bars=1;int density=60,roll=20;};
+struct PadPatternSetting {bool enabled=false,locked=false;int rule=2,division=3;uint32_t seed=1;int bars=1;int density=60,roll=20;uint16_t ownerMask=0;};
 struct PerformancePattern {std::array<PatternHit,8192> hits{};int count=0;int bars=1;};
-struct OneBarPerformancePattern {std::array<PatternHit,2048> hits{};int count=0;};
+struct OneBarPerformancePattern {std::array<PatternHit,2048> hits{};int count=0;std::array<uint16_t,16> ownerMasks{};};
 inline uint32_t patternDraw(uint32_t&state){if(!state)state=1;state^=state<<13;state^=state>>17;state^=state<<5;return state;}
 inline bool rhythmAnchor(Role role){return role==Role::Kick||role==Role::Snare;}
-inline OneBarPerformancePattern makeOneBarPadPattern(const PatternSettings&global,const std::array<PadPatternSetting,16>&input,const std::array<Role,16>&roles,uint16_t available,bool sixteen){
- OneBarPerformancePattern out;auto settings=input;
+inline void makeOneBarPadPatternInto(OneBarPerformancePattern&out,const PatternSettings&global,const std::array<PadPatternSetting,16>&input,const std::array<Role,16>&roles,uint16_t available,bool sixteen){
+ out.count=0;auto settings=input;
  if(!sixteen){std::array<bool,4>found{};for(int pad=0;pad<16;++pad){auto r=roles[pad];int group=r==Role::Kick?0:r==Role::Snare?1:(r==Role::ClosedHat||r==Role::Hat)?2:r==Role::Perc?3:-1;settings[pad].enabled=group>=0&&!found[size_t(group)]&&(available&(1u<<pad))&&global.rules[size_t(group)]>0;if(group>=0&&(available&(1u<<pad)))found[size_t(group)]=true;settings[pad].rule=group>=0?global.rules[size_t(group)]:0;settings[pad].seed=input[pad].locked?input[pad].seed:global.seed;settings[pad].division=input[pad].division;}}
  auto active=[&](int pad){return settings[pad].enabled&&settings[pad].rule>0&&(available&(1u<<pad))&&roles[pad]!=Role::Loop;};
- // A seed-independent shuffled ownership map gives each active auxiliary lane
- // private sixteenth cells. Dice cannot move another lane into a locked phrase.
- // The map repeats each bar so independently short lanes stay exact repeats.
- std::array<int,16>aux{},owner{},slots{};owner.fill(-1);int auxCount=0;uint32_t poolSeed=0x763aa259u;
- for(int pad=0;pad<16;++pad)if(active(pad)&&!rhythmAnchor(roles[pad])){aux[auxCount++]=pad;poolSeed^=uint32_t(pad+1)*7919u+uint32_t(roles[pad])*101u;}
+ // Preserve captured locked windows even when Dice changes active instruments.
+ // Assign at least one compatible grid cell before distributing spare cells.
+ std::array<int,16>aux{},owner{},slots{};std::array<uint16_t,16>grid{};owner.fill(-1);out.ownerMasks.fill(0);int auxCount=0;uint32_t poolSeed=0x763aa259u;
+ for(int pad=0;pad<16;++pad)if(active(pad)&&!rhythmAnchor(roles[pad])){aux[auxCount++]=pad;poolSeed^=uint32_t(pad+1)*7919u+uint32_t(roles[pad])*101u;for(double beat=0;beat<4.-1e-8;beat+=repeatBeats(settings[pad].division))grid[pad]|=uint16_t(1u<<std::clamp(int(beat*4+1e-8),0,15));}
  for(int i=0;i<16;++i)slots[i]=i;for(int i=15;i>0;--i)std::swap(slots[i],slots[patternDraw(poolSeed)%uint32_t(i+1)]);
- if(auxCount)for(int i=0;i<16;++i)owner[slots[i]]=aux[i%auxCount];
+ for(int i=0;i<auxCount;++i){int pad=aux[i];if(settings[pad].locked&&settings[pad].ownerMask)for(int cell=0;cell<16;++cell)if((settings[pad].ownerMask&(1u<<cell))&&owner[cell]<0)owner[cell]=pad;}
+ auto scarcity=[&](int pad){int n=0;for(int cell=0;cell<16;++cell)if(grid[pad]&(1u<<cell))++n;return n;};
+ std::sort(aux.begin(),aux.begin()+auxCount,[&](int a,int b){return scarcity(a)==scarcity(b)?a<b:scarcity(a)<scarcity(b);});
+ for(int i=0;i<auxCount;++i){int pad=aux[i];if(settings[pad].locked&&settings[pad].ownerMask)continue;for(int cell:slots)if(owner[cell]<0&&(grid[pad]&(1u<<cell))){owner[cell]=pad;break;}}
+ int next=0;for(int cell:slots)if(owner[cell]<0)for(int attempt=0;attempt<auxCount;++attempt){int pad=aux[(next+attempt)%auxCount];if(!(settings[pad].locked&&settings[pad].ownerMask)&&(grid[pad]&(1u<<cell))){owner[cell]=pad;next=(next+attempt+1)%auxCount;break;}}
+ for(int cell=0;cell<16;++cell)if(owner[cell]>=0)out.ownerMasks[owner[cell]]|=uint16_t(1u<<cell);
  auto append=[&](double beat,int pad,float velocity){if(out.count<int(out.hits.size()))out.hits[out.count++]={std::clamp(beat,0.,3.999999),pad,std::clamp(velocity,.05f,1.f)};};
  for(int pad=0;pad<16;++pad){if(!active(pad))continue;const auto&s=settings[pad];auto role=roles[pad];uint32_t random=s.seed*2654435761u+uint32_t(pad*7919+17);int rule=std::clamp(s.rule,1,3);float human=std::clamp(global.humanize,0.f,100.f)*.01f,accent=std::clamp(global.accent,0.f,100.f)*.01f;
   auto shapedVelocity=[&](float v,float flat){return std::clamp(flat+(v-flat)*accent+(int(patternDraw(random)%101)-50)*.001f*human,.05f,1.f);};
@@ -43,10 +47,11 @@ inline OneBarPerformancePattern makeOneBarPadPattern(const PatternSettings&globa
    }
   }
  }
- std::sort(out.hits.begin(),out.hits.begin()+out.count,[](const auto&a,const auto&b){return a.beat<b.beat;});return out;
+ std::sort(out.hits.begin(),out.hits.begin()+out.count,[](const auto&a,const auto&b){return a.beat<b.beat;});
 }
+inline OneBarPerformancePattern makeOneBarPadPattern(const PatternSettings&g,const std::array<PadPatternSetting,16>&s,const std::array<Role,16>&r,uint16_t a,bool sixteen){OneBarPerformancePattern out;makeOneBarPadPatternInto(out,g,s,r,a,sixteen);return out;}
 // Repeat each lane at its own length, extending short lanes to the longest active lane.
-inline void makePadPatternInto(PerformancePattern&out,const PatternSettings&global,const std::array<PadPatternSetting,16>&settings,const std::array<Role,16>&roles,uint16_t available,bool sixteen){
+inline void makePadPatternInto(PerformancePattern&out,const PatternSettings&global,const std::array<PadPatternSetting,16>&settings,const std::array<Role,16>&roles,uint16_t available,bool sixteen,OneBarPerformancePattern&phrase){
  out.count=0;out.bars=1;
  std::array<int,16> lengths{};std::array<bool,16> enabled{};
  std::array<bool,4> found{};
@@ -58,10 +63,12 @@ inline void makePadPatternInto(PerformancePattern&out,const PatternSettings&glob
  for(int bar=0;bar<out.bars;++bar){auto local=settings;
   // A lane's local bar determines its seed, so a short phrase repeats exactly.
   for(int pad=0;pad<16;++pad)if(bar%lengths[pad])local[pad].seed+=uint32_t(bar%lengths[pad])*104729u;
-  if(sixteen){auto phrase=makeOneBarPadPattern(global,local,roles,available,true);for(int i=0;i<phrase.count;++i){auto h=phrase.hits[i];h.beat+=bar*4.;if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}
-  else {for(int pad=0;pad<16;++pad)if(enabled[pad]){auto g=global;if(bar%lengths[pad])g.seed+=uint32_t(bar%lengths[pad])*104729u;auto phrase=makeOneBarPadPattern(g,local,roles,available,false);for(int i=0;i<phrase.count;++i)if(phrase.hits[i].lane==pad){auto h=phrase.hits[i];h.beat+=bar*4.;if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}}
+  if(sixteen){makeOneBarPadPatternInto(phrase,global,local,roles,available,true);for(int i=0;i<phrase.count;++i){auto h=phrase.hits[i];h.beat+=bar*4.;if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}
+  else {for(int pad=0;pad<16;++pad)if(enabled[pad]){auto g=global;if(bar%lengths[pad])g.seed+=uint32_t(bar%lengths[pad])*104729u;makeOneBarPadPatternInto(phrase,g,local,roles,available,false);for(int i=0;i<phrase.count;++i)if(phrase.hits[i].lane==pad){auto h=phrase.hits[i];h.beat+=bar*4.;if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}}
  }
  std::sort(out.hits.begin(),out.hits.begin()+out.count,[](auto&a,auto&b){return a.beat<b.beat;});return;
 }
+// Convenience wrapper for offline tools; realtime callers supply preallocated scratch.
+inline void makePadPatternInto(PerformancePattern&out,const PatternSettings&g,const std::array<PadPatternSetting,16>&s,const std::array<Role,16>&r,uint16_t a,bool sixteen){OneBarPerformancePattern scratch;makePadPatternInto(out,g,s,r,a,sixteen,scratch);}
 inline PerformancePattern makePadPattern(const PatternSettings&g,const std::array<PadPatternSetting,16>&s,const std::array<Role,16>&r,uint16_t a,bool sixteen){PerformancePattern out;makePadPatternInto(out,g,s,r,a,sixteen);return out;}
 } // namespace crate

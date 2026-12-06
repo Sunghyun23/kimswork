@@ -1,13 +1,16 @@
 # Crate Dice
 
-Current local candidate: **0.5.2** — touch step editing and manually selected per-auxiliary Division/Density/Roll Amount/Length; no tempo-density automation. Public download remains0.3.0. See validation.json for actual checks and device acceptance.
-
+Current local candidate: **0.5.7**. Public download remains **0.3.0**. The current candidate fixes silent loading and physical-pad display synchronization, reduces same-page selection work, and adds restrained random instrumentation. See `validation.json` for evidence and remaining hardware limits.
 
 A folder-based drum-kit sampler and randomizer for MPC standalone. Manufacturer **kim**, permanent UID **K5br**, version **0.3.0 public preview**. MIT source; no commercial samples or factory sample library are bundled.
 
 ## Current device candidate
 
-0.4.1 adds a 4 PART / 16 PAD pattern-mode selector, independent per-pad rhythmic ON/OFF/locks/rules/divisions and full16-pad MIDI export. 0.4.0 adds per-pad Repeat settings, MIDI-driven pad-hit highlights and an independent PATTERN tab. 0.3.2 keeps the registered randomization library when loading a named kit, including source ON/OFF states. Collected WAVs remain playback dependencies; stale per-pad source restrictions fall back to all active sources. Only an empty library bootstraps from the loaded kit's sources. Full host project recall still restores its saved library. 0.3.1 also corrected Notes / C Major A1 to MIDI24 and added the header UP FOLDER button. The public download remains0.3.0; current candidate acceptance is in validation.json.
+Incoming C Major notes select the corresponding pad, editor page and controls without creating a note. Touch a MAIN pad or a PATTERN lane title to select it directly. The MPC host idle subscription delivers MIDI-originated changes without requiring another screen touch. The owner confirmed physical selection works at0.5.5 but reported slow feedback;0.5.7 uses cached patterns, skips same-pad rebuilds and updates only selected controls on same-page changes. Native notification traffic falls from61 to11 values in the focused cached-host test; hardware end-to-end latency is not yet measured.
+
+Loading remains silent: replaying identical host values must not assign/audition the first sample. Deliberate PLAY and sample selection still audition.0.5.7 was installed on internal NVMe and reloaded remotely through `<none>` → Crate Dice, avoiding another app restart. A50.26-second actual USB-audio recording of unload/load is entirely zero. Personal Content is preserved; SD is untouched. This is a local candidate, not a public release.
+
+The reproduced32KiB render-stack failure is repaired with preallocated audio/worker scratch. The former49,936-byte nested pattern frame is784bytes. The original device Internal Error had no available crash trace, so the exact hardware cause is not claimed; it did not recur during the recorded remote checks.
 
 ## Interface and workflow
 
@@ -30,23 +33,29 @@ Rate offers15 choices:1/4,1/8,1/16,1/32,1/64, each straight, T(triplet) or DOT(d
 
 Layout/bank changes, reset and CC120/123 clear held repeats. An enabled switch recalled from a project stays silent until a new note is received. Core repeat timing and audio are tested locally. Remote touchscreen settings and actual audition audio are verified on MPC XL; physical repeat and Q-Link rotation remain pending.
 
-## Pattern tab (0.4.1 candidate)
+## Pattern tab
 
-A separate bottom **PATTERN** tab plays the current kit. **ROLL PATTERN** creates a new one-bar phrase, preserving sample assignments and pad Repeat settings; **ROLL KIT** on MAIN changes unlocked samples without regenerating the phrase. Kick avoids the snare backbeats, snare retains beats2/4, hats use strong/weak/medium/weak accents, and percussion supports the groove. Generation principles and the count-in guard are adapted from this repository's MIT Groove Dice implementation; this is not an imported MIDI library.
+The current **16 PAD** workflow has four touch lanes at a time, paged across all16 drums. Each lane has an independent1/2/4-bar length. Short lanes repeat exactly through the longest active lane. Touch a lane name or play an incoming MIDI pad to select it; selection alone never adds a note. Empty-cell touch adds a note; an existing note is first selected for editing and a second touch on that selected note erases it. Orange outline means edit position; cyan height means velocity. Physical pads remain instrument triggers, not step-entry buttons.
 
-In 4 PART, Q-Link A edits Kick/Snare/Hat/Perc rules (Off/Sparse/Groove/Busy). Q-Link B edits Hat Division, Swing, Accent and Humanize. Q-Link C1 edits Preview BPM. All15 straight/T/DOT divisions are available. The16-step overview shows generated hits; triplet/substep hits are grouped in their containing16th cell. It is a read-only overview, not a step editor. Rule/division edits apply without pressing Dice. In **4 PART**, current role assignments choose the first available loaded Kick/Snare/Closed Hat(or generic Hat)/Perc pad; missing roles remain silent.
+Q-Link groups are **A STEP**: Velocity/Nudge/Chance/Ratchet; **B GROOVE**: selected Rule/Swing/Accent/Humanize; **C LANE**: Division/Density/Roll Amount/Length; **D MORE**: Preview BPM/Mode/Enabled/Select Pad. Kick/Snare hide the three auxiliary controls in C; edit their Rule in B. Fifteen straight/T/DOT grids are available. There is no automatic density correction when BPM changes.
 
-**PREVIEW** plays independently at Preview BPM. **FOLLOW HOST** takes priority and follows valid MPC musical transport/BPM; stopping the host stops new pattern hits. The Groove Dice count-in guard is reused, but Crate Dice physical record/count-in acceptance is separate from automated tests. **EXPORT MIDI** writes a type0 `.mid` to the plugin's `Content/Exports` folder, with960PPQ, one4/4 bar, tempo, note lengths, velocities, swing and humanize offsets. It uses the current C Major/Chromatic pad mapping; load the MIDI onto the Crate Dice track in MPC. Files get a unique suffix rather than being overwritten. This is file export, not live MIDI routing. Pattern Seed/rules are host-project parameters; named sound kits do not replace them. No MIDI output/recording into MPC sequencer notes is supported by the SDK.
+**ROLL PATTERN** regenerates unlocked rhythms and chooses active instruments from loaded non-loop samples. The first available Kick and Snare are basic ON anchors. One available Closed Hat/Hat/Ride supplies timekeeping, with0–2 additional weighted accents; Perc/Tom/Clap/Snap/Open Hat are more likely than FX/Texture/Crash/extra Snare. No-lock default combinations contain3–5 instruments when a timekeeper is available. Locked ON/OFF states remain authoritative, so a deliberately locked larger combination may exceed that count. Missing samples and Rule Off are excluded. The footer reports the active count.
 
-Humanize uses a fixed bounded variation per generated phrase, so subsequent loop repetitions remain stable.
+Short generated rolls/repeats remain available through each lane's Roll Amount; this is separate from the MAIN Note Repeat switch for held physical pads. New-project defaults keep hats at1/8,85%density,20%roll; percussion density45%; FX/Texture/Sub/Crash start at1/4 and25%density. Existing project values, manual Division/Density/Roll/Length and sound assignments are preserved by Dice. **ROLL KIT** changes samples only.
 
-MAIN pad outlines flash for approximately120ms on incoming MIDI hits, repeated hits, generated pattern hits and auditions. This is a software screen indicator, not physical-pad LED control.
+Pattern locks preserve seed, manual steps, enabled state and captured private timing windows across random instrument changes. Direct edits and shared Swing/Humanize remain editable. Dice clears/regenerates all unlocked16-pad manual lanes, including inactive ones; locked edits survive. Generated auxiliary attacks never share a private sixteenth cell. Compatible grid cells are allocated first to avoid a chosen lane becoming silent purely because of a coarse division. Natural tails may overlap; choke groups still apply. Explicit manual edits may overlap and are never silently deleted to enforce the generator rule.
+
+**PREVIEW** uses Preview BPM; **FOLLOW HOST** takes priority and follows valid musical transport/BPM. STOP stops future host-follow hits. The adapted count-in guard has automated coverage; Crate Dice physical record/count-in acceptance is separate. COPY/PASTE/CLEAR operate on the selected lane's local bar. **EXPORT MIDI** writes a uniquely named type0/960PPQ file for the current1/2/4-bar cycle, including velocities, groove offsets, per-step edits and one baked Chance cycle. It uses the current pad note mapping. This is file export; the SDK cannot send generated MIDI into MPC sequencer tracks.
+
+The legacy4 PART mode retains first-matching Kick/Snare/Hat/Perc behavior and saved settings; the current instrument-randomization workflow is16 PAD. Named sound kits do not replace pattern parameters; full host projects retain all2,164 IDs, including the first2,148 unchanged IDs plus16 appended lock-window masks.
+
+MAIN pad outlines flash on incoming MIDI, repeats, generated hits and auditions. This is screen feedback, not physical-pad LED control. Further instructions are in the [manual](../../../docs/plugins/crate-dice/manual.md).
 
 ## Pad layout and classification
 
 Physical bottom row: Kick / Snare / Closed Hat / Open Hat. Next: Clap / Snap / Hat2 / Snare2. Next: Perc1–4. Top: FX / Texture / Sub / Crash. Source classification uses filenames and nearest parent folders inside the chosen root. Short aliases such as `bd`, `sd` and `hh` match tokens. Generic hats remain Hat unless explicitly identified as open or closed. Loops are excluded; unclassified files can be selected manually through **ALL WAVS** and assigned a role.
 
-The default MIDI layout is C Major with16 notes starting at MIDI24 (A1 / C0): `24,26,28,29,31,33,35,36,38,40,41,43,45,47,48,50`. LIBRARY also offers Chromatic36–51. These are note mappings, not hardware pad-identity messages; the host's Pad Perform settings determine the received notes. Physical mapping remains subject to actual device verification.
+The default MIDI layout is C Major with16 notes starting at MIDI24 (A1 / C0): `24,26,28,29,31,33,35,36,38,40,41,43,45,47,48,50`. LIBRARY also offers Chromatic36–51. These are note mappings, not hardware pad-identity messages; the host's Pad Perform settings determine the received notes. Actual owner A1/A2 input was24/26 and selected pads1/2; broader model/layout acceptance remains separate.
 
 Role colors are internal screen colors: kick/sub coral, snare/clap amber, hats cyan, percussion lavender and effects blue. No physical-pad LED synchronization is claimed; the pinned SDK exposes no documented LED-color interface.
 

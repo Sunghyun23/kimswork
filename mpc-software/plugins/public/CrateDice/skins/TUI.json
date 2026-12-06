@@ -48896,25 +48896,10 @@
                     }
                 },
                 {
-                    "key": "CDButton186",
+                    "key": "CDLaneSelect0_0",
                     "value": {
                         "version": 2,
-                        "actions": [
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Parameter 1964",
-                                "additionalData": ""
-                            },
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress186",
-                                "additionalData": ""
-                            }
-                        ],
+                        "actions": [],
                         "backgroundData": {
                             "version": 1,
                             "focussed": {
@@ -48928,21 +48913,21 @@
                                 "image": ""
                             }
                         },
-                        "ignoreMousePresses": false,
+                        "ignoreMousePresses": true,
                         "disableCoarseDataWheel": false,
                         "componentsData": [
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "press artwork",
+                                    "name": "selected lane",
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "amber-178-24.png",
+                                        "onImage": "selected-178-24.png",
                                         "offImage": "dark-178-24.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 1,
+                                        "buttonId": 0,
+                                        "numButtonsInGroup": 16,
                                         "handleName": "Data",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -48952,35 +48937,9 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress186"
+                                            "value": "Parameter 65"
                                         }
                                     ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 0 178 24"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "text-262.png",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 2,
-                                        "imageType": "Regular",
-                                        "colour": "0",
-                                        "image": "text-262.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
                                 },
                                 "bounds": {
                                     "version": 1,
@@ -49037,22 +48996,428 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "press hit",
-                                    "type": "Slider",
+                                    "name": "select lane hit",
+                                    "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "sliderType": "ColourBar",
-                                        "direction": "Horizontal",
-                                        "backgroundColour": "00000000",
-                                        "outlineColour": "00000000",
-                                        "valueColour": "00000000",
-                                        "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress186"
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 0,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
                                     }
                                 },
                                 "handle remapping": {
                                     "version": 1,
-                                    "map": []
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect1_0",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 4,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2104"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 4,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect2_0",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 8,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2104"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 8,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect3_0",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 12,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2104"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 12,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
                                 },
                                 "bounds": {
                                     "version": 1,
@@ -51079,25 +51444,10 @@
                     }
                 },
                 {
-                    "key": "CDButton187",
+                    "key": "CDLaneSelect0_1",
                     "value": {
                         "version": 2,
-                        "actions": [
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Parameter 1965",
-                                "additionalData": ""
-                            },
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress187",
-                                "additionalData": ""
-                            }
-                        ],
+                        "actions": [],
                         "backgroundData": {
                             "version": 1,
                             "focussed": {
@@ -51111,21 +51461,21 @@
                                 "image": ""
                             }
                         },
-                        "ignoreMousePresses": false,
+                        "ignoreMousePresses": true,
                         "disableCoarseDataWheel": false,
                         "componentsData": [
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "press artwork",
+                                    "name": "selected lane",
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "amber-178-24.png",
+                                        "onImage": "selected-178-24.png",
                                         "offImage": "dark-178-24.png",
                                         "buttonId": 1,
-                                        "numButtonsInGroup": 1,
+                                        "numButtonsInGroup": 16,
                                         "handleName": "Data",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -51135,35 +51485,9 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress187"
+                                            "value": "Parameter 65"
                                         }
                                     ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 0 178 24"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "text-263.png",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 2,
-                                        "imageType": "Regular",
-                                        "colour": "0",
-                                        "image": "text-263.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
                                 },
                                 "bounds": {
                                     "version": 1,
@@ -51220,22 +51544,428 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "press hit",
-                                    "type": "Slider",
+                                    "name": "select lane hit",
+                                    "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "sliderType": "ColourBar",
-                                        "direction": "Horizontal",
-                                        "backgroundColour": "00000000",
-                                        "outlineColour": "00000000",
-                                        "valueColour": "00000000",
-                                        "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress187"
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
                                     }
                                 },
                                 "handle remapping": {
                                     "version": 1,
-                                    "map": []
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect1_1",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 5,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2105"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 5,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect2_1",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 9,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2105"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 9,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect3_1",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 13,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2105"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 13,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
                                 },
                                 "bounds": {
                                     "version": 1,
@@ -53262,25 +53992,10 @@
                     }
                 },
                 {
-                    "key": "CDButton188",
+                    "key": "CDLaneSelect0_2",
                     "value": {
                         "version": 2,
-                        "actions": [
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Parameter 1966",
-                                "additionalData": ""
-                            },
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress188",
-                                "additionalData": ""
-                            }
-                        ],
+                        "actions": [],
                         "backgroundData": {
                             "version": 1,
                             "focussed": {
@@ -53294,21 +54009,21 @@
                                 "image": ""
                             }
                         },
-                        "ignoreMousePresses": false,
+                        "ignoreMousePresses": true,
                         "disableCoarseDataWheel": false,
                         "componentsData": [
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "press artwork",
+                                    "name": "selected lane",
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "amber-178-24.png",
+                                        "onImage": "selected-178-24.png",
                                         "offImage": "dark-178-24.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 1,
+                                        "buttonId": 2,
+                                        "numButtonsInGroup": 16,
                                         "handleName": "Data",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -53318,35 +54033,9 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress188"
+                                            "value": "Parameter 65"
                                         }
                                     ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 0 178 24"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "text-264.png",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 2,
-                                        "imageType": "Regular",
-                                        "colour": "0",
-                                        "image": "text-264.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
                                 },
                                 "bounds": {
                                     "version": 1,
@@ -53403,22 +54092,428 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "press hit",
-                                    "type": "Slider",
+                                    "name": "select lane hit",
+                                    "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "sliderType": "ColourBar",
-                                        "direction": "Horizontal",
-                                        "backgroundColour": "00000000",
-                                        "outlineColour": "00000000",
-                                        "valueColour": "00000000",
-                                        "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress188"
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 2,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
                                     }
                                 },
                                 "handle remapping": {
                                     "version": 1,
-                                    "map": []
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect1_2",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 6,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2106"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 6,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect2_2",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 10,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2106"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 10,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect3_2",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 14,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2106"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 14,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
                                 },
                                 "bounds": {
                                     "version": 1,
@@ -55445,25 +56540,10 @@
                     }
                 },
                 {
-                    "key": "CDButton189",
+                    "key": "CDLaneSelect0_3",
                     "value": {
                         "version": 2,
-                        "actions": [
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Parameter 1967",
-                                "additionalData": ""
-                            },
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress189",
-                                "additionalData": ""
-                            }
-                        ],
+                        "actions": [],
                         "backgroundData": {
                             "version": 1,
                             "focussed": {
@@ -55477,21 +56557,21 @@
                                 "image": ""
                             }
                         },
-                        "ignoreMousePresses": false,
+                        "ignoreMousePresses": true,
                         "disableCoarseDataWheel": false,
                         "componentsData": [
                             {
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "press artwork",
+                                    "name": "selected lane",
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "amber-178-24.png",
+                                        "onImage": "selected-178-24.png",
                                         "offImage": "dark-178-24.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 1,
+                                        "buttonId": 3,
+                                        "numButtonsInGroup": 16,
                                         "handleName": "Data",
                                         "gestureBehaviour": "Instant"
                                     }
@@ -55501,35 +56581,9 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress189"
+                                            "value": "Parameter 65"
                                         }
                                     ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 0 178 24"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "text-265.png",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 2,
-                                        "imageType": "Regular",
-                                        "colour": "0",
-                                        "image": "text-265.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
                                 },
                                 "bounds": {
                                     "version": 1,
@@ -55586,22 +56640,428 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "press hit",
-                                    "type": "Slider",
+                                    "name": "select lane hit",
+                                    "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "sliderType": "ColourBar",
-                                        "direction": "Horizontal",
-                                        "backgroundColour": "00000000",
-                                        "outlineColour": "00000000",
-                                        "valueColour": "00000000",
-                                        "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress189"
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 3,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
                                     }
                                 },
                                 "handle remapping": {
                                     "version": 1,
-                                    "map": []
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect1_3",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 7,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2107"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 7,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect2_3",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 11,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2107"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 11,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDLaneSelect3_3",
+                    "value": {
+                        "version": 2,
+                        "actions": [],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": true,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "selected lane",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "selected-178-24.png",
+                                        "offImage": "dark-178-24.png",
+                                        "buttonId": 15,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 178 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 18.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 2107"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "6 0 166 24"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "select lane hit",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "hit.png",
+                                        "offImage": "hit.png",
+                                        "buttonId": 15,
+                                        "numButtonsInGroup": 16,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 65"
+                                        }
+                                    ]
                                 },
                                 "bounds": {
                                     "version": 1,
@@ -57628,7 +59088,7 @@
                     }
                 },
                 {
-                    "key": "Radio284",
+                    "key": "Radio296",
                     "value": {
                         "version": 2,
                         "actions": [],
@@ -57686,13 +59146,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-266.png",
+                                    "name": "text-262.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-266.png"
+                                        "image": "text-262.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -57746,7 +59206,7 @@
                     }
                 },
                 {
-                    "key": "Radio285",
+                    "key": "Radio297",
                     "value": {
                         "version": 2,
                         "actions": [],
@@ -57804,13 +59264,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-267.png",
+                                    "name": "text-263.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-267.png"
+                                        "image": "text-263.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -57864,7 +59324,7 @@
                     }
                 },
                 {
-                    "key": "Radio286",
+                    "key": "Radio298",
                     "value": {
                         "version": 2,
                         "actions": [],
@@ -57922,13 +59382,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-268.png",
+                                    "name": "text-264.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-268.png"
+                                        "image": "text-264.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -57982,7 +59442,7 @@
                     }
                 },
                 {
-                    "key": "Radio287",
+                    "key": "Radio299",
                     "value": {
                         "version": 2,
                         "actions": [],
@@ -58040,13 +59500,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-269.png",
+                                    "name": "text-265.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-269.png"
+                                        "image": "text-265.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -58100,7 +59560,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob190",
+                    "key": "CDKnob186",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -58161,7 +59621,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob191",
+                    "key": "CDKnob187",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -58222,7 +59682,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob192",
+                    "key": "CDKnob188",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -58283,7 +59743,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob193",
+                    "key": "CDKnob189",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -58368,13 +59828,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-270.png",
+                                    "name": "text-266.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-270.png"
+                                        "image": "text-266.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -58394,8 +59854,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob190",
-                                    "type": "CDKnob190",
+                                    "name": "CDKnob186",
+                                    "type": "CDKnob186",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -58465,13 +59925,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-271.png",
+                                    "name": "text-267.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-271.png"
+                                        "image": "text-267.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -58491,8 +59951,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob191",
-                                    "type": "CDKnob191",
+                                    "name": "CDKnob187",
+                                    "type": "CDKnob187",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -58562,13 +60022,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-272.png",
+                                    "name": "text-268.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-272.png"
+                                        "image": "text-268.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -58588,8 +60048,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob192",
-                                    "type": "CDKnob192",
+                                    "name": "CDKnob188",
+                                    "type": "CDKnob188",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -58659,13 +60119,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-273.png",
+                                    "name": "text-269.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-273.png"
+                                        "image": "text-269.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -58685,8 +60145,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob193",
-                                    "type": "CDKnob193",
+                                    "name": "CDKnob189",
+                                    "type": "CDKnob189",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -58756,7 +60216,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob194",
+                    "key": "CDKnob190",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -58817,7 +60277,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob195",
+                    "key": "CDKnob191",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -58878,7 +60338,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob196",
+                    "key": "CDKnob192",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -58939,7 +60399,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob197",
+                    "key": "CDKnob193",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -59024,13 +60484,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-274.png",
+                                    "name": "text-270.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-274.png"
+                                        "image": "text-270.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -59050,8 +60510,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob194",
-                                    "type": "CDKnob194",
+                                    "name": "CDKnob190",
+                                    "type": "CDKnob190",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -59121,13 +60581,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-275.png",
+                                    "name": "text-271.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-275.png"
+                                        "image": "text-271.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -59147,8 +60607,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob195",
-                                    "type": "CDKnob195",
+                                    "name": "CDKnob191",
+                                    "type": "CDKnob191",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -59218,13 +60678,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-276.png",
+                                    "name": "text-272.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-276.png"
+                                        "image": "text-272.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -59244,8 +60704,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob196",
-                                    "type": "CDKnob196",
+                                    "name": "CDKnob192",
+                                    "type": "CDKnob192",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -59315,13 +60775,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-277.png",
+                                    "name": "text-273.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-277.png"
+                                        "image": "text-273.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -59341,8 +60801,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob197",
-                                    "type": "CDKnob197",
+                                    "name": "CDKnob193",
+                                    "type": "CDKnob193",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -59412,7 +60872,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob198",
+                    "key": "CDKnob194",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -59473,7 +60933,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob199",
+                    "key": "CDKnob195",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -59534,7 +60994,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob200",
+                    "key": "CDKnob196",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -59595,7 +61055,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob201",
+                    "key": "CDKnob197",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -59680,13 +61140,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-278.png",
+                                    "name": "text-274.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-278.png"
+                                        "image": "text-274.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -59706,8 +61166,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob198",
-                                    "type": "CDKnob198",
+                                    "name": "CDKnob194",
+                                    "type": "CDKnob194",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -59777,13 +61237,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-279.png",
+                                    "name": "text-275.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-279.png"
+                                        "image": "text-275.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -59803,8 +61263,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob199",
-                                    "type": "CDKnob199",
+                                    "name": "CDKnob195",
+                                    "type": "CDKnob195",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -59874,13 +61334,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-280.png",
+                                    "name": "text-276.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-280.png"
+                                        "image": "text-276.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -59900,8 +61360,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob200",
-                                    "type": "CDKnob200",
+                                    "name": "CDKnob196",
+                                    "type": "CDKnob196",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -59996,13 +61456,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-282.png",
+                                    "name": "text-278.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-282.png"
+                                        "image": "text-278.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -60110,13 +61570,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-281.png",
+                                    "name": "text-277.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-281.png"
+                                        "image": "text-277.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -60136,8 +61596,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob201",
-                                    "type": "CDKnob201",
+                                    "name": "CDKnob197",
+                                    "type": "CDKnob197",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -60207,7 +61667,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob202",
+                    "key": "CDKnob198",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -60268,7 +61728,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob203",
+                    "key": "CDKnob199",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -60329,7 +61789,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob204",
+                    "key": "CDKnob200",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -60390,7 +61850,7 @@
                     }
                 },
                 {
-                    "key": "CDKnob205",
+                    "key": "CDKnob201",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -60475,13 +61935,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-283.png",
+                                    "name": "text-279.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-283.png"
+                                        "image": "text-279.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -60501,8 +61961,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob202",
-                                    "type": "CDKnob202",
+                                    "name": "CDKnob198",
+                                    "type": "CDKnob198",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -60572,13 +62032,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-284.png",
+                                    "name": "text-280.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-284.png"
+                                        "image": "text-280.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -60598,8 +62058,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob203",
-                                    "type": "CDKnob203",
+                                    "name": "CDKnob199",
+                                    "type": "CDKnob199",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -60669,13 +62129,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-285.png",
+                                    "name": "text-281.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-285.png"
+                                        "image": "text-281.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -60695,8 +62155,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob204",
-                                    "type": "CDKnob204",
+                                    "name": "CDKnob200",
+                                    "type": "CDKnob200",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -60766,13 +62226,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-286.png",
+                                    "name": "text-282.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-286.png"
+                                        "image": "text-282.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -60792,8 +62252,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDKnob205",
-                                    "type": "CDKnob205",
+                                    "name": "CDKnob201",
+                                    "type": "CDKnob201",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -60863,7 +62323,7 @@
                     }
                 },
                 {
-                    "key": "Radio310",
+                    "key": "Radio322",
                     "value": {
                         "version": 2,
                         "actions": [],
@@ -60921,13 +62381,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-287.png",
+                                    "name": "text-283.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-287.png"
+                                        "image": "text-283.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -60981,7 +62441,7 @@
                     }
                 },
                 {
-                    "key": "Radio311",
+                    "key": "Radio323",
                     "value": {
                         "version": 2,
                         "actions": [],
@@ -61039,13 +62499,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-288.png",
+                                    "name": "text-284.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-288.png"
+                                        "image": "text-284.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -61099,7 +62559,7 @@
                     }
                 },
                 {
-                    "key": "CDButton206",
+                    "key": "CDButton202",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -61114,7 +62574,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress206",
+                                "handleName": "Local/2/cdPress202",
                                 "additionalData": ""
                             }
                         ],
@@ -61155,7 +62615,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress206"
+                                            "value": "Local/2/cdPress202"
                                         }
                                     ]
                                 },
@@ -61172,13 +62632,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-289.png",
+                                    "name": "text-285.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-289.png"
+                                        "image": "text-285.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -61208,7 +62668,7 @@
                                         "outlineColour": "00000000",
                                         "valueColour": "00000000",
                                         "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress206"
+                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress202"
                                     }
                                 },
                                 "handle remapping": {
@@ -61228,7 +62688,7 @@
                     }
                 },
                 {
-                    "key": "CDButton207",
+                    "key": "CDButton203",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -61243,7 +62703,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress207",
+                                "handleName": "Local/2/cdPress203",
                                 "additionalData": ""
                             }
                         ],
@@ -61284,7 +62744,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress207"
+                                            "value": "Local/2/cdPress203"
                                         }
                                     ]
                                 },
@@ -61301,13 +62761,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-290.png",
+                                    "name": "text-286.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-290.png"
+                                        "image": "text-286.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -61337,7 +62797,7 @@
                                         "outlineColour": "00000000",
                                         "valueColour": "00000000",
                                         "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress207"
+                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress203"
                                     }
                                 },
                                 "handle remapping": {
@@ -61357,7 +62817,7 @@
                     }
                 },
                 {
-                    "key": "CDButton208",
+                    "key": "CDButton204",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -61372,7 +62832,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress208",
+                                "handleName": "Local/2/cdPress204",
                                 "additionalData": ""
                             }
                         ],
@@ -61413,7 +62873,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress208"
+                                            "value": "Local/2/cdPress204"
                                         }
                                     ]
                                 },
@@ -61430,13 +62890,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-291.png",
+                                    "name": "text-287.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-291.png"
+                                        "image": "text-287.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -61466,7 +62926,7 @@
                                         "outlineColour": "00000000",
                                         "valueColour": "00000000",
                                         "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress208"
+                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress204"
                                     }
                                 },
                                 "handle remapping": {
@@ -61486,7 +62946,7 @@
                     }
                 },
                 {
-                    "key": "CDButton209",
+                    "key": "CDButton205",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -61501,7 +62961,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress209",
+                                "handleName": "Local/2/cdPress205",
                                 "additionalData": ""
                             }
                         ],
@@ -61542,7 +63002,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress209"
+                                            "value": "Local/2/cdPress205"
                                         }
                                     ]
                                 },
@@ -61559,13 +63019,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-292.png",
+                                    "name": "text-288.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-292.png"
+                                        "image": "text-288.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -61595,7 +63055,7 @@
                                         "outlineColour": "00000000",
                                         "valueColour": "00000000",
                                         "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress209"
+                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress205"
                                     }
                                 },
                                 "handle remapping": {
@@ -61615,7 +63075,7 @@
                     }
                 },
                 {
-                    "key": "CDButton210",
+                    "key": "CDButton206",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -61630,7 +63090,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress210",
+                                "handleName": "Local/2/cdPress206",
                                 "additionalData": ""
                             }
                         ],
@@ -61671,7 +63131,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress210"
+                                            "value": "Local/2/cdPress206"
                                         }
                                     ]
                                 },
@@ -61688,13 +63148,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-293.png",
+                                    "name": "text-289.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-293.png"
+                                        "image": "text-289.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -61724,7 +63184,7 @@
                                         "outlineColour": "00000000",
                                         "valueColour": "00000000",
                                         "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress210"
+                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress206"
                                     }
                                 },
                                 "handle remapping": {
@@ -62808,8 +64268,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton186",
-                                    "type": "CDButton186",
+                                    "name": "CDLaneSelect0_0",
+                                    "type": "CDLaneSelect0_0",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -62825,12 +64285,111 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 1,
+                                    "version": 2,
                                     "acceptsHWFocus": "Children",
-                                    "showWhenDataModelInvalid": "Show",
+                                    "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 132 178 24"
+                                    "bounds": "24 132 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect1_0",
+                                    "type": "CDLaneSelect1_0",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 132 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/1/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect2_0",
+                                    "type": "CDLaneSelect2_0",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 132 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect3_0",
+                                    "type": "CDLaneSelect3_0",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 132 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/3/4/Parameter 1957"
+                                    ]
                                 }
                             },
                             {
@@ -63390,8 +64949,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton187",
-                                    "type": "CDButton187",
+                                    "name": "CDLaneSelect0_1",
+                                    "type": "CDLaneSelect0_1",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -63407,12 +64966,111 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 1,
+                                    "version": 2,
                                     "acceptsHWFocus": "Children",
-                                    "showWhenDataModelInvalid": "Show",
+                                    "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 202 178 24"
+                                    "bounds": "24 202 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect1_1",
+                                    "type": "CDLaneSelect1_1",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 202 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/1/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect2_1",
+                                    "type": "CDLaneSelect2_1",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 202 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect3_1",
+                                    "type": "CDLaneSelect3_1",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 202 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/3/4/Parameter 1957"
+                                    ]
                                 }
                             },
                             {
@@ -63972,8 +65630,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton188",
-                                    "type": "CDButton188",
+                                    "name": "CDLaneSelect0_2",
+                                    "type": "CDLaneSelect0_2",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -63989,12 +65647,111 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 1,
+                                    "version": 2,
                                     "acceptsHWFocus": "Children",
-                                    "showWhenDataModelInvalid": "Show",
+                                    "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 272 178 24"
+                                    "bounds": "24 272 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect1_2",
+                                    "type": "CDLaneSelect1_2",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 272 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/1/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect2_2",
+                                    "type": "CDLaneSelect2_2",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 272 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect3_2",
+                                    "type": "CDLaneSelect3_2",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 272 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/3/4/Parameter 1957"
+                                    ]
                                 }
                             },
                             {
@@ -64554,8 +66311,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton189",
-                                    "type": "CDButton189",
+                                    "name": "CDLaneSelect0_3",
+                                    "type": "CDLaneSelect0_3",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -64571,12 +66328,111 @@
                                     ]
                                 },
                                 "bounds": {
-                                    "version": 1,
+                                    "version": 2,
                                     "acceptsHWFocus": "Children",
-                                    "showWhenDataModelInvalid": "Show",
+                                    "showWhenDataModelInvalid": "Hide",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "24 342 178 24"
+                                    "bounds": "24 342 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/0/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect1_3",
+                                    "type": "CDLaneSelect1_3",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 342 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/1/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect2_3",
+                                    "type": "CDLaneSelect2_3",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 342 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/2/4/Parameter 1957"
+                                    ]
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDLaneSelect3_3",
+                                    "type": "CDLaneSelect3_3",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 2,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Hide",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "24 342 178 24",
+                                    "additionalInvalidatingHandles": [
+                                        "IndexedEnabling/3/4/Parameter 1957"
+                                    ]
                                 }
                             },
                             {
@@ -65664,8 +67520,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Radio284",
-                                    "type": "Radio284",
+                                    "name": "Radio296",
+                                    "type": "Radio296",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -65693,8 +67549,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Radio285",
-                                    "type": "Radio285",
+                                    "name": "Radio297",
+                                    "type": "Radio297",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -65722,8 +67578,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Radio286",
-                                    "type": "Radio286",
+                                    "name": "Radio298",
+                                    "type": "Radio298",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -65751,8 +67607,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Radio287",
-                                    "type": "Radio287",
+                                    "name": "Radio299",
+                                    "type": "Radio299",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -65950,8 +67806,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Radio310",
-                                    "type": "Radio310",
+                                    "name": "Radio322",
+                                    "type": "Radio322",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -65979,8 +67835,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "Radio311",
-                                    "type": "Radio311",
+                                    "name": "Radio323",
+                                    "type": "Radio323",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -66008,8 +67864,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton206",
-                                    "type": "CDButton206",
+                                    "name": "CDButton202",
+                                    "type": "CDButton202",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -66037,8 +67893,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton207",
-                                    "type": "CDButton207",
+                                    "name": "CDButton203",
+                                    "type": "CDButton203",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -66066,8 +67922,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton208",
-                                    "type": "CDButton208",
+                                    "name": "CDButton204",
+                                    "type": "CDButton204",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -66095,8 +67951,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton209",
-                                    "type": "CDButton209",
+                                    "name": "CDButton205",
+                                    "type": "CDButton205",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -66124,8 +67980,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton210",
-                                    "type": "CDButton210",
+                                    "name": "CDButton206",
+                                    "type": "CDButton206",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"

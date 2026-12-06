@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-06",
+  "version": "0.5.3",
+  "status": "local candidate; not published",
+  "previous_release_evidence": "release-0.3.0.json",
+  "changes": [
+    "Incoming note-on selects editor lane/page through atomic mailbox without editing steps",
+    "Direct lane-title selection with visible selected artwork",
+    "Preallocated per-instance audio/worker one-bar scratch replaces large render stack temporary",
+    "Cache generated/edited pattern until settings, bank, BPM or reset/recall changes; preserve2148IDs"
+  ],
+  "midi_notes": [
+    24,
+    26,
+    28,
+    29,
+    31,
+    33,
+    35,
+    36,
+    38,
+    40,
+    41,
+    43,
+    45,
+    47,
+    48,
+    50
+  ],
+  "compatibility": "UID and first2113 IDs retained.35 appended:32lane settings,2selected proxies,1readonly role flag;2148total. Editor bank choice appends More.",
+  "tests": {
+    "ubsan_core": 29,
+    "ubsan_sampler": 872,
+    "ubsan_workspace": 1089,
+    "repeat_timing": 112,
+    "repeat_audio_assertions": 316303,
+    "repeat_audio_cases": 9,
+    "native_arm32_arm64_builds": "pass",
+    "sdk_validator": "0 errors,0 warnings",
+    "host_simulator": "18PASS,1WARN,0FAIL;32frames/30seconds with procedural sample fixture; extra kit re-save normalization warning",
+    "skin_contract": "pass;16 direct page-specific lane selectors;64cells;4lane locks;4mapped banks",
+    "pattern_checks": 1885958,
+    "midi_export_checks": 5843,
+    "sixteen_pad_checks": 58339,
+    "mixed_lengths": "pass:1/2/4 independent periods in4Part and16Pad, exact timing/velocity repeats; disabled long lanes excluded",
+    "dense_four_bars": "pass:6144 events across16 closed hats at1/64T; no truncation",
+    "step_editor_checks": 1283472,
+    "desktop_timing": "0.24% average; not hardware CPU acceptance",
+    "random_rhythm_checks": 11043,
+    "manual_density_checks": 984,
+    "kick_variants": "152 distinct cell phrases across256seeds",
+    "limited_stack": {
+      "before": "native32KiB process thread terminated, exit138",
+      "after": "same32KiB reproducer passed; dense1200 live-edit blocks plus1200 cached blocks passed under UBSan",
+      "samples": 268800,
+      "pattern_frame_bytes_before": 49936,
+      "pattern_frame_bytes_after": 784,
+      "scope": "native compiler measurements; no hardware stack size inferred"
+    }
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "internal /nvme",
+    "preserved_personal_files": 69,
+    "status": "0.5.3 installed on internal /nvme;501file SHA256readback exact; app restarted",
+    "physical_pad_acceptance": "OWNER REPORTS FAILURE after0.5.3; not resolved. Preparing opt-in input capture0.5.4 to distinguish MIDI mapping/mailbox/UI.",
+    "hardware_crash_cause": "Not proven; limited-stack failure reproduced and repaired on native build",
+    "ui": "pass: remote MAIN pad2/3/13 selection and corresponding sample details, PATTERN title-pad3/12 selection without drawing; preview + dense1/64DOT/100%density/100%roll/4bars + Dice + ViewBar2 + density0 without a reproduced Internal Error",
+    "screenshot": "design/device-0.5.3/pattern-selection.png"
+  },
+  "binary_sha256": {
+    "native/crate-dice.dylib": "ea1992546613066922c2bccafffbe8ab1c94bfe8bdf07a56328b47e2bc91f0f3",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "9a8b09a0a4513c86d7f3dbaf72438b649da97c68f183375435228c188db56425",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "b7eb630f2d77da67d25a55a8c4c62ff77b5694e86a68f97788be4ea5a018df81"
+  },
+  "lock_regression": {
+    "cycles": 3,
+    "result": "pass: unlock changes kick sample; relock preserves it; saved lock values agree",
+    "device": "pass: restored original258-WAV source, disabled14-file portable copy as random source; kick wet11 held while locked and changed to dry17 after unlock; Roll Kit reported13 then14 changed",
+    "status": "fixed: named kit load no longer replaces registered source library with collected dependencies"
+  }
+}

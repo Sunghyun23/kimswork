@@ -42,3 +42,12 @@ assert len([name for name in defs if name.startswith("CDStepCell")])==64
 assert defs["CDLengthMenu"]["hideQLinkBounds"] is True
 
 assert defs["CDLaneAnchor"]["hideQLinkBounds"] is True
+
+for page in range(4):
+ for row in range(4):
+  selector=defs[f"CDLaneSelect{page}_{row}"]
+  hit=selector["componentsData"][-1]
+  assert hit["componentData"]["data"]["buttonId"]==page*4+row
+  assert hit["componentData"]["data"]["numButtonsInGroup"]==16
+  assert hit["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 65"}]
+print("16 lane-title selection surfaces target Selected Pad without step commands")

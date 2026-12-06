@@ -164,3 +164,21 @@ Owner rejects automatic BPM density compensation. Every generated auxiliary role
 Division defines straight/T/DOT candidate grid points for every auxiliary role. Density0% selects none and100% selects all available private points; intermediate values select a seeded subset. Available points are constrained by other active auxiliary lanes' private timing windows, so their actual count can be smaller than an unconstrained grid. Roll Amount0% adds no rolls;100% adds a short subdivision at every eligible selected point. Rule limits roll complexity. Swing/humanization/rolls stay inside the same private window. Natural sample tails can overlap; kick/snare can coincide with auxiliaries. Explicit manual step edits remain authoritative.
 
 Roll Pattern preserves all user divisions, densities, roll amounts, lengths and locks. Tempo changes only playback speed; no implicit subdivision/density change. Users can set slow64BPM hats to1/32 with higher density/roll while keeping kick/snare slow.1/2/4-bar periods, manual editing, MIDI and sample selection are retained. Existing2113 IDs remain unchanged;32 lane settings,2 selected proxies and1 read-only role flag append to2148 total. Host project/preset state preserves these settings.
+
+### 0.5.3 — select a drum without drawing a note
+
+While viewing PATTERN, play a drum pad to select its lane. The visible four-lane page follows automatically. Alternatively, touch the lane name at the left or use D MORE → SELECT PAD. Selection alone never creates or erases a note. Incoming MIDI uses the existing Notes/C Major mapping; generated preview and Note Repeat attacks do not steal selection. The selected title is highlighted.
+
+This candidate also moves temporary pattern storage out of the audio thread stack and reuses the rendered pattern until a relevant setting, bank or BPM changes. The limited-stack regression is fixed; actual MPC crash recurrence still needs confirmation.
+
+### 0.5.5 — physical-pad display synchronization
+
+A real A1/A2 trace confirmed correct MIDI mapping and internal selection, but the MPC screen retained an old cached value. The plugin now requests host idle callbacks and delivers selection, details and activity changes on the host UI side. This retains Notes/C Major mapping and never edits pattern notes merely by selecting a pad. See validation.json for actual hardware acceptance, separate from simulated MIDI/UI checks.
+
+### 0.5.7 — silent loading and restrained instrument Dice
+
+Loading a plugin/project is not an audition gesture. Duplicate host initialization writes no longer select/play the first kick. PLAY and explicit sample selection still audition. Physical MIDI selection is delivered through subscribed host UI idle; same-page changes update only selected controls and repeated hits on the same pad reuse the view.
+
+In16 PAD, Roll Pattern keeps the primary loaded Kick/Snare and randomly selects one available hat/ride timekeeper plus0–2 accents. Perc/Tom and small accents are weighted above FX/crashes/additional snares. Locked ON/OFF states, seeds, manual steps and captured timing windows remain unchanged. Missing samples/Rule Off are excluded. New-project hats use1/8,85%density and20%Roll Amount; percussion45%density; upper FX-family lanes1/4 and25%density. Dice preserves existing manual control values. Generated short rolls remain; MAIN Note Repeat is the separate held-pad feature. The footer shows the active count. Roll Kit remains sample-only.
+
+Locked lanes retain private windows when other active instruments change; grid-compatible free cells are allocated first. The first2,148 parameter IDs are unchanged and16 lock-window IDs append to2,164. Device and audio verification are recorded in validation.json; actual hardware latency milliseconds were not measured.

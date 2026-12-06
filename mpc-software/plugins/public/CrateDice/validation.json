@@ -1,79 +1,84 @@
 {
-  "date": "2026-12-06",
-  "version": "0.5.2",
-  "status": "local candidate; not published",
+  "date": "2026-12-07",
+  "version": "0.5.7",
+  "status": "local candidate installed and remotely checked; not published",
   "previous_release_evidence": "release-0.3.0.json",
+  "identity": {
+    "vendor": "kim",
+    "uid": "K5br",
+    "parameters": 2164,
+    "compatibility": "first2148 IDs/order unchanged;16 appended locked-window masks"
+  },
   "changes": [
-    "Seeded kick variation with downbeat anchor; snare2/4; randomized auxiliary lanes with private collision windows",
-    "Manual Division/Density/Roll Amount/Length for every non-Kick/Snare drum role; no tempo automation",
-    "C lane controls, B Rule/groove and D utility mapping; unused auxiliary controls hidden for anchors",
-    "Fix four-editor-bank enum; preserve2148 parameters and user settings across Dice/BPM/project recall",
-    "Selecting a generated note no longer creates an unintended manual override; length knob rendered once across role-specific views"
+    "Preallocated scratch fixes reproduced32KiB native render-stack termination; cache audio and worker patterns",
+    "Incoming MIDI selects lane/page without drawing; host idle subscription delivers UI notifications",
+    "Same-pad hits skip full refresh; same-page selection uses focused controls/captions",
+    "Random active primary Kick/Snare + one timekeeper +0\u20132weighted accents; locked settings/windows remain",
+    "Grid-aware collision ownership; all unlocked manual lanes regenerate; sound-kit Dice independent",
+    "Canonical duplicate initialization suppression prevents first-kick assignment and audition; explicit preview retained"
   ],
-  "midi_notes": [
-    24,
-    26,
-    28,
-    29,
-    31,
-    33,
-    35,
-    36,
-    38,
-    40,
-    41,
-    43,
-    45,
-    47,
-    48,
-    50
-  ],
-  "compatibility": "UID and first2113 IDs retained.35 appended:32lane settings,2selected proxies,1readonly role flag;2148total. Editor bank choice appends More.",
   "tests": {
     "ubsan_core": 29,
     "ubsan_sampler": 872,
-    "ubsan_workspace": 47,
+    "ubsan_workspace": 1264,
     "repeat_timing": 112,
     "repeat_audio_assertions": 316303,
-    "repeat_audio_cases": 9,
-    "native_arm32_arm64_builds": "pass",
-    "sdk_validator": "0 errors,0 warnings",
-    "host_simulator": "18 PASS,1 WARN,0 FAIL; all2148 parameters restore; re-saved extra kit chunk differs after normalization",
-    "skin_contract": "pass:64step cells,4lane locks,4native length overlays,16Q-Link assignments; MAIN mapping retained",
-    "pattern_checks": 1885958,
+    "legacy_pattern_checks": 1885958,
     "midi_export_checks": 5843,
-    "sixteen_pad_checks": 58339,
-    "mixed_lengths": "pass:1/2/4 independent periods in4Part and16Pad, exact timing/velocity repeats; disabled long lanes excluded",
-    "dense_four_bars": "pass:6144 events across16 closed hats at1/64T; no truncation",
+    "sixteen_pad_checks": 58939,
     "step_editor_checks": 1283472,
-    "desktop_timing": "0.24% average; not hardware CPU acceptance",
-    "random_rhythm_checks": 11043,
+    "random_rhythm_checks": 11107,
     "manual_density_checks": 984,
-    "kick_variants": "152 distinct cell phrases across256seeds"
+    "startup_silence_checks": 1412,
+    "startup_negative_control": "Without duplicate suppression the same test fails: host replay silently assigns first kick",
+    "limited_stack": {
+      "before": "32KiB render thread terminated exit138",
+      "after": "32KiB thread passed1200 live-edit +1200 cached blocks,268800 finite sample checks",
+      "nested_pattern_frame_bytes": {
+        "before": 49936,
+        "after": 784
+      },
+      "scope": "native measurements; no hardware stack size inferred"
+    },
+    "idle_ui_regression": "PASS: MIDI26\u2192pad2 with UI idle only, no screen touch/value polling; callbacks on UI thread",
+    "same_page_host_notifications": {
+      "full_refresh": 61,
+      "focused_refresh": 11,
+      "scope": "native focused test; not hardware latency milliseconds"
+    },
+    "builds": "native/arm32/arm64 pass",
+    "sdk_validator": "0 errors,0 warnings",
+    "skin_contract": "pass;64cells,16page-specific direct lane selectors,20knobs,4banks",
+    "host_simulator": "18PASS,1WARN,0FAIL;32frame/30second procedural-sample fixture; all2164 parameters restore; known extra-kit re-save normalization warning"
   },
   "device": {
     "model": "MPC XL",
     "os": "3.10.1.12",
-    "drive": "internal NVMe",
-    "preserved_personal_files": 69,
-    "status": "final0.5.2 installed on NVMe; official updater verified505 files; app restarted. Initial0.5.2 touch tests passed. Final restart is at Select Project with remote NEW PROJECT unresponsive; final common-Length visual recheck pending.",
-    "physical_qlink": "not rotated physically; native mapping and proxy tests passed",
-    "touch_density": "pass: hat0% removes generated notes;100% restores them; Perc settings independent and0% remains0 after Dice",
-    "touch_division_roll": "pass: hat division changed to1/32 and Roll Amount100%; Perc retained1/8 and20%",
-    "anchor_layout": "pass: Kick hides auxiliary controls and directs user to B RULE",
-    "installed_file_verification": "505 files matched official updater; includes69 preserved personal Content files. No SD access.",
-    "final_readback": "Additional export blocked by automatic approval review over drive identity uncertainty; existing install log explicitly identifies drive1 as internal nvme /nvme. No retry or additional device read performed.",
-    "final_layout_limit": "Common Length control change passed skin contract; actual final screen capture not obtained after restart."
+    "drive": "internal /nvme",
+    "installed_files_sha256_exact": 501,
+    "personal_content_files_preserved": 69,
+    "sd_access": "none",
+    "reload": "header plugin picker <none> then Crate Dice, successful without app restart; Ready/No sample assigned and85%hat default prove current build",
+    "startup_audio": {
+      "source": "actual Remote Screen USB-audio recording of unload/load",
+      "duration_seconds": 50.26,
+      "sample_rate": 44100,
+      "channels": 2,
+      "format": "PCM16",
+      "samples_per_channel": 2216192,
+      "peak": "exact zero / -inf dBFS",
+      "rms": "exact zero / -inf dBFS"
+    },
+    "random_instrumentation": "0.5.6 broad stage:7\u21929\u21927\u21924active, locked Perc note unchanged and Roll Kit preserved pattern. Final0.5.7:5\u21925\u21923active with primary anchors and one timekeeper; live Dice/Preview stable",
+    "selection": "MAIN pads2/3/13 details and PATTERN titles3/12 remote-tested in prior stage; current title3 and current controls verified; owner physical input153+events confirms correct mapping and functional UI after NeedIdle fix",
+    "physical_qlink": "not physically rotated in this task; mappings/proxies tested",
+    "diagnostic_capture": "QA marker and trace absent in final readback",
+    "screenshot": "design/device-0.5.7/pattern.png",
+    "limit": "No reproduced Internal Error during remote checks; exact original hardware crash cause not proven; end-to-end physical UI latency not measured"
   },
   "binary_sha256": {
-    "native/crate-dice.dylib": "eb3db74d7aa8b50670965bbc6d4dcb63dba3aee3985249d0fd5403dc3226b941",
-    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "5d9abbb6a7a8e6c11eff1122c005c87242e2e1ba86a7b0ede2eb023d87c29c0e",
-    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "d1b2590e6d9a8d201b64b54b48c78b1237126fc1110d77e2336ef1babe26a314"
-  },
-  "lock_regression": {
-    "cycles": 3,
-    "result": "pass: unlock changes kick sample; relock preserves it; saved lock values agree",
-    "device": "pass: restored original258-WAV source, disabled14-file portable copy as random source; kick wet11 held while locked and changed to dry17 after unlock; Roll Kit reported13 then14 changed",
-    "status": "fixed: named kit load no longer replaces registered source library with collected dependencies"
+    "native/crate-dice.dylib": "1e1b6e21ff5b518bb96cacd67c8a029e5bf1d66270c838b7eeb321cc43281313",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "f69d0e996b46b1a9070f2ac879e2a44623ad1fd81684a66f4bedc8eb22c57d39",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "cd7199feef1525d0eafa1644573a7ae43d6c1774d69ea8e2eb2d78feb8462959"
   }
 }
