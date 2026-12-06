@@ -1,7 +1,7 @@
 {
   "name": "Crate Dice",
   "manufacturer": "kim",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "format": "vst2",
   "kind": "instrument",
   "uid": "K5br",
@@ -10,7 +10,7 @@
   "category": "Drum",
   "file32": "VST/crate-dice-arm32.so",
   "file64": "VST/crate-dice-arm64.so",
-  "description": "Folder-based drum kit randomizer and portable MPC kit exporter. Development build.",
+  "description": "Drum-kit sampler with folder-based library selection, locked randomization and portable kit/XPM export.",
   "author": "kim",
   "url": "https://kimswork.app/",
   "license": "MIT"

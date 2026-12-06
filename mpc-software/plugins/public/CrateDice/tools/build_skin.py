@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Compile native-size original Crate Dice artwork and documented MPC TUI widgets."""
+import sys,json,math,random,copy
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+P=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1]
+SDK=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else P.parents[2]/'third_party/mpc-plugin-builder-sdk'
+sys.path.insert(0,str(SDK/'tools'));import gen_ui as g
+O=g.obj
+out=P/'skins';out.mkdir(exist_ok=True)
+for generated in out.glob('*.png'):
+ if not generated.name.startswith('._'):generated.unlink(missing_ok=True)
+meta=json.loads((P/'build/params.json').read_text())['params'];names={x['name']:x['index'] for x in meta}
+# SDK getParamName is presentation text; permanent index65 remains pad selection.
+H=lambda n:'Parameter '+str(names[n] if isinstance(n,str) else n)
+serif='/System/Library/Fonts/Supplemental/Arial.ttf'
+if not Path(serif).exists():serif='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+FONT=ImageFont.truetype
+rng=random.Random(19)
+def save(im,name):im.save(out/name);return name
+def plate(w,h,kind='dark'):
+ name=f'{kind}-{w}-{h}.png';target=out/name
+ if target.exists():return name
+ palettes={'dark':((27,39,54),(13,22,33)),'amber':((94,238,242),(45,194,212)),'selected':((28,49,64),(13,29,42)),'plain':((12,21,33),(6,13,22))}
+ top,bottom=palettes[kind];im=Image.new('RGBA',(w,h));px=im.load();grain=random.Random(w*7919+h*101+len(kind))
+ for y in range(h):
+  t=y/max(1,h-1)
+  for x in range(w):
+   # Quiet blue-black industrial surfaces; no vintage material noise.
+   noise=grain.gauss(0,.32);light=.8*math.sin(x*.008+y*.004)
+   vignette=-4*((x-w*.4)/max(w,1))**2
+   px[x,y]=tuple(max(0,min(255,round(top[c]*(1-t)+bottom[c]*t+noise+light+vignette))) for c in range(3))+(255,)
+ d=ImageDraw.Draw(im)
+ if kind!='plain':
+  d.rounded_rectangle((0,1,w-1,h-1),7,outline='#050b13',width=2)
+  d.rounded_rectangle((1,1,w-2,h-3),6,outline='#74f0f5' if kind=='selected' else ('#a2ffff' if kind=='amber' else '#566b80'),width=2 if kind=='selected' else 1)
+  d.line((8,3,w-9,3),fill='#adffff' if kind=='amber' else '#33485c')
+ return save(im,name)
+def textImage(text,w,h,size=23,color='#edf5ff'):
+ name='text-'+str(len(list(out.glob('text-*.png'))))+'.png';im=Image.new('RGBA',(w,h));d=ImageDraw.Draw(im);font=FONT(serif,size)
+ while size>9 and d.textbbox((0,0),text,font=font)[2]>w-12: size-=1;font=FONT(serif,max(size,9))
+ d.text((w/2,h/2),text,font=font,fill=color,anchor='mm');return save(im,name)
+# Assets are sized at runtime resolution. No concept-image crops or fake waveforms.
+save(Image.new('RGBA',(2,2),(0,0,0,0)),'hit.png')
+for locked in (False,True):
+ im=Image.open(out/plate(48,48,'amber' if locked else 'dark')).convert('RGBA');d=ImageDraw.Draw(im);ink='#082633' if locked else '#d7e4ef'
+ if locked:d.arc((15,7,34,29),180,360,fill=ink,width=4);d.line((15,17,15,26),fill=ink,width=4);d.line((34,17,34,26),fill=ink,width=4)
+ else:d.arc((21,5,40,26),180,355,fill=ink,width=4);d.line((21,15,21,26),fill=ink,width=4)
+ d.rounded_rectangle((12,23,37,42),3,fill=ink);save(im,'lock-on.png' if locked else 'lock-off.png')
+# Role tint and peak magnitude share the existing read-only waveform value.
+roleColors=['#a9bfcc','#ff807e','#ffc46b','#ffd279','#ffd279','#8ee6ed','#8ee6ed','#8ee6ed','#c7a6ef','#c7a6ef','#a9d9fc','#a9d9fc','#80c5ff','#80c5ff','#ff807e','#a9bfcc']
+wave=Image.new('RGBA',(6,16*512))
+for role,ink in enumerate(roleColors):
+ for i in range(1,32):
+  d=ImageDraw.Draw(wave);half=i*7/31;frame=role*32+i;d.line((3,frame*16+8-half,3,frame*16+8+half),fill=ink,width=3)
+save(wave,'wave-bars.png')
+orbit=Image.new('RGBA',(400,54));od=ImageDraw.Draw(orbit)
+od.arc((303,8,397,49),185,355,fill='#315a72',width=1);od.arc((320,2,397,43),0,185,fill='#6cdce4',width=1);od.line((306,47,383,7),fill='#3e7a91',width=1);od.ellipse((379,3,386,10),fill='#8ef3f5');save(orbit,'orbit.png')
+caret=Image.new('RGBA',(20,40));ImageDraw.Draw(caret).line([(4,17),(10,23),(16,17)],fill='#d7e9f5',width=2);save(caret,'caret.png')
+# Separate original charcoal control with an icy-cyan pointer, native resolution.
+base=Image.new('RGBA',(72,72));pixels=base.load();materialRng=random.Random(41)
+for yy in range(72):
+ for xx in range(72):
+  dx=xx-35.5;dy=yy-34.5;r=math.hypot(dx,dy)
+  if r>33:continue
+  if r>31.5:color=(6,12,20)
+  elif r>28:
+   light=.6+.27*(-dx-dy)/max(1,r)+.12*math.cos((r-28)*math.pi/3.5);color=tuple(round(c*light) for c in (88,110,131))
+  else:
+   angle=math.atan2(dy,dx);shine=.86+.20*math.cos(angle+2.1)+.13*math.cos(angle*2-.5);grain=materialRng.uniform(-2,2)+math.sin(r*4.4)*1.4;color=tuple(max(0,min(255,round(c*shine+grain))) for c in (35,48,62))
+  pixels[xx,yy]=(*color,255)
+knob=Image.new('RGBA',(88,88*127))
+for frame in range(127):
+ im=base.copy();d=ImageDraw.Draw(im);a=math.radians(135+270*frame/126);d.line((35.5+math.cos(a)*9,34.5+math.sin(a)*9,35.5+math.cos(a)*24,34.5+math.sin(a)*24),fill='#15333e',width=5);d.line((35.5+math.cos(a)*10,34.5+math.sin(a)*10,35.5+math.cos(a)*23,34.5+math.sin(a)*23),fill='#76edf1',width=3);
+ bezel=Image.new('RGBA',(88,88));bd=ImageDraw.Draw(bezel)
+ bd.ellipse((8,9,80,81),fill='#050b13',outline='#52687c',width=1)
+ for tick in range(11):
+  angle=math.radians(135+270*tick/10);bd.line((44+math.cos(angle)*39,44+math.sin(angle)*39,44+math.cos(angle)*42,44+math.sin(angle)*42),fill='#7692a6',width=1)
+ bezel.alpha_composite(im,(8,8));ImageDraw.Draw(bezel).arc((7,8,81,82),135,135+270*frame/126,fill='#72cbdc',width=2);knob.alpha_composite(bezel,(0,frame*88))
+save(knob,'knob.png')
+for state,ink in [('on','#08232e'),('off','#d5e5f1')]:
+ im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im);d.line([(16,1),(30,8),(30,24),(16,31),(2,24),(2,8),(16,1)],fill=ink,width=2);d.line([(2,8),(16,15),(30,8)],fill=ink,width=2);d.line([(16,15),(16,31)],fill=ink,width=2)
+ for xx,yy in [(16,7),(7,16),(10,24),(23,15),(23,23)]:d.ellipse((xx-1,yy-1,xx+1,yy+1),fill=ink)
+ save(im,'dice-'+state+'.png')
+# Matching lightweight cool-white utility icons; never baked text into hit targets.
+for symbol in ('library','load','save','export'):
+ im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im);ink='#d5e5f1'
+ if symbol in ('library','load'):
+  d.line([(2,27),(2,8),(11,8),(15,12),(30,12),(30,27),(2,27)],fill=ink,width=2)
+ elif symbol=='save':
+  d.rectangle((3,3,29,29),outline=ink,width=2);d.rectangle((8,3,23,13),outline=ink,width=2);d.rectangle((8,20,24,29),outline=ink,width=2)
+ else:
+  d.line([(3,20),(3,29),(29,29),(29,20)],fill=ink,width=2);d.line([(16,23),(16,2),(9,10),(16,2),(23,10)],fill=ink,width=2)
+ save(im,'footer-'+symbol+'.png')
+# Role typography uses runtime film strips, preserving dynamic role selection.
+roleNames=['UNASSIGNED','KICK','SNARE','CLAP','SNAP','CLOSED HAT','OPEN HAT','HAT','PERC','TOM','CRASH','RIDE','FX','TEXTURE','SUB','LOOP'][:16]
+for pad in range(16):
+ strip=Image.new('RGBA',(219,36*16))
+ for role,name in enumerate(roleNames):
+  if role==8 and pad in range(8,12):name+=' '+str(pad-7)
+  if role==2 and pad==7:name+=' 2'
+  if role==7 and pad==6:name+=' 2'
+  text=str(pad+1)+' '+name;font=FONT(serif,21);d=ImageDraw.Draw(strip)
+  size=21
+  while d.textbbox((0,0),text,font=font)[2]>147:size-=1;font=FONT(serif,size)
+  d.line((5,role*36+2,213,role*36+2),fill=roleColors[role],width=3);d.text((64,role*36+22),text,font=font,fill='#edf5ff',anchor='lm')
+ save(strip,'role-'+str(pad)+'.png')
+
+def img(file,b,handle=None,frames=None):
+ data=O(('version',2),('imageType','FilmStrip' if frames else 'Regular'),('colour','0'),('image',file))
+ if frames:data.extend([('numFrames',frames),('handleName',handle),('animated',False)])
+ return g.entry(file,'Image',data,b,'No','Show','Always')
+def label(text,b,size=21,handle=None,color='ffedf5ff',left=False):
+ data=g.label_data('Value' if handle else 'Text',color,size,'left verticallyCentred' if left else 'horizontallyCentred verticallyCentred',None if handle else text)
+ return g.entry(text or 'value','Label',data,b,'No','Show','Always',remap=[('Data',handle or 'Parameter 0')])
+def heading(text,b,size=25):
+ x,y,w,h=map(int,b.split());return img(textImage(text,w,h,size),b)
+def panel(b,kind='dark'):
+ x,y,w,h=map(int,b.split());return img(plate(w,h,kind),b)
+def inst(name,b,handle='Parameter 0'):
+ return g.entry(name,name,O(('version',1),('handleName','Data')),b,'Children','Show','Always',remap=[('Data',handle)])
+def define(name,children,actions=None,bg='00000000',hide=False):
+ definition=g.component_definition(actions or [],children,bg,ignore_mouse=not bool(actions))
+ if hide:definition[0]=('version',4);definition.insert(-1,('hideQLinkBounds',True))
+ defs.append(O(('key',name),('value',definition)))
+def conditional(entry,handle):
+ bounds=next(v for k,v in entry if k=='bounds');bounds[0]=('version',2)
+ for i,(key,value) in enumerate(bounds):
+  if key=='showWhenDataModelInvalid':bounds[i]=(key,'Hide')
+ bounds.append(('additionalInvalidatingHandles',[handle]));return entry
+counter=0
+# Known-working continuous reset surface: visual press ends when the finger lifts;
+# command itself toggles on Mouse Down and the engine accepts both edges.
+def button(text,key,b,kind='dark',enabled=None):
+ global counter
+ counter+=1;name='CDButton'+str(counter);local='Local/2/cdPress'+str(counter);x,y,w,h=map(int,b.split())
+ children=[g.entry('press artwork','Button',g.button_data(plate(w,h,'amber'),plate(w,h,kind),1,1),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',local)]),img(textImage(text,w,h,22,'#08232e' if kind=='amber' else '#edf5ff'),f'0 0 {w} {h}')]
+ surface=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','ResetOnGestureEnd/'+local))
+ if text in ('LIBRARY','LOAD KIT','SAVE KIT','ROLL KIT','EXPORT XPM'):
+  children[1]=img(textImage(text,w-56,h,23,'#08232e' if kind=='amber' else '#edf5ff'),f'48 0 {w-56} {h}');children.append(img(('dice-on.png' if kind=='amber' else 'dice-off.png') if text=='ROLL KIT' else 'footer-'+text.split()[0].lower()+'.png',f'14 {(h-32)//2} 32 32'))
+ children.append(g.entry('press hit','Slider',surface,f'0 0 {w} {h}','No','Show','Always'))
+ define(name,children,[g.action('Mouse Down','Toggle Switch',H(key),''),g.action('Mouse Down','Toggle Switch',local,'')])
+ entry=inst(name,b)
+ return conditional(entry,'NonZero/'+H(enabled)) if enabled else entry
+def radio(text,index,count,key,b):
+ x,y,w,h=map(int,b.split());name='Radio'+str(len(defs));define(name,[g.entry('radio','Button',g.button_data(plate(w,h,'selected'),plate(w,h),index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))]),label(text,f'0 0 {w} {h}',20),g.entry('radio hit','Button',g.button_data('hit.png','hit.png',index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))])]);return inst(name,b)
+def dynamicButton(prefix,key,handle,b):
+ entry=button('',key,b);typ=next(v for k,v in next(v for k,v in entry if k=='componentData') if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');parts.insert(-1,heading(prefix,'8 0 82 40',17));parts.insert(-1,label('','94 0 194 40',17,handle,left=True));parts.insert(-1,img('caret.png','288 0 20 40'));return entry
+def roleButton(b):
+ entry=radio('',7,9,'View',b);typ=next(v for k,v in next(v for k,v in entry if k=='componentData') if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');parts.insert(-1,heading('ROLE:','8 0 82 40',17));parts.insert(-1,label('','94 0 194 40',20,H('Pad Role'),left=True));parts.insert(-1,img('caret.png','288 0 20 40'));return entry
+defs=[]
+main=[panel('0 0 1280 628','plain'),img('orbit.png','8 0 400 54'),heading('CRATE DICE','18 8 330 44',34),panel('420 8 440 44'),label('', '432 10 416 40',28,H('Kit Name')),panel('14 61 1252 43'),label('', '30 64 710 38',22,H('Sources'),left=True),button('+ FOLDER','Drives','1010 62 254 42'),panel('14 105 894 27'),heading('16 PADS','24 104 130 29',20),button('UNLOCK ALL','Unlock All','726 101 182 34')]
+# +FOLDER from MAIN needs add-folder purpose, handled explicitly in the controller.
+main.append(button('SOURCE FOLDERS','Library','758 62 240 42'))
+for row in range(4):
+ for col in range(4):
+  pad=(3-row)*4+col; x=14+col*225;y=137+row*98;w=219;h=94
+  main.append(g.entry('pad artwork','Button',g.button_data(plate(w,h,'selected'),plate(w,h),pad,16),f'{x} {y} {w} {h}','No','Show','Always',remap=[('Data','Parameter 65')]))
+  main.append(img('role-'+str(pad)+'.png',f'{x} {y} 219 36',H('Role Frame '+str(pad+1)),16))
+  for bin in range(16):main.append(img('wave-bars.png',f'{x+13+bin*12} {y+69} 6 16',H('Wave '+str(pad*16+bin)),512))
+  main.append(label('',f'{x+64} {y+36} 149 27',17,H('Sample '+str(pad+1)),left=True))
+  main.append(g.entry('select pad','Button',g.button_data('hit.png','hit.png',pad,16),f'{x} {y} {w} {h}','Yes','Show','Always',remap=[('Data','Parameter 65')]))
+  main.append(g.entry('pad lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'{x+8} {y+8} 48 48','No','Show','Always',remap=[('Data',H('Lock '+str(pad+1)))]))
+main.extend([panel('928 110 338 425'),label('','940 119 314 35',24,'Parameter 376'),panel('941 163 314 42'),button('<','Sample Prev','941 163 46 42'),label('','991 163 213 42',18,H('Sample Name')),button('>','Sample Next','1209 163 46 42'),button('CHOOSE SAMPLE','Choose Sample','941 216 198 42'),button('PLAY','Audition','1147 216 108 42','amber'),dynamicButton('SOURCE:', 'Pad Sources',H('Pad Source'),'941 272 314 40'),roleButton('941 323 314 40')])
+for i,(title,key) in enumerate([('LEVEL','Pad Level'),('TUNE','Pad Tune'),('DECAY','Pad Decay')]):
+ x=942+i*105;main.append(heading(title,f'{x} 374 99 27',19));main.append(g.entry(title,'Knob',g.knob_filmstrip_data('knob.png',127,'Vertical'),f'{x+5} 398 88 88','Yes','Show','Always',remap=[('Data',H(key))]));main.append(panel(f'{x+3} 491 93 30'));main.append(label('',f'{x+3} 491 93 30',20,'WithSuffix['+{'LEVEL':' dB','TUNE':' st','DECAY':' ms'}[title]+']/'+H(key)))
+main.append(label('','18 539 1246 25',20,H('Status'),left=True))
+for i,(title,key) in enumerate([('LIBRARY','Library'),('LOAD KIT','Load Kit'),('SAVE KIT','Save Kit'),('ROLL KIT','Roll Kit'),('EXPORT XPM','Export XPM')]):
+ b=f'{14+i*252} 566 242 55'
+ if key=='Roll Kit':main.append(panel(b));main.append(img('dice-off.png','784 577 32 32'));main.append(heading('ROLL KIT','818 566 178 55',23));main.append(button(title,key,b,'amber','Can Roll'))
+ else:main.append(button(title,key,b))
+define('CDMain',main)
+# Generic paged lists: folders, sources, samples, saved kits, pad role/source.
+for view,title in [(1,'CHOOSE FOLDER'),(2,'SOURCE FOLDERS'),(4,'LOAD KIT')]:
+ children=[panel('0 0 1280 628','plain'),heading(title,'22 12 920 45',30),button('BACK','Back','1136 15 128 44')]
+ if view==2:children.extend([radio('C MAJOR',0,2,'Pad Notes','790 68 200 40'),radio('CHROMATIC',1,2,'Pad Notes','1000 68 194 40')])
+ if view==3:children.extend([radio('MATCH ROLE',0,2,'Show All Samples','790 68 200 40'),radio('ALL WAVS',1,2,'Show All Samples','1000 68 194 40')])
+ if view in (1,4):
+  for n in range(3):children.append(label('',f'{26+n*402} 70 398 34',18,'Parameter '+str(378+n),left=True))
+ else:children.append(label('',f'26 72 {740 if view in (2,3) else 1180} 34',21,H('Sources') if view==2 else H('Status'),left=True))
+ for n in range(8):
+  y=120+n*49;children.append(button('', 'Open Row '+str(n+1),f'26 {y} {952 if view==2 else 1168} 44'))
+  children.append(label('',f'45 {y} {914 if view==2 else 1130} 44',22,H('Row '+str(n+1)),left=True))
+  # Ensure caption-center touches reach the same command surface.
+  children[-2:]=[children[-1],children[-2]]
+  # Dynamic captions are placed inside the command's own definition, below its final hit.
+  entry=children.pop();component=next(v for k,v in entry if k=='componentData');typ=next(v for k,v in component if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');parts.insert(-1,label('',f'18 0 {914 if view==2 else 1130} 44',22,H('Row '+str(n+1)),left=True));children.pop();children.append(entry)
+  if view==2:children.append(button('REMOVE','Remove Row '+str(n+1),f'994 {y} 200 44'))
+ children.extend([label('', '26 520 510 34',21,H('Position'),left=True),button('< PREV','Previous','720 518 220 42'),button('NEXT >','Next','950 518 244 42'),label('', '26 560 1168 25',20,H('Status'),left=True)])
+ if view==1:children.extend([button('DRIVES','Drives','26 586 200 36'),button('UP','Up','238 586 200 36'),button('USE THIS FOLDER','Use Folder','720 576 474 46','amber')])
+ elif view==2:children.extend([button('+ ADD FOLDER','Drives','26 583 250 40'),button('RESCAN','Rescan','290 583 240 40'),heading('Tap a source to turn it ON / OFF','560 583 634 40',19)])
+ else:children.append(button('OPEN SELECTED','Open Item','720 576 474 46','amber'))
+ # Data-wheel focus and Enter both operate a real cursor parameter.
+ focus=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','ff122334'),('outlineColour','ff7198b2'),('valueColour','ff7198b2'),('isBipolar',False),('handleName',H('Browser Item')))
+ children.append(g.entry('cursor focus','Slider',focus,'550 520 152 34','Yes','Show','Always'))
+ define('CDList'+str(view),children,hide=True)
+# Save/export form: 39 independent command keys, allowing repeated letters.
+keys='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -_'
+for view,title in [(5,'SAVE KIT'),(6,'EXPORT XPM')]:
+ children=[panel('0 0 1280 628','plain'),heading(title,'24 10 760 48',32),button('BACK','Back','1136 15 128 44'),panel('28 78 1224 59'),label('', '42 80 1196 55',29,H('Kit Name'),left=True),heading('KIT NAME','28 143 200 30',20)]
+ for i,char in enumerate(keys):
+  x=28+(i%10)*122;y=181+(i//10)*63;children.append(button('SPACE' if char==' ' else char,'Key '+str(i),f'{x} {y} 112 54'))
+ children.extend([button('BACKSPACE','Backspace','28 440 280 43'),button('CLEAR','Clear Name','320 440 220 43'),label('', '28 494 1220 30',20,H('Status'),left=True)])
+ if view==5:
+  children.extend([radio('REFERENCE WAVS',0,2,'With Samples','28 535 270 43'),radio('INCLUDE WAVS',1,2,'With Samples','310 535 270 43'),button('SAVE AS NEW','Save As','670 565 272 51'),button('SAVE KIT','Save','956 565 296 51','amber')])
+ else:
+  children.extend([button('OUTPUT FOLDER','Output Folder','28 535 300 43'),heading('Portable WAVs included / Decay printed','340 535 880 38',21),button('EXPORT XPM + WAV','Export','720 571 532 45','amber')])
+ define('CDForm'+str(view),children,hide=True)
+# Native dropdown lists retain MAIN underneath a426px left sidebar.
+for view,title in [(3,'CHOOSE SAMPLE'),(7,'PAD ROLE'),(8,'PAD SOURCE')]:
+ children=[img(save(Image.new('RGBA',(854,628),(0,0,0,145)),'dim.png'),'426 0 854 628'),g.entry('outside dismiss','Button',g.button_data('hit.png','hit.png',1,1),'426 0 854 628','No','Show','Always',remap=[('Data',H('Back'))]),panel('0 0 426 628','plain'),heading(title,'12 12 344 43',27),button('X','Back','368 16 44 40')]
+ if view==2:children.extend([radio('C MAJOR',0,2,'Pad Notes','790 68 200 40'),radio('CHROMATIC',1,2,'Pad Notes','1000 68 194 40')])
+ if view==3:children.extend([radio('MATCH ROLE',0,2,'Show All Samples','14 70 193 40'),radio('ALL WAVS',1,2,'Show All Samples','219 70 193 40')])
+ for n in range(8):
+  entry=button('', 'Open Row '+str(n+1),f'14 {124+n*49} 398 44')
+  component=next(v for k,v in entry if k=='componentData');typ=next(v for k,v in component if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData')
+  border=Image.new('RGBA',(398,44));ImageDraw.Draw(border).rounded_rectangle((1,1,396,42),5,outline='#74f0f5',width=2);file=save(border,'row-focus.png')
+  parts.insert(-1,conditional(img(file,'0 0 398 44'),'IndexedEnabling/'+str(n)+'/8/'+H('Cursor Row')))
+  parts.insert(-1,label('', '14 0 372 44',20,H('Row '+str(n+1)),left=True))
+  children.append(conditional(entry,'RangedEnabling/'+str(n+1)+'/8/9/'+H('Row Count')))
+ children.extend([label('', '14 519 398 30',20,H('Position')),button('< PREV','Previous','14 554 193 42'),button('NEXT >','Next','219 554 193 42'),label('', '14 600 398 24',17,H('Status'),left=True)])
+ define('CDSide'+str(view),children,[g.action('Enter Pressed','Toggle Switch',H('Open Item'),'')],hide=True)
+root=[]
+for view in (0,3,7,8):root.append(conditional(inst('CDMain','0 0 1280 628'),'IndexedEnabling/'+str(view)+'/9/'+H('View')))
+for view in range(1,9):
+ name='CDSide'+str(view) if view in (3,7,8) else ('CDForm'+str(view) if view in (5,6) else 'CDList'+str(view))
+ root.append(conditional(inst(name,'0 0 1280 628'),'IndexedEnabling/'+str(view)+'/9/'+H('View')))
+define('CDRoot',root)
+replacements=[O(('key','Parameter 65'),('value',[str(i) for i in range(1,17)])),O(('key',H('View')),('value',['Main','Folders','Sources','Samples','Load Kit','Save Kit','Export','Roles','Pad Source'])),O(('key',H('Pad Role')),('value',['Unknown','Kick','Snare','Clap','Snap','Closed Hat','Open Hat','Hat','Perc','Tom','Crash','Ride','FX','Texture','Sub','Loop'][:16]))]
+for n in range(1,17):replacements.append(O(('key',H('Lock '+str(n))),('value',['Off','On'])))
+replacements.append(O(('key',H('With Samples')),('value',['Off','On'])))
+replacements.append(O(('key',H('Show All Samples')),('value',['Off','On'])))
+replacements.append(O(('key',H('Pad Notes')),('value',['C Major','Chromatic'])))
+tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['928 150 338 385']),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
+tui=O(('pageData',O(('version',1),('componentDefinitions',O(('version',2),('importFiles',[]),('localComponentDefinitions',defs))),('replacementStrings',replacements),('info',O(('version',1),('type','CompleteDescription'))),('tabs',[tab]))))
+q={i:-1 for i in range(1,17)}
+for number,key in zip([13,9,5,1],['Sample / Item','Level','Tune','Decay']):q[number]=names[key]
+qlinks=O(('version',4),('info',O(('version',1),('type','CompleteDescription'))),('Screen Mode Q-Links',O(('version',4),('map',[O(('Tab',1),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))]))),('Program Mode Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))
+(out/'TUI.json').write_text(g.dump_json(tui)+'\n');(out/'Q-Links.json').write_text(g.dump_json(qlinks)+'\n')
+print('Crate Dice MAIN, paged browsers, forms and native-size assets:',out)

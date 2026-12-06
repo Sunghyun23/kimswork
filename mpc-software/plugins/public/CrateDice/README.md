@@ -1,63 +1,66 @@
 # Crate Dice
 
-A folder-based drum kit sampler and randomizer for MPC standalone. Manufacturer **kim**, permanent UID **K5br**, version **0.1.0 development**. Source is MIT; no owner sample libraries are included.
+A folder-based drum-kit sampler and randomizer for MPC standalone. Manufacturer **kim**, permanent UID **K5br**, version **0.2.0 development**. MIT source; no commercial samples or factory sample library are bundled.
 
-## Current milestone
+## Interface and workflow
 
-This is an initial implementation, **not the completed approved interface and not a public release**. It contains a working C++ catalog/kit core, local development CLI, stereo one-shot instrument, asynchronous sample loading/randomization, per-pad level/tune/decay/lock parameters, minimum playback-state recall and an SDK-generated diagnostic UI. The approved visual target and agreed behavior are under `design/proposal/`.
+The current design is a clean midnight-navy space theme with restrained cyan controls, orbital header artwork and role colors. The former brown/serif design is historical. See [design direction](design/space-direction/direction.md). Generated concepts and the offline skin composition are not hardware screenshots.
 
-Implemented core behavior:
+1. **+ FOLDER** opens the storage browser. Open a drive, navigate to a sample folder, then choose **USE THIS FOLDER**. Discovery includes subfolders. Add up to32 roots; **LIBRARY** enables, disables, removes or rescans them. Original files are never modified.
+2. **ROLL KIT** changes samples for unlocked pads using role and enabled-source restrictions. No available candidate leaves the old assignment in place. Percussion avoids duplicates when possible. Level, Tune and Decay remain unchanged. Large independent lock buttons protect sample assignments; manual selection remains available.
+3. Touch a pad to select it. Use the right-hand sample arrows or **CHOOSE SAMPLE**, **SOURCE** and **ROLE**. **PLAY** auditions the selected pad. Sample/role/source lists open a left sidebar while preserving the main page underneath.
+4. MAIN Q-Link group: **Sample → Level → Tune → Decay**. The first control moves the cursor in lists. Other list controls are inactive, protecting the underlying sound. Save/export forms use the first two controls for name position and character.
+5. **SAVE KIT** saves a named `.cdkit`, optionally with its WAV dependencies. **LOAD KIT** recalls it. Saving an existing name requires a second confirmation press; **SAVE AS NEW** chooses an unused name. Portable-kit replacement preserves the previous directory under `Content/Kits/.History/`.
+6. **EXPORT XPM** creates a new folder containing a native drum-program `.xpm` and its used PCM24 WAV files. Choose a destination folder or use `Content/Exports/`. Export never overwrites an existing folder. Decay is printed into the WAVs; Level, Tune and choke groups remain native program settings.
 
-- Multiple enabled source folders, recursive WAV discovery, overlapping-root deduplication, symlink avoidance, bounded scan count/depth and explicit unavailable/invalid-file errors.
-- Role matching from filename and nearest parent folders within the selected root. Short aliases such as `bd`/`sd` match tokens, not substrings. Generic hats remain Hat unless a specific filename/folder identifies Open/Closed. Loops are excluded from random candidates; unknown files remain unclassified.
-- Sixteen MPC-ordered roles: Kick/Snare/Closed Hat/Open Hat; Clap/Snap/Hat/Snare; four Perc; FX/Texture/Sub/Crash.
-- Sample-only Roll within role and optional per-pad root. Locks preserve samples and manual sound settings. Percussion avoids duplicate samples where enough candidates exist. Missing pools preserve the previous assignment.
-- Versioned `.cdkit` files, explicit overwrite protection, staged save and portable sample collection with cleanup on failure. Browser state is not added to kit files.
-- A bounded stereo WAV sampler: MIDI notes36–51 map to pads1–16, velocity scaling, sample-offset note timing, short edge fades, configurable choke groups, tune and exponential decay. Existing bank changes stop voices; they do not retain pointers into reclaimed sample memory. Note-off does not end a one-shot; CC120/123 clears voices.
-- A worker scans/decodes/publishes immutable banks. The audio callback performs no file access, locks or allocation. Individual inputs are limited to16MiB/16seconds/stereo and selected decoded clips to128MiB per bank. A malformed/unsupported sample is skipped.
+The plugin opens MAIN after custom-state restoration. Explicit kit files contain playback settings and source roots, not browser cursors or open dialogs. Older version1 `.cdkit` files remain readable; new files use version2 with source roots. Portable kits use relative sample paths. Moving a reference-only kit does not move its source samples.
 
-## Not implemented yet
+## Pad layout and classification
 
-- Approved1280x628 content-area MAIN,48px lock hit targets, waveform thumbnails and the detail panel.
-- On-device folder picker, source manager, sample browser/audition and source/role editing.
-- On-device named LOAD/SAVE KIT dialogs and host-visible kit preset browsing.
-- XPM import/export. **No XPM is produced by this milestone and native MPC compatibility is not claimed.** This needs a real native-program fixture and a device load/save roundtrip.
-- Physical MPC pads/Q-Links, project recall, storage access and worst-case CPU verification.
+Physical bottom row: Kick / Snare / Closed Hat / Open Hat. Next: Clap / Snap / Hat2 / Snare2. Next: Perc1–4. Top: FX / Texture / Sub / Crash. Source classification uses filenames and nearest parent folders inside the chosen root. Short aliases such as `bd`, `sd` and `hh` match tokens. Generic hats remain Hat unless explicitly identified as open or closed. Loops are excluded; unclassified files can be selected manually through **ALL WAVS** and assigned a role.
 
-`ui.json` currently generates16 **diagnostic** PAD pages, not the accepted final layout. Do not install or market this build as the finished product. No inert Library/Save/Export buttons pretend these features work.
+The default MIDI layout is C Major with16 notes starting at MIDI36: `36,38,40,41,43,45,47,48,50,52,53,55,57,59,60,62`. LIBRARY also offers Chromatic36–51. These are note mappings, not hardware pad-identity messages; the host's Pad Perform settings determine the received notes. Physical mapping remains subject to actual device verification.
 
-## Local development
+Role colors are internal screen colors: kick/sub coral, snare/clap amber, hats cyan, percussion lavender and effects blue. No physical-pad LED synchronization is claimed; the pinned SDK exposes no documented LED-color interface.
+
+## Limits and safety
+
+- WAV only: up to16MiB/file,16seconds, mono/stereo,8–192kHz;128MiB decoded kit budget. Unsupported files produce an unavailable-pad status.
+- Up to50,000 indexed WAVs, depth24; folder browser up to4096 displayed entries. Symlinks are not followed. Overlapping roots are deduplicated.
+- One-shot velocity-sensitive playback, per-block Tune/Level/Decay, edge fades, default hat choke group, sample-offset MIDI and CC120/123 voice clearing. Note-off does not stop a one-shot.
+- A worker performs scans, decoding and writes. Immutable banks are published to the audio thread; the audio callback performs no allocation, file access or locking.
+- The host's top PRESET list currently contains only Startup Kit. Named kits use the plugin's LOAD/SAVE actions. Existing XPM import into Crate Dice is not implemented.
+- MPC OS3.10.1+ with External Plugin Support is required. Actual MPC UI/XPM acceptance is recorded separately in `validation.json`; compilation is not device certification.
+
+## Build and local tools
 
 From the repository root:
 
 ```sh
 python3 mpc-software/plugins/public/CrateDice/tools/test.py
 python3 mpc-software/plugins/public/CrateDice/tools/build.py --target all
+python3 mpc-software/plugins/public/CrateDice/tests/skin_test.py
 ```
 
-The build wrapper verifies the pinned SDK commit and stages source on the internal temporary filesystem, excluding AppleDouble `._*` files created by exFAT. It does not edit the SDK. Output is `build/kim - VST - Crate Dice/` and `build/native/crate-dice.dylib`. The native/ARM source is the same.
+The wrapper checks the shared SDK pin and stages clean source on the internal temporary filesystem, excluding exFAT AppleDouble metadata. It never edits the SDK. Output: `build/kim - VST - Crate Dice/` plus `build/native/crate-dice.dylib`.
 
-Local CLI (run from the project folder):
+Development CLI, from this project:
 
 ```sh
-mkdir -p build
-clang++ -std=c++17 -O2 tools/kit_cli.cpp -o build/kit_cli
-build/kit_cli scan /path/to/library /path/to/another
-build/kit_cli new /path/to/MyKit.cdkit /path/to/library
-build/kit_cli roll /path/to/MyKit.cdkit /path/to/library
+clang++ -std=c++17 -O2 -I ../../../third_party/mpc-plugin-builder-sdk/framework tools/kit_cli.cpp -o build/kit_cli
+build/kit_cli scan /path/to/samples
+build/kit_cli new /path/to/MyKit.cdkit /path/to/samples
+build/kit_cli roll /path/to/MyKit.cdkit /path/to/samples
 build/kit_cli collect /path/to/MyKit.cdkit /path/to/NewPortableFolder
+build/kit_cli export /path/to/MyKit.cdkit /path/to/NewXpmFolder
 ```
 
-`new` never overwrites. `roll` explicitly replaces that kit after generating a new configuration. `collect` creates a new folder containing `Kit.cdkit` and only used WAV files. All originals stay in place. Use your own destination folder; no local user paths are baked into the source.
+`new`, `collect` and `export` reject existing destinations. CLI `roll` explicitly updates the named kit. Optional local `Content/Kit.cdkit` and `Content/Sources.txt`, test fixtures and generated media are ignored by Git. Never include private paths, commercial libraries or device credentials in public source.
 
-The development instrument reads an optional `Content/Kit.cdkit` at startup and one source folder path per line in optional `Content/Sources.txt`. A local `CRATE_DICE_KIT` environment variable is provided solely for native automated tests. No library produces silence; procedural test fixtures are generated under ignored `build/` rather than bundled as factory sounds. The included Reload control refreshes configured sources; Roll Kit and Unlock All accept alternating button edges. Folder browsing will replace this development configuration route.
+## Device updates
 
-## Validation and compatibility
-
-See `validation.json` for exact current evidence. Native tests use original generated tone WAVs. Actual owner library scanning was read-only and recorded counts only; no commercial WAVs or private path manifests are committed. The default empty configuration may yield a host-simulator silence warning; the recorded19/0/0 run uses the generated fixture.
-
-MPC deployment will require OS3.10.1+ and Preferences → Enhancements (Beta) → Enable Enhancements / External Plugin Support. No installation/restart/publication has been performed. ARM compilation is not evidence of actual storage-browser or touch behavior. Public website listing/downloads remain pending a usable approved UI and real screenshots.
+The pinned deployment utility replaces the plugin directory. Before an update, export the installed Crate Dice folder with the official SDK tool and retain user-created `Content/Kits`, `Content/Exports` and local configuration in the installation staging folder. Do not copy those files into public source or public packages. Other plugins and device firmware are outside this project's update scope.
 
 ## License
 
-Project code: MIT, see LICENSE. Official MPC Plugin Builder SDK is separately MIT licensed and pinned by the monorepo. User-selected sample libraries retain their own licenses and are never bundled or published with this source.
+Project code: MIT, see LICENSE. The shared official SDK is separately MIT licensed. User-selected libraries retain their own licenses; exporting a kit does not grant redistribution rights to its samples.

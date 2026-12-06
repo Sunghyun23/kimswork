@@ -1,0 +1,35 @@
+// Stable first69parameters retained. UI/commands append only. MIT.
+#pragma once
+#include "mpc_plugin.h"
+#include "Core.h"
+namespace crate {
+inline constexpr const char* keyboard="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -_";
+enum Id { View=69,DetailLevel,DetailTune,DetailDecay,DetailRole,DetailSource,SamplePick,Pulse,KitTitle,Status,SourceInfo,Row0,RowEnd=Row0+8,Sample0=RowEnd,SampleEnd=Sample0+16,Role0=SampleEnd,RoleEnd=Role0+16,Wave0=RoleEnd,WaveEnd=Wave0+256,SelectedTitle=WaveEnd,SelectedSample,Path0,Path1,Path2,RowPosition,BrowserCursor,CanRoll,Dirty,Busy,NamePosition,NameCharacter,PadLayout,CommandStart,LibraryOpen=CommandStart,LoadOpen,SaveOpen,ExportOpen,Close,Up,Previous,Next,UseFolder,Roots,Audition,SamplePrevious,SampleNext,SampleOpen,SourceOpen,Rescan,IncludeSamples,SaveNow,SaveAs,ExportNow,Destination,NameBack,NameClear,OpenCursor,RemoveRow0,RemoveRowEnd=RemoveRow0+8,OpenRow0=RemoveRowEnd,OpenRowEnd=OpenRow0+8,Key0=OpenRowEnd,KeyEnd=Key0+39,SourceEnabled0=KeyEnd,SourceEnabledEnd=SourceEnabled0+8,Q0=SourceEnabledEnd,QEnd=Q0+4,AllSamples=QEnd,RoleFrame0=AllSamples+1,RoleFrameEnd=RoleFrame0+16,CursorRow=RoleFrameEnd,RowCount,Count };
+inline bool command(int i){return (i>=CommandStart&&i<KeyEnd&&i!=IncludeSamples);}
+inline void appendParams(mpc::Plugin& p){
+ auto add=[&](mpc::Param x){x.automatable=false;p.addParam(x);};
+ add(mpc::choiceParam("ui_view","View",{"Main","Folders","Sources","Samples","Load Kit","Save Kit","Export","Roles","Pad Source"}));
+ add(mpc::floatParam("detail_level","Pad Level",-60,6,-6,"dB",1));add(mpc::floatParam("detail_tune","Pad Tune",-24,24,0,"st",1));add(mpc::floatParam("detail_decay","Pad Decay",5,16000,2000,"ms",0));
+ std::vector<std::string> roles;for(int i=0;i<16;++i)roles.emplace_back(names[i]);add(mpc::choiceParam("detail_role","Pad Role",roles,1));
+ add(mpc::intParam("detail_source","Pad Source",0,32,0));add(mpc::intParam("sample_pick","Sample",0,65535,0));
+ auto text=[&](const std::string&id,const std::string&name){add(mpc::intParam(id.c_str(),name.c_str(),0,1023,0));};
+ text("ui_pulse","Refresh");text("kit_title","Kit Name");text("status","Status");text("source_info","Sources");
+ for(int i=0;i<8;++i)text("row_"+std::to_string(i),"Row "+std::to_string(i+1));
+ for(int i=0;i<16;++i)text("sample_name_"+std::to_string(i),"Sample "+std::to_string(i+1));
+ for(int i=0;i<16;++i)text("pad_role_"+std::to_string(i),"Role "+std::to_string(i+1));
+ for(int i=0;i<256;++i)add(mpc::floatParam(("wave_"+std::to_string(i)).c_str(),("Wave "+std::to_string(i)).c_str(),0,1,0));
+ text("selected_title","Selected Pad");text("selected_sample","Sample Name");text("path_0","Path 1");text("path_1","Path 2");text("path_2","Path 3");text("row_position","Position");add(mpc::intParam("browser_cursor","Browser Item",0,65535,0));
+ add(mpc::boolParam("can_roll","Can Roll",false));add(mpc::boolParam("kit_dirty","Modified",false));add(mpc::boolParam("busy","Busy",false));add(mpc::intParam("name_position","Name Position",0,23,0));add(mpc::intParam("name_character","Name Letter",0,38,0));add(mpc::choiceParam("pad_layout","Pad Notes",{"C Major","Chromatic"},0));
+ const char* names[]={"Library","Load Kit","Save Kit","Export XPM","Back","Up","Previous","Next","Use Folder","Drives","Audition","Sample Prev","Sample Next","Choose Sample","Pad Sources","Rescan","With Samples","Save","Save As","Export","Output Folder","Backspace","Clear Name","Open Item"};
+ for(int i=0;i<24;++i)add(mpc::boolParam(("action_"+std::to_string(i)).c_str(),names[i],false));
+ for(int i=0;i<8;++i)add(mpc::boolParam(("remove_row_"+std::to_string(i)).c_str(),("Remove Row "+std::to_string(i+1)).c_str(),false));
+ for(int i=0;i<8;++i)add(mpc::boolParam(("open_row_"+std::to_string(i)).c_str(),("Open Row "+std::to_string(i+1)).c_str(),false));
+ for(int i=0;i<39;++i)add(mpc::boolParam(("key_"+std::to_string(i)).c_str(),("Key "+std::to_string(i)).c_str(),false));
+ for(int i=0;i<8;++i)add(mpc::boolParam(("source_on_"+std::to_string(i)).c_str(),("Source On "+std::to_string(i+1)).c_str(),false));
+ add(mpc::intParam("q_sample","Sample / Item",0,65535,0));add(mpc::floatParam("q_level","Level",-60,6,-6,"dB",1));add(mpc::floatParam("q_tune","Tune",-24,24,0,"st",1));add(mpc::floatParam("q_decay","Decay",5,16000,2000,"ms",0));
+ add(mpc::boolParam("all_samples","Show All Samples",false));
+ for(int i=0;i<16;++i)add(mpc::intParam(("role_frame_"+std::to_string(i)).c_str(),("Role Frame "+std::to_string(i+1)).c_str(),0,15,0));
+ add(mpc::intParam("cursor_row","Cursor Row",0,7,0));add(mpc::intParam("row_count","Row Count",0,8,0));
+ if(p.numParams()!=Count)throw std::runtime_error("Crate Dice parameter declaration mismatch");
+}
+} // namespace crate

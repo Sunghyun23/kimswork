@@ -1,0 +1,24 @@
+#include "../src/CrateDice.cpp"
+#include <iostream>
+static void w16(std::ofstream&f,uint16_t n){f.put(char(n));f.put(char(n>>8));}static void w32(std::ofstream&f,uint32_t n){w16(f,uint16_t(n));w16(f,uint16_t(n>>16));}
+static void makeWav(const crate::fs::path& file){crate::fs::create_directories(file.parent_path());std::ofstream f(file,std::ios::binary);f<<"RIFF";w32(f,36+2048);f<<"WAVEfmt ";w32(f,16);w16(f,1);w16(f,1);w32(f,44100);w32(f,88200);w16(f,2);w16(f,16);f<<"data";w32(f,2048);for(int i=0;i<1024;++i)w16(f,uint16_t(int16_t(std::sin(i*.1)*12000)));}
+int main(){auto root=crate::fs::temp_directory_path()/("crate-workspace-"+std::to_string(std::random_device{}()));crate::fs::create_directories(root/"Plugin/Content");setenv("MPC_PLUGIN_FOLDER",(root/"Plugin").c_str(),1);setenv("CRATE_DICE_ROOT",root.c_str(),1);unsetenv("CRATE_DICE_KIT");unsetenv("CRATE_DICE_TEST_MODE");unsetenv("CRATE_DICE_METADATA");
+ try{int checks=0;auto check=[&](bool yes,const char*s){if(!yes)throw std::runtime_error(s);++checks;};
+ for(auto name:{"kick_01","kick_02","snare_01","snare_02","closed_hat_01","open_hat_01","hat_01","clap_01","snap_01","perc_01","perc_02","perc_03","perc_04","fx_01","texture_01","sub_01","crash_01"})makeWav(root/"Source"/(std::string(name)+".wav"));
+ CrateDice p;auto wait=[&](auto test,const char*s){for(int i=0;i<250;++i){if(test())return;std::this_thread::sleep_for(std::chrono::milliseconds(8));}throw std::runtime_error(s);};auto press=[&](int id){p.set(id,p.getBool(id)?0:1);std::this_thread::sleep_for(std::chrono::milliseconds(32));};
+ press(crate::Roots);wait([&]{return p.getInt(crate::View)==1;},"folder view");press(crate::OpenRow0);wait([&]{return p.displayText(crate::Path0).find(root.string().substr(0,20))!=std::string::npos;},"enter root");
+ // At this point folders are Plugin, Source; select Source (second row).
+ press(crate::OpenRow0+1);press(crate::UseFolder);wait([&]{return p.getInt(crate::View)==2&&p.displayText(crate::SourceInfo).find("1 active")!=std::string::npos;},"source registered");check(true,"add source");
+ press(crate::Close);press(66);wait([&]{std::vector<uint8_t>b;p.saveExtraState(b);std::istringstream in(std::string(b.begin(),b.end()));return !crate::decodeKit(in).pads[0].sample.empty();},"roll assigns samples");check(true,"roll");
+ std::vector<uint8_t> before;p.saveExtraState(before);std::istringstream in(std::string(before.begin(),before.end()));auto k=crate::decodeKit(in);p.set(4,1);press(66);std::vector<uint8_t> after;p.saveExtraState(after);std::istringstream in2(std::string(after.begin(),after.end()));auto locked=crate::decodeKit(in2);check(k.pads[0].sample==locked.pads[0].sample,"locked kick preserved");
+ p.set(crate::Q0+1,-12);wait([&]{return std::abs(p.get(1)+12)<.01;},"Q-Link level routing");check(true,"QLink level");
+ press(crate::SaveOpen);wait([&]{return p.getInt(crate::View)==5;},"save view");press(crate::NameClear);press(crate::Key0);press(crate::Key0);wait([&]{return p.displayText(crate::KitTitle)=="AA";},"repeated keyboard characters");check(true,"name AA");
+ p.set(crate::IncludeSamples,1);press(crate::SaveNow);wait([&]{return crate::fs::exists(root/"Plugin/Content/Kits/AA/Kit.cdkit");},"portable save");check(p.getInt(crate::View)==0,"save returns main");
+ press(crate::SaveOpen);press(crate::SaveNow);check(p.getInt(crate::View)==5,"overwrite requires second save");press(crate::SaveNow);wait([&]{return p.getInt(crate::View)==0;},"portable overwrite");check(crate::fs::exists(root/"Plugin/Content/Kits/.History/AA/Kit.cdkit"),"previous portable kit preserved");
+ press(crate::ExportOpen);press(crate::ExportNow);wait([&]{return crate::fs::exists(root/"Plugin/Content/Exports/AA/AA.xpm");},"XPM export");check(true,"XPM file exists");
+ dsp::WavData wav;auto expected=crate::sampleIdentity(crate::boundedWav(locked.pads[0].sample),locked.pads[0],0)+".wav";check(dsp::loadWav((root/"Plugin/Content/Exports/AA/Samples"/expected).string(),wav),"export WAV parses");check(wav.numFrames()==1024,"export length");
+ auto chunk=p.internalSaveState();press(crate::LibraryOpen);wait([&]{return p.getInt(crate::View)==2;},"pre-restore command level");p.set(crate::View,7);p.loadState(chunk.data(),chunk.size());wait([&]{return p.getInt(crate::View)==0;},"reload main");check(true,"restore starts main");
+ // Browsing Q-Link2 must not alter the selected pad's level.
+ press(crate::LibraryOpen);wait([&]{return p.getInt(crate::View)==2;},"post-restore library command retained");auto level=p.get(1);p.set(crate::Q0+1,-30);std::this_thread::sleep_for(std::chrono::milliseconds(32));check(p.get(1)==level,"browser inactive QLink protects sound");
+ std::cout<<checks<<" workspace checks passed\n";crate::fs::remove_all(root);return 0;
+ }catch(const std::exception&e){std::cerr<<e.what()<<" (fixture "<<root<<")\n";crate::fs::remove_all(root);return 1;}}

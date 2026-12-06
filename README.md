@@ -46,7 +46,7 @@ Install developer dependencies from `mpc-software/requirements-dev.txt`. Follow 
 
 ## Crate Dice development
 
-[Crate Dice](mpc-software/plugins/public/CrateDice/README.md) is a new public-source drum-kit randomizer project by kim. Version0.1.0 is an initial engine/core milestone; the approved folder-browser UI and XPM import/export remain in development. No release, device installation or website deployment is implied. User-selected samples are excluded from public source and packages.
+[Crate Dice](mpc-software/plugins/public/CrateDice/README.md) is a new public-source drum-kit randomizer project by kim. Local0.2.0 implements the space-themed interface, folder/source browsing, locked sample randomization, named kits and portable XPM export. The candidate is installed on MPC XL internal storage; interactive hardware/XPM acceptance is still pending. No stable release or website deployment is implied. User-selected samples are excluded from public source and packages.
 
 ## Products
 

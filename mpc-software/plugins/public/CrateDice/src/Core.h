@@ -79,7 +79,7 @@ inline Catalog scan(const std::vector<Source>& sources,size_t maxFiles=50000) {
     std::sort(c.samples.begin(),c.samples.end(),[](const Sample&a,const Sample&b){return a.path<b.path;});return c;
 }
 struct Pad {Role role=Role::Unknown;fs::path sample;bool locked=false;float level=-6,tune=0,decay=2000;int choke=0;fs::path source;};
-struct Kit {std::string name="Untitled Kit";std::array<Pad,16> pads;};
+struct Kit {std::string name="Untitled Kit";std::array<Pad,16> pads;std::vector<Source> sources;};
 inline Kit emptyKit() {
     Kit k;const Role roles[]={Role::Kick,Role::Snare,Role::ClosedHat,Role::OpenHat,Role::Clap,Role::Snap,Role::Hat,Role::Snare,Role::Perc,Role::Perc,Role::Perc,Role::Perc,Role::FX,Role::Texture,Role::Sub,Role::Crash};
     for(int i=0;i<16;++i){k.pads[i].role=roles[i];if(i==2||i==3||i==6)k.pads[i].choke=1;}return k;
@@ -101,7 +101,7 @@ inline RollReport roll(Kit& kit,const Catalog& c,uint32_t seed) {
 }
 inline void checkText(const std::string& s) {if(s.size()>8192||s.find_first_of("\r\n\0",0,3)!=std::string::npos)throw std::runtime_error("Invalid text field");}
 inline void validate(const Kit& k) {
-    checkText(k.name);if(k.name.empty())throw std::runtime_error("Empty kit name");
+    checkText(k.name);if(k.sources.size()>32)throw std::runtime_error("Too many sources");for(const auto&source:k.sources)checkText(source.path.string());if(k.name.empty())throw std::runtime_error("Empty kit name");
     for(const auto&p:k.pads) {
         checkText(p.sample.string());checkText(p.source.string());
         if(int(p.role)<0||int(p.role)>int(Role::Loop)||p.role==Role::Loop||!std::isfinite(p.level)||p.level<-60||p.level>6||!std::isfinite(p.tune)||p.tune<-24||p.tune>24||!std::isfinite(p.decay)||p.decay<5||p.decay>16000||p.choke<0||p.choke>32)throw std::runtime_error("Invalid pad setting");
@@ -109,8 +109,9 @@ inline void validate(const Kit& k) {
 }
 inline void encodeKit(const Kit& k,std::ostream& out) {
     validate(k);
-    out<<"CRATE_DICE_KIT 1\n"<<std::quoted(k.name)<<'\n'<<std::setprecision(9);
+    out<<"CRATE_DICE_KIT 2\n"<<std::quoted(k.name)<<'\n'<<std::setprecision(9);
     for(const auto&p:k.pads)out<<int(p.role)<<' '<<std::quoted(p.sample.string())<<' '<<p.locked<<' '<<p.level<<' '<<p.tune<<' '<<p.decay<<' '<<p.choke<<' '<<std::quoted(p.source.string())<<'\n';
+    out<<"SOURCES "<<k.sources.size()<<'\n';for(const auto&source:k.sources)out<<std::quoted(source.path.string())<<' '<<source.enabled<<'\n';
     if(!out)throw std::runtime_error("Kit encode failed");
 }
 inline void writeKit(const Kit& k,const fs::path& file) {
@@ -118,13 +119,14 @@ inline void writeKit(const Kit& k,const fs::path& file) {
 }
 inline Kit decodeKit(std::istream& in,const fs::path& base={}) {
     std::string magic;int version=0;Kit k;
-    if(!(in>>magic>>version)||magic!="CRATE_DICE_KIT"||version!=1||!(in>>std::quoted(k.name)))throw std::runtime_error("Unsupported kit format");
+    if(!(in>>magic>>version)||magic!="CRATE_DICE_KIT"||(version!=1&&version!=2)||!(in>>std::quoted(k.name)))throw std::runtime_error("Unsupported kit format");
     for(auto&p:k.pads) {
         int role=0,lock=0;std::string sample,source;
         if(!(in>>role>>std::quoted(sample)>>lock>>p.level>>p.tune>>p.decay>>p.choke>>std::quoted(source))||lock<0||lock>1)throw std::runtime_error("Invalid kit data");
         p.role=Role(role);p.locked=lock!=0;p.sample=sample;p.source=source;
         if(!p.sample.empty()&&p.sample.is_relative())p.sample=(base/p.sample).lexically_normal();
     }
+    if(version==2){std::string key;size_t count=0;if(!(in>>key>>count)||key!="SOURCES"||count>32)throw std::runtime_error("Invalid source list");for(size_t i=0;i<count;++i){std::string path;int enabled;if(!(in>>std::quoted(path)>>enabled)||enabled<0||enabled>1)throw std::runtime_error("Invalid source entry");auto root=fs::path(path);if(root.is_relative())root=(base/root).lexically_normal();k.sources.push_back({root,enabled!=0});}}
     in>>std::ws;if(!in.eof())throw std::runtime_error("Unexpected trailing kit data");validate(k);return k;
 }
 inline Kit loadKit(const fs::path& file) {
@@ -134,14 +136,16 @@ inline Kit loadKit(const fs::path& file) {
 inline void saveKit(const Kit& k,const fs::path& file,bool overwrite=false) {
     if(fs::exists(file)&&!overwrite)throw std::runtime_error("Kit exists; use Save As or explicit overwrite");
     auto tmp=file;tmp+=".writing";
-    if(fs::exists(tmp))throw std::runtime_error("Another save or incomplete staging exists");
-    try{writeKit(k,tmp);fs::rename(tmp,file);}catch(...){std::error_code ec;fs::remove(tmp,ec);throw;}
+    if(!fs::create_directory(tmp))throw std::runtime_error("Save is busy or incomplete staging exists");
+    try{if(fs::exists(file)&&!overwrite)throw std::runtime_error("Kit exists");writeKit(k,tmp/"Kit.cdkit");fs::rename(tmp/"Kit.cdkit",file);fs::remove(tmp);}catch(...){std::error_code ec;fs::remove_all(tmp,ec);throw;}
+
 }
 inline void collectKit(const Kit& original,const fs::path& destination) {
     if(fs::exists(destination))throw std::runtime_error("Output folder exists");
     auto staging=destination;staging+=".writing";
     if(fs::exists(staging))throw std::runtime_error("Output staging exists");
     validate(original);Kit k=original;
+    if(!fs::create_directory(staging))throw std::runtime_error("Output staging busy");k.sources={{fs::path("Samples"),true}};
     try {
         fs::create_directories(staging/"Samples");
         for(int i=0;i<16;++i)if(!k.pads[i].sample.empty()) {

@@ -9,3 +9,6 @@ subprocess.run([str(out/'core_test')],check=True)
 sdk=p.parents[2]/'third_party/mpc-plugin-builder-sdk'
 subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-fsanitize=undefined','-I'+str(sdk/'framework'),str(p/'tests/sampler_test.cpp'),'-o',str(out/'sampler_test')],check=True)
 subprocess.run([str(out/'sampler_test')],check=True)
+
+subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-fsanitize=undefined','-I'+str(sdk/'framework'),str(p/'tests/workspace_test.cpp'),'-o',str(out/'workspace_test')],check=True)
+subprocess.run([str(out/'workspace_test')],check=True)

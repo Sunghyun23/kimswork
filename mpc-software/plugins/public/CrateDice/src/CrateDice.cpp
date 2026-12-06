@@ -1,114 +1,259 @@
-// Crate Dice: bounded one-shot sampler. Catalog/decode/randomization run off audio thread.
+// Crate Dice. UI -> bounded worker mailbox -> immutable audio banks. MIT.
 #include "mpc_plugin.h"
-#include "dsp/wav.h"
 #include "Core.h"
+#include "Xpm.h"
+#include "Browser.h"
+#include "Parameters.h"
 #include <atomic>
 #include <chrono>
 #include <memory>
 #include <mutex>
 #include <thread>
+#include <pthread.h>
 namespace {
 constexpr int stride=4, selectParam=65, rollParam=66, reloadParam=68;
-struct Bank {crate::Kit kit;std::array<dsp::WavData,16> wav;};
-struct Voice {double head=0;float velocity=0,env=0;bool active=false;};
-mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=100;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
+thread_local bool internalChange=false;
+struct InternalScope{bool old=internalChange;InternalScope(){internalChange=true;}~InternalScope(){internalChange=old;}};
+struct Bank{uint64_t generation=0;crate::Kit kit;std::array<dsp::WavData,16> wav;};
+struct Voice{double head=0;float velocity=0,env=0;bool active=false;};
+mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=200;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
+std::string caption(std::string s,size_t limit=30){if(s.size()<=limit)return s;return s.substr(0,limit/2-2)+"..."+s.substr(s.size()-(limit-limit/2-1));}
 }
-class CrateDice final:public mpc::Plugin {
+class CrateDice final:public mpc::Plugin{
+    // Only short snapshot/mailbox operations use this mutex. Never held during I/O or audio.
     std::mutex control;
-    crate::Catalog catalog;
-    std::vector<crate::Source> sources;
-    crate::Kit model=crate::emptyKit();
-    std::unique_ptr<Bank> owner;
-    std::vector<std::unique_ptr<Bank>> retired;
-    std::atomic<Bank*> published{nullptr},hazard{nullptr};
-    Bank* audioBank=nullptr;
-    std::array<Voice,16> voices{};
-    std::atomic<unsigned> commands{0};
-    std::array<std::atomic<bool>,3> commandLevel{};
-    std::atomic<bool> finish{false};
-    std::thread worker;
-    uint32_t sequence=0;
-    std::string status="No library loaded";
-    std::string kitPath()const {if(const char*v=std::getenv("CRATE_DICE_KIT"))return v;return mpc::contentPath("Kit.cdkit");}
-    void readSources(){
-        sources.clear();std::ifstream f(mpc::contentPath("Sources.txt"));std::string line;
-        while(sources.size()<32&&std::getline(f,line)){if(!line.empty()&&line.back()=='\r')line.pop_back();if(!line.empty()&&line.front()!='#')sources.push_back({line,true});}
-        catalog=crate::scan(sources);
+    crate::Kit cachedKit=crate::emptyKit();std::array<std::string,crate::Count> captions{};std::string pendingRestore;std::array<uint32_t,crate::Count> restoreCutoff{};
+    std::atomic<bool> restoreReady{false},restoring{false},finish{false};
+    std::array<std::atomic<uint32_t>,crate::Count> events{};std::array<uint32_t,crate::Count> seen{};
+    std::array<std::atomic<bool>,crate::Count> commandLevels{},changed{};std::atomic_flag flushing=ATOMIC_FLAG_INIT;
+    std::array<std::atomic<uintptr_t>,16> renderThreads{};std::atomic<bool> renderOverflow{false};
+    crate::Catalog catalog;std::vector<crate::Source> sources;crate::Kit model=crate::emptyKit();crate::Browser browser;
+    std::vector<size_t> sampleItems;size_t listPage=0;int view=0,purpose=0;bool dirty=false,saveArmed=false;
+    crate::fs::path outputFolder,currentKit;std::string editName="Crate Kit",message="Add a source folder to begin";
+    uint32_t sequence=0,revision=0;
+    std::unique_ptr<Bank> owner;std::vector<std::unique_ptr<Bank>> retired;std::atomic<Bank*> published{nullptr},hazard{nullptr};
+    Bank* audioBank=nullptr;uint64_t bankRevision=0,audioGeneration=0;std::array<Voice,16> voices{};
+    std::atomic<uint32_t> preview{0};std::thread worker;
+    bool testMode=std::getenv("CRATE_DICE_TEST_MODE")!=nullptr;
+    crate::fs::path kitPath()const{if(const char*v=std::getenv("CRATE_DICE_KIT"))return v;return mpc::contentPath("Kit.cdkit");}
+    crate::fs::path kitFolder()const{return mpc::contentPath("Kits");}
+    int selected()const{return mpc::clamp(getInt(selectParam)-1,0,15);}
+    void put(int i,float value){InternalScope scope;const auto before=getNormalised(i);set(i,value);if(before!=getNormalised(i))changed[size_t(i)].store(true);}
+    void pullPadValues(){for(int i=0;i<16;++i){auto&p=model.pads[i];p.level=get(1+i*stride);p.tune=get(2+i*stride);p.decay=get(3+i*stride);p.locked=getBool(4+i*stride);}}
+    void pushPadValues(){for(int i=0;i<16;++i){auto&p=model.pads[i];put(1+i*stride,p.level);put(2+i*stride,p.tune);put(3+i*stride,p.decay);put(4+i*stride,p.locked?1:0);}}
+    void refreshPool(){sampleItems.clear();const auto&p=model.pads[selected()];for(size_t i=0;i<catalog.samples.size();++i){const auto&s=catalog.samples[i];if(s.role==crate::Role::Loop)continue;if(((view==3&&getBool(crate::AllSamples))||p.role==crate::Role::Unknown||s.role==p.role)&&(p.source.empty()||s.root==p.source))sampleItems.push_back(i);}}
+    void scanSources(){
+        message="Scanning source folders...";put(crate::Busy,1);publishUI(false);catalog=crate::scan(sources);
+        // A saved/manual pad role is an explicit hint for that file, not an acoustic guess.
+        for(const auto&p:model.pads)if(!p.sample.empty())for(auto&s:catalog.samples)if(s.path==p.sample&&s.role!=crate::Role::Loop)s.role=p.role;
+        refreshPool();put(crate::Busy,0);message=std::to_string(catalog.samples.size())+" WAV files indexed";
+        if(catalog.truncated)message="Catalog limited to 50,000 files";
+        else if(!catalog.errors.empty())message="Indexed with "+std::to_string(catalog.errors.size())+" warnings";
     }
-    void publish(){
-        auto next=std::make_unique<Bank>();next->kit=model;size_t remaining=128*1024*1024;
-        int loaded=0;
-        for(int i=0;i<16;++i)if(!model.pads[i].sample.empty()){
-            const auto& file=model.pads[i].sample;std::error_code ec;auto bytes=crate::fs::file_size(file,ec);
-            if(ec||bytes>16*1024*1024||bytes>remaining)continue;
-            // Bound decoded memory before using the SDK loader (malformed channel/rate metadata too).
-            std::vector<uint8_t> raw;if(!mpc::readFile(file.string(),raw))continue;
-            dsp::WavData wav;if(!dsp::parseWav(raw,wav)||wav.numChannels()>2||wav.sampleRate<8000||wav.sampleRate>192000||wav.numFrames()>size_t(wav.sampleRate*16))continue;
-            bool finite=true;for(const auto&channel:wav.channels)for(float value:channel)if(!std::isfinite(value))finite=false;if(!finite)continue;
-            size_t decoded=wav.numFrames()*size_t(wav.numChannels())*sizeof(float);if(decoded>remaining)continue;
-            remaining-=decoded;next->wav[i]=std::move(wav);++loaded;
+    void readSourceConfig(){std::ifstream f(mpc::contentPath("Sources.txt"));std::string line;while(sources.size()<32&&std::getline(f,line)){if(!line.empty()&&line.back()=='\r')line.pop_back();if(!line.empty()&&line[0]!='#'){std::error_code ec;auto root=crate::fs::canonical(line,ec);if(!ec)sources.push_back({root,true});}}if(!sources.empty())scanSources();}
+    void inferSources(){if(!sources.empty())return;if(!model.sources.empty()){sources=model.sources;scanSources();return;}for(const auto&p:model.pads)if(!p.sample.empty()){auto root=p.source.empty()?p.sample.parent_path():p.source;if(std::none_of(sources.begin(),sources.end(),[&](const auto&s){return s.path==root;}))sources.push_back({root,true});if(sources.size()==32)break;}if(!sources.empty())scanSources();}
+    void publishBank(){
+        message="Loading selected samples...";put(crate::Busy,1);publishUI(false);
+        auto next=std::make_unique<Bank>();next->generation=++bankRevision;next->kit=model;size_t remaining=128*1024*1024;int loaded=0,failed=0;
+        std::array<float,256> waveform{};
+        for(int i=0;i<16&&!finish.load();++i)if(!model.pads[i].sample.empty()){
+            try{auto wav=crate::boundedWav(model.pads[i].sample);const auto bytes=wav.numFrames()*size_t(wav.numChannels())*sizeof(float);if(bytes>remaining)throw std::runtime_error("Kit memory budget");
+                bool finite=true;for(const auto&c:wav.channels)for(float v:c)if(!std::isfinite(v))finite=false;if(!finite)throw std::runtime_error("Non-finite sample");
+                for(int bin=0;bin<16;++bin){float peak=0;const auto first=wav.numFrames()*size_t(bin)/16,last=wav.numFrames()*size_t(bin+1)/16;for(const auto&channel:wav.channels)for(size_t n=first;n<last;++n)peak=std::max(peak,std::abs(channel[n]));waveform[i*16+bin]=std::min(1.f,peak);}
+                remaining-=bytes;next->wav[i]=std::move(wav);++loaded;
+            }catch(const std::exception&){++failed;}
         }
-        if(owner)retired.push_back(std::move(owner));owner=std::move(next);
-        published.store(owner.get(),std::memory_order_seq_cst);
-        const auto* inUse=hazard.load(std::memory_order_seq_cst);
-        retired.erase(std::remove_if(retired.begin(),retired.end(),[&](const auto&b){return b.get()!=inUse;}),retired.end());
-        status=std::to_string(loaded)+" pads ready; "+std::to_string(catalog.samples.size())+" catalog files";
+        if(owner)retired.push_back(std::move(owner));owner=std::move(next);published.store(owner.get(),std::memory_order_seq_cst);
+        const auto*inUse=hazard.load(std::memory_order_seq_cst);retired.erase(std::remove_if(retired.begin(),retired.end(),[&](const auto&b){return b.get()!=inUse;}),retired.end());
+        for(int i=0;i<256;++i)put(crate::Wave0+i,(float(int(model.pads[size_t(i/16)].role)*32)+std::round(waveform[size_t(i)]*31.f))/511.f);put(crate::Busy,0);
+        message=std::to_string(loaded)+" pads ready"+(failed?" / "+std::to_string(failed)+" unavailable":"");
     }
-    void run(){while(!finish.load()){
-        if(commands.load()){std::lock_guard<std::mutex> lock(control);const unsigned work=commands.exchange(0);try{
-            if(work&4){readSources();if(crate::fs::is_regular_file(kitPath()))model=crate::loadKit(kitPath());}
-
-            for(int i=0;i<16;++i){auto& pad=model.pads[i];pad.level=get(1+i*stride);pad.tune=get(2+i*stride);pad.decay=get(3+i*stride);pad.locked=getBool(4+i*stride);}
-            if(work&2)for(int i=0;i<16;++i)set(4+i*stride,0);
-            if(work&1){const auto report=crate::roll(model,catalog,++sequence);(void)report;}
-            publish();
-        }catch(const std::exception&e){status=e.what();}}
-        std::this_thread::sleep_for(std::chrono::milliseconds(10));
-    }}
+    void setView(int next){view=next;put(crate::View,float(view));saveArmed=false;}
+    int qTarget(int index)const{const int current=getInt(crate::View);if(current==0){const int targets[]={crate::SamplePick,crate::DetailLevel,crate::DetailTune,crate::DetailDecay};return targets[index];}if(index==0&&(current==1||current==2||current==3||current==4||current==7||current==8))return crate::BrowserCursor;if((current==5||current==6)&&index<2)return index?crate::NameCharacter:crate::NamePosition;return -1;}
+    void syncProxies(){
+        const auto&p=model.pads[selected()];put(crate::DetailLevel,get(1+selected()*stride));put(crate::DetailTune,get(2+selected()*stride));put(crate::DetailDecay,get(3+selected()*stride));put(crate::DetailRole,float(int(p.role)));
+        int source=0;for(size_t i=0;i<sources.size();++i)if(sources[i].path==p.source)source=int(i)+1;put(crate::DetailSource,float(source));
+        int sample=0;for(size_t i=0;i<sampleItems.size();++i)if(catalog.samples[sampleItems[i]].path==p.sample)sample=int(i);put(crate::SamplePick,float(sample));
+        for(int q=0;q<4;++q){int target=qTarget(q);if(target>=0){InternalScope scope;const float before=getNormalised(crate::Q0+q);setNormalised(crate::Q0+q,getNormalised(target));if(before!=getNormalised(crate::Q0+q))changed[crate::Q0+q].store(true);}}
+    }
+    size_t listCount()const{if(view==1||view==4)return browser.rows.size();if(view==2)return sources.size();if(view==3)return sampleItems.size();if(view==7)return 16;if(view==8)return sources.size()+1;return 0;}
+    void publishUI(bool sync=true){
+        model.sources=sources;if(sync)syncProxies();std::array<std::string,crate::Count> text;
+        text[crate::KitTitle]=caption((view==5||view==6)?editName:model.name+(dirty?" *":""));text[crate::Status]=caption(message);
+        int active=0,unlocked=0;for(const auto&s:sources)if(s.enabled)++active;for(int i=0;i<16;++i)if(!getBool(4+i*stride))++unlocked;
+        text[crate::SourceInfo]=std::to_string(active)+" active / "+std::to_string(sources.size())+" source folders";text[crate::DetailSource]=model.pads[selected()].source.empty()?"ALL ACTIVE SOURCES":caption(model.pads[selected()].source.filename().string());
+        text[crate::SelectedTitle]="PAD "+std::to_string(selected()+1)+" / "+crate::names[int(model.pads[selected()].role)];
+        text[crate::SelectedSample]=model.pads[selected()].sample.empty()?"No sample assigned":caption(model.pads[selected()].sample.stem().string());
+        for(int i=0;i<16;++i){text[crate::Sample0+i]=model.pads[i].sample.empty()?"No sample":caption(model.pads[i].sample.stem().string(),25);text[crate::Role0+i]=std::to_string(i+1)+" "+crate::names[int(model.pads[i].role)];put(crate::RoleFrame0+i,float(int(model.pads[i].role)));}
+        const size_t count=listCount();const auto cursor=std::min<size_t>(size_t(std::max(0,getInt(crate::BrowserCursor))),count?count-1:0);listPage=cursor/8;put(crate::CursorRow,float(cursor%8));put(crate::RowCount,float(std::min<size_t>(8,count>listPage*8?count-listPage*8:0)));if(size_t(std::max(0,getInt(crate::BrowserCursor)))!=cursor)put(crate::BrowserCursor,float(cursor));
+        const auto current=(view==1||view==4)?(browser.current.empty()?std::string("Storage devices"):browser.current.string()):(view==6?outputFolder.string():(view==5?kitFolder().string():""));
+        for(int i=0;i<3;++i)text[crate::Path0+i]=current.size()>size_t(i*30)?current.substr(size_t(i*30),30):" ";
+        if(current.size()>90)text[crate::Path2]="..."+current.substr(current.size()-27);
+        text[crate::RowPosition]="Page "+std::to_string(listPage+1)+" / "+std::to_string(std::max<size_t>(1,(count+7)/8));
+        for(int row=0;row<8;++row){const auto index=listPage*8+size_t(row);std::string label=" ";bool enabled=false;
+            if(index<count){if(view==1||view==4){const auto&entry=browser.rows[index];label=std::string(entry.folder?"[+] ":"KIT ")+caption(entry.path.filename().string(),26);}
+                if(view==2){const auto&s=sources[index];label=std::string(s.enabled?"ON  ":"OFF ")+caption(s.path.filename().string(),25);enabled=s.enabled;}
+                if(view==3)label=caption(catalog.samples[sampleItems[index]].path.stem().string());
+                if(view==7)label=crate::names[index];
+                if(view==8)label=index?caption(sources[index-1].path.filename().string()):"ALL ACTIVE SOURCES";
+            }
+            text[crate::Row0+row]=label;put(crate::SourceEnabled0+row,enabled?1:0);
+        }
+        bool canRoll=!catalog.samples.empty()&&unlocked>0&&!getBool(crate::Busy);put(crate::CanRoll,canRoll?1:0);put(crate::Dirty,dirty?1:0);
+        {std::lock_guard<std::mutex> lock(control);captions=std::move(text);cachedKit=model;}
+        ++revision;for(int i=crate::KitTitle;i<crate::RowPosition+1;++i)if(i<crate::Wave0||i>=crate::WaveEnd)put(i,float(revision%1024));put(crate::Pulse,float(revision%1024));
+    }
+    void openBrowser(int why){purpose=why;browser.discover();put(crate::BrowserCursor,0);setView(why==1?4:1);message=browser.error;}
+    void saveNamed(bool asNew){
+        if(testMode){message="File actions isolated in host test";return;}if(view!=5)return;
+        pullPadValues();auto saved=model;saved.name=editName;saved.sources=sources;crate::validate(saved);crate::fs::create_directories(kitFolder());
+        const auto name=crate::fileName(editName);const bool same=!asNew&&editName==model.name&&!currentKit.empty();
+        auto target=same?currentKit:kitFolder()/(name+".cdkit");
+        if(getBool(crate::IncludeSamples)){
+            auto folder=same&&currentKit.filename()=="Kit.cdkit"?currentKit.parent_path():kitFolder()/name;
+            if(asNew)folder=crate::uniquePath(kitFolder(),name);
+            if(crate::fs::exists(folder)&&!saveArmed){saveArmed=true;message="Exists. SAVE again to overwrite";return;}
+            if(crate::fs::exists(folder)){
+                // Prepare every new dependency before moving the existing portable kit.
+                auto staged=crate::uniquePath(kitFolder(),name+".new");crate::collectKit(saved,staged);
+                auto history=kitFolder()/".History";crate::fs::create_directories(history);auto backup=crate::uniquePath(history,name);
+                crate::fs::rename(folder,backup);
+                try{crate::fs::rename(staged,folder);}catch(...){crate::fs::rename(backup,folder);std::error_code ec;crate::fs::remove_all(staged,ec);throw;}
+            }else crate::collectKit(saved,folder);
+            currentKit=folder/"Kit.cdkit";
+        }else{
+            if(asNew)target=crate::uniquePath(kitFolder(),name,".cdkit");
+            if(crate::fs::exists(target)&&!saveArmed){saveArmed=true;message="Exists. SAVE again to overwrite";return;}
+            crate::saveKit(saved,target,saveArmed&&!asNew);currentKit=target;
+        }
+        model.name=saved.name;dirty=false;setView(0);message="Saved "+currentKit.filename().string();
+    }
+    void chooseRow(size_t index){
+        const auto count=listCount();if(index>=count)return;put(crate::BrowserCursor,float(index));
+        if(view==1||view==4){const auto entry=browser.rows[index];if(entry.folder){browser.open(entry.path,view==4?".cdkit":"");put(crate::BrowserCursor,0);message=browser.error;}
+            else if(view==4){auto kit=crate::loadKit(entry.path);model=std::move(kit);sources=model.sources;currentKit=entry.path;pushPadValues();if(!sources.empty())scanSources();else inferSources();refreshPool();publishBank();dirty=false;setView(0);message="Kit loaded";}}
+        else if(view==2){sources[index].enabled=!sources[index].enabled;scanSources();}
+        else if(view==3){model.pads[selected()].sample=catalog.samples[sampleItems[index]].path;catalog.samples[sampleItems[index]].role=model.pads[selected()].role;dirty=true;setView(0);refreshPool();publishBank();preview.fetch_or(1u<<selected());}
+        else if(view==7){model.pads[selected()].role=crate::Role(index);model.pads[selected()].choke=(index>=5&&index<=7)?1:0;for(auto&s:catalog.samples)if(s.path==model.pads[selected()].sample)s.role=crate::Role(index);dirty=true;refreshPool();publishBank();setView(0);}
+        else if(view==8){model.pads[selected()].source=index?sources[index-1].path:crate::fs::path{};dirty=true;refreshPool();setView(0);}
+    }
+    void act(int id,bool&bankDirty){
+        if(id==rollParam){if(!catalog.samples.empty()){auto report=crate::roll(model,catalog,++sequence);dirty|=report.changed>0;bankDirty|=report.changed>0;message="Rolled "+std::to_string(report.changed)+" / "+std::to_string(report.missing.size())+" missing roles";}else message="Add a source folder first";return;}
+        if(id==67){for(int i=0;i<16;++i){model.pads[i].locked=false;put(4+i*stride,0);}message="All pads unlocked";return;}
+        if(id==reloadParam||id==crate::Rescan){scanSources();return;}
+        if(testMode&&crate::command(id)){message="UI actions isolated in host test";return;}
+        if(id==crate::LibraryOpen){setView(2);put(crate::BrowserCursor,0);message="Tap ON/OFF; add more folders";}
+        else if(id==crate::LoadOpen){openBrowser(1);std::error_code ec;if(crate::fs::is_directory(kitFolder(),ec)&&browser.allowed(kitFolder()))browser.open(kitFolder(),".cdkit");}
+        else if(id==crate::SaveOpen||id==crate::ExportOpen){pullPadValues();editName=model.name=="Untitled Kit"?"Crate Kit":model.name;setView(id==crate::SaveOpen?5:6);put(crate::NamePosition,float(std::min<size_t>(23,editName.size())));message=id==crate::SaveOpen?"Name your kit, then SAVE":"Decay is printed into the WAVs";}
+        else if(id==crate::Close){setView(0);message="Ready";}
+        else if(id==crate::Roots){if(view==0||view==2)openBrowser(0);else{browser.showRoots();put(crate::BrowserCursor,0);}}
+        else if(id==crate::Up){browser.up(view==4?".cdkit":"");put(crate::BrowserCursor,0);}
+        else if(id==crate::Previous||id==crate::Next){const auto n=listCount();auto cursor=std::max(0,getInt(crate::BrowserCursor));cursor=mpc::clamp(cursor+(id==crate::Next?8:-8),0,std::max(0,int(n)-1));put(crate::BrowserCursor,float(cursor));}
+        else if(id==crate::UseFolder&&view==1&&!browser.current.empty()){
+            if(purpose==2){outputFolder=browser.current;setView(6);message="Output folder selected";}
+            else{if(sources.size()>=32)throw std::runtime_error("Maximum 32 source folders");auto it=std::find_if(sources.begin(),sources.end(),[&](const auto&s){return s.path==browser.current;});if(it==sources.end())sources.push_back({browser.current,true});else it->enabled=true;scanSources();setView(2);put(crate::BrowserCursor,0);}}
+        else if(id==crate::SourceOpen){setView(8);put(crate::BrowserCursor,0);}
+        else if(id==crate::SampleOpen){setView(3);refreshPool();put(crate::BrowserCursor,0);message="Samples matching pad role/source";}
+        else if(id==crate::Audition){preview.fetch_or(1u<<selected());message="Audition pad "+std::to_string(selected()+1);}
+        else if(id==crate::SamplePrevious||id==crate::SampleNext){refreshPool();if(sampleItems.empty()){message="No samples for this role";return;}int current=-1;for(size_t i=0;i<sampleItems.size();++i)if(catalog.samples[sampleItems[i]].path==model.pads[selected()].sample)current=int(i);if(current<0&&id==crate::SamplePrevious)current=0;int next=(current+(id==crate::SampleNext?1:-1)+int(sampleItems.size()))%int(sampleItems.size());model.pads[selected()].sample=catalog.samples[sampleItems[size_t(next)]].path;bankDirty=true;dirty=true;preview.fetch_or(1u<<selected());}
+        else if(id==crate::SaveNow||id==crate::SaveAs)saveNamed(id==crate::SaveAs);
+        else if(id==crate::Destination)openBrowser(2);
+        else if(id==crate::ExportNow&&view==6){pullPadValues();auto kit=model;kit.name=editName;crate::fs::create_directories(outputFolder);auto dest=crate::uniquePath(outputFolder,kit.name);auto result=crate::exportXpm(kit,dest,get(0));setView(0);message="XPM saved: "+result.filename().string();}
+        else if(id==crate::NameBack){if(!editName.empty())editName.pop_back();put(crate::NamePosition,float(std::min<size_t>(23,editName.size())));saveArmed=false;}
+        else if(id==crate::NameClear){editName.clear();put(crate::NamePosition,0);saveArmed=false;}
+        else if(id==crate::OpenCursor)chooseRow(size_t(std::max(0,getInt(crate::BrowserCursor))));
+        else if(id>=crate::OpenRow0&&id<crate::OpenRowEnd)chooseRow(listPage*8+size_t(id-crate::OpenRow0));
+        else if(id>=crate::RemoveRow0&&id<crate::RemoveRowEnd&&view==2){const auto index=listPage*8+size_t(id-crate::RemoveRow0);if(index<sources.size()){sources.erase(sources.begin()+int(index));scanSources();put(crate::BrowserCursor,0);message="Source removed; files untouched";}}
+        else if(id>=crate::Key0&&id<crate::KeyEnd&&(view==5||view==6)){if(editName.size()<24)editName+=crate::keyboard[id-crate::Key0];put(crate::NamePosition,float(std::min<size_t>(23,editName.size())));saveArmed=false;}
+    }
+    void run(){
+        while(!finish.load()){
+            bool work=restoreReady.load(),bankDirty=false,poolDirty=false,uiDirty=false;
+            for(int i=0;i<crate::Count;++i)if(events[i].load()!=seen[i])work=true;
+            if(work)try{
+                if(restoreReady.exchange(false)){std::string state;std::array<uint32_t,crate::Count> cutoff;{std::lock_guard<std::mutex> lock(control);state=std::move(pendingRestore);cutoff=restoreCutoff;}std::istringstream in(state);model=crate::decodeKit(in);sources=model.sources;if(!sources.empty())scanSources();else inferSources();dirty=false;setView(0);bankDirty=true;poolDirty=true;for(int i=0;i<crate::Count;++i)seen[i]=cutoff[i];}
+                pullPadValues();
+                for(int i=0;i<crate::Count;++i){auto now=events[i].load();if(now==seen[i])continue;seen[i]=now;uiDirty=true;
+                    if(i==selectParam){poolDirty=true;continue;}
+                    if(i>0&&i<65){dirty=true;continue;}
+                    if(i==crate::View){view=getInt(crate::View);if(view==7||view==8){put(crate::BrowserCursor,0);}continue;}
+                    if(i==crate::BrowserCursor)continue;
+                    if(i==crate::AllSamples){put(crate::BrowserCursor,0);poolDirty=true;continue;}
+                    if(i==crate::DetailRole){model.pads[selected()].role=crate::Role(getInt(i));dirty=true;poolDirty=true;bankDirty=true;continue;}
+                    if(i==crate::DetailSource){auto index=getInt(i);model.pads[selected()].source=index>0&&index<=int(sources.size())?sources[size_t(index-1)].path:crate::fs::path{};dirty=true;poolDirty=true;continue;}
+                    if(i==crate::SamplePick){refreshPool();auto index=getInt(i);if(!sampleItems.empty()){index=mpc::clamp(index,0,int(sampleItems.size())-1);model.pads[selected()].sample=catalog.samples[sampleItems[size_t(index)]].path;dirty=true;bankDirty=true;preview.fetch_or(1u<<selected());}continue;}
+                    if(i==crate::NameCharacter&&(view==5||view==6)){const auto pos=size_t(std::clamp(getInt(crate::NamePosition),0,23));if(editName.size()<=pos)editName.resize(pos+1,' ');editName[pos]=crate::keyboard[getInt(i)];saveArmed=false;continue;}
+                    if((i>=crate::CommandStart&&i<crate::KeyEnd)||(i>=66&&i<=68))act(i,bankDirty);
+                }
+                if(poolDirty)refreshPool();if(bankDirty){auto result=message;publishBank();message=result;}
+                if(uiDirty||bankDirty||poolDirty)publishUI();
+            }catch(const std::exception&e){put(crate::Busy,0);message=caption(e.what());publishUI();}
+            std::this_thread::sleep_for(std::chrono::milliseconds(8));
+        }
+    }
 public:
     CrateDice():Plugin(identity()){
         addParam(mpc::floatParam("master","Master",-60,0,-6,"dB",1));
         for(int i=0;i<16;++i){const auto n=std::to_string(i+1);addParam(mpc::floatParam(("level_"+n).c_str(),("Level "+n).c_str(),-60,6,-6,"dB",1));addParam(mpc::floatParam(("tune_"+n).c_str(),("Tune "+n).c_str(),-24,24,0,"st",1));addParam(mpc::floatParam(("decay_"+n).c_str(),("Decay "+n).c_str(),5,16000,2000,"ms",0));addParam(mpc::boolParam(("lock_"+n).c_str(),("Lock "+n).c_str(),false));}
-        addParam(mpc::intParam("selected_pad","Selected Pad",1,16,1));
-        addParam(mpc::boolParam("roll_kit","Roll Kit",false));addParam(mpc::boolParam("unlock_all","Unlock All",false));addParam(mpc::boolParam("reload_library","Reload",false));
-        readSources();if(crate::fs::is_regular_file(kitPath())){try{model=crate::loadKit(kitPath());for(int i=0;i<16;++i){set(1+i*stride,model.pads[i].level);set(2+i*stride,model.pads[i].tune);set(3+i*stride,model.pads[i].decay);set(4+i*stride,model.pads[i].locked?1:0);}}catch(const std::exception&e){status=e.what();}}
-        publish();std::vector<float> init;for(int i=0;i<numParams();++i)init.push_back(get(i));addProgram("Empty Kit",init);
-        worker=std::thread([this]{run();});
+        addParam(mpc::intParam("selected_pad","Selected Pad",1,16,1));addParam(mpc::boolParam("roll_kit","Roll Kit",false));addParam(mpc::boolParam("unlock_all","Unlock All",false));addParam(mpc::boolParam("reload_library","Reload",false));crate::appendParams(*this);
+        outputFolder=mpc::contentPath("Exports");browser.discover();readSourceConfig();std::error_code ec;
+        if(crate::fs::is_regular_file(kitPath(),ec)){try{model=crate::loadKit(kitPath());if(!model.sources.empty()){sources=model.sources;scanSources();}pushPadValues();}catch(const std::exception&e){message=e.what();}}
+        refreshPool();publishBank();setView(0);message=catalog.samples.empty()?"LIBRARY > ADD FOLDER to begin":"Ready";publishUI();
+        std::vector<float> init;for(int i=0;i<numParams();++i)init.push_back(get(i));addProgram("Startup Kit",init);
+        if(!std::getenv("CRATE_DICE_METADATA"))worker=std::thread([this]{run();});
     }
     ~CrateDice()override{finish.store(true);if(worker.joinable())worker.join();}
-    void parameterChanged(int i,float value)override{if(i<rollParam||i>reloadParam)return;const bool next=value>=.5f;if(commandLevel[size_t(i-rollParam)].exchange(next)!=next)commands.fetch_or(1u<<unsigned(i-rollParam));}
+    void parameterChanged(int i,float value)override{
+        if(internalChange||restoring.load()||i<0||i>=crate::Count)return;
+        if(i>=crate::Q0&&i<crate::QEnd){int target=qTarget(i-crate::Q0);if(target>=0)setNormalised(target,getNormalised(i));return;}
+        if(i>=crate::DetailLevel&&i<=crate::DetailDecay){const int target=1+selected()*stride+i-crate::DetailLevel;set(target,value);return;}
+        if((i>=66&&i<=68)||crate::command(i)){const bool level=value>=.5f;if(commandLevels[i].exchange(level)!=level)events[i].fetch_add(1);return;}
+        if((i>0&&i<66)||i==crate::View||i==crate::DetailRole||i==crate::DetailSource||i==crate::SamplePick||i==crate::BrowserCursor||i==crate::NameCharacter||i==crate::NamePosition||i==crate::AllSamples)events[i].fetch_add(1);
+    }
     void reset()override{for(auto&v:voices)v.active=false;}
     void saveExtraState(std::vector<uint8_t>& out)override{
-        std::lock_guard<std::mutex> lock(control);std::ostringstream s;
-        auto saved=model;for(int i=0;i<16;++i){saved.pads[i].level=get(1+i*stride);saved.pads[i].tune=get(2+i*stride);saved.pads[i].decay=get(3+i*stride);saved.pads[i].locked=getBool(4+i*stride);}
-        crate::encodeKit(saved,s);const auto str=s.str();out.assign(str.begin(),str.end());
+        crate::Kit saved;{std::lock_guard<std::mutex> lock(control);saved=cachedKit;if(!pendingRestore.empty()){std::istringstream in(pendingRestore);saved=crate::decodeKit(in);}}
+        for(int i=0;i<16;++i){saved.pads[i].level=get(1+i*stride);saved.pads[i].tune=get(2+i*stride);saved.pads[i].decay=get(3+i*stride);saved.pads[i].locked=getBool(4+i*stride);}std::ostringstream stream;crate::encodeKit(saved,stream);auto s=stream.str();out.assign(s.begin(),s.end());
     }
     void loadExtraState(const uint8_t*data,size_t size)override{
-        if(size>262144)return;std::lock_guard<std::mutex> lock(control);try{std::istringstream in(std::string(reinterpret_cast<const char*>(data),size));model=crate::decodeKit(in);commands.store(8);}catch(const std::exception&e){status=e.what();commands.store(0);}
+        if(size>262144)return;try{std::string state(reinterpret_cast<const char*>(data),size);std::istringstream in(state);auto verified=crate::decodeKit(in);(void)verified;
+            {std::lock_guard<std::mutex> lock(control);pendingRestore=std::move(state);cachedKit=verified;for(int i=0;i<crate::Count;++i)restoreCutoff[i]=events[i].load();}restoreReady.store(true);
+        }catch(const std::exception&){}
     }
+    bool loadState(const uint8_t*data,size_t size){restoring.store(true);bool ok=mpc::Plugin::internalLoadState(data,size);put(crate::View,0);for(int i=0;i<crate::Count;++i)if((i>=66&&i<=68)||crate::command(i))commandLevels[i].store(getBool(i));restoring.store(false);return ok;}
     bool formatValue(int i,float value,std::string&out)override{
-        if(i!=selectParam)return false;std::lock_guard<std::mutex> lock(control);const int pad=mpc::clamp(int(std::lround(value))-1,0,15);out=std::to_string(pad+1)+" "+crate::names[int(model.pads[pad].role)]+": "+(model.pads[pad].sample.empty()?"Empty":model.pads[pad].sample.stem().string());return true;
+        if(i>=crate::Q0&&i<crate::QEnd){int target=qTarget(i-crate::Q0);if(target<0){out="--";return true;}return formatValue(target,get(target),out)||((out=param(target).display(get(target))),true);}
+        if(i==crate::DetailSource){std::lock_guard<std::mutex> lock(control);out=captions[crate::DetailSource];return true;}
+        if(i==crate::SamplePick){std::lock_guard<std::mutex> lock(control);out=captions[crate::SelectedSample];return true;}
+        if(i==crate::NameCharacter){out=getInt(i)==36?"SPACE":std::string(1,crate::keyboard[getInt(i)]);return true;}
+        if(i==crate::BrowserCursor){out=std::to_string(int(value)+1);return true;}
+        if(i==selectParam){out=std::to_string(int(value));return true;}
+        if(i>=crate::KitTitle&&i<=crate::RowPosition&&(i<crate::Wave0||i>=crate::WaveEnd)){
+            std::lock_guard<std::mutex> lock(control);out=captions[i];if(out.empty())out=" ";return true;}
+        return false;
     }
+    void markRenderThread(){auto token=uintptr_t(pthread_self());for(auto&t:renderThreads)if(t.load()==token)return;for(auto&t:renderThreads){uintptr_t empty=0;if(t.compare_exchange_strong(empty,token))return;}renderOverflow.store(true);}
+    void flush(){if(renderOverflow.load())return;auto token=uintptr_t(pthread_self());for(auto&t:renderThreads)if(t.load()==token)return;if(flushing.test_and_set())return;bool display=false;for(int i=0;i<crate::Count;++i)if(changed[i].exchange(false)){notifyHostParameterChanged(i);display=true;}if(display)requestDisplayUpdate();flushing.clear();}
     void process(mpc::ProcessContext& c)override{
-        Bank*bank;do{bank=published.load(std::memory_order_seq_cst);hazard.store(bank,std::memory_order_seq_cst);}while(bank!=published.load(std::memory_order_seq_cst));
-        if(bank!=audioBank){reset();audioBank=bank;}
-        if(!bank){hazard.store(nullptr,std::memory_order_seq_cst);return;}
+        markRenderThread();Bank*bank;do{bank=published.load(std::memory_order_seq_cst);hazard.store(bank,std::memory_order_seq_cst);}while(bank!=published.load(std::memory_order_seq_cst));
+        if(bank&&bank->generation!=audioGeneration){reset();audioBank=bank;audioGeneration=bank->generation;}if(!bank){hazard.store(nullptr,std::memory_order_seq_cst);return;}
         std::array<double,16> increment;std::array<float,16> gain,decay;
         for(int p=0;p<16;++p){increment[p]=bank->wav[p].sampleRate/c.sampleRate*std::pow(2.,get(2+p*stride)/12.);gain[p]=std::pow(10.f,get(1+p*stride)/20.f);decay[p]=std::exp(-6.907755f/(get(3+p*stride)*.001f*float(c.sampleRate)));}
-        const float master=std::pow(10.f,get(0)/20.f);int midi=0;
+        const auto previewBits=preview.exchange(0);for(int i=0;i<16;++i)if(previewBits&(1u<<i))voices[i]={0,1,1,true};
+        const float master=std::pow(10.f,get(0)/20.f);int midi=0;static const int major[]={36,38,40,41,43,45,47,48,50,52,53,55,57,59,60,62};
         for(int frame=0;frame<c.numFrames;++frame){
-            while(midi<c.numMidiEvents&&c.midi[midi].sampleOffset<=frame){const auto&e=c.midi[midi++];
-                if(e.isAllNotesOff())reset();
-                if(e.isNoteOn()&&e.note()>=36&&e.note()<52){const int pad=e.note()-36;const int choke=bank->kit.pads[pad].choke;if(choke)for(int j=0;j<16;++j)if(bank->kit.pads[j].choke==choke)voices[j].active=false;voices[pad]={0,e.velocity()/127.f,1,true};}
-            }
-            float left=0,right=0;
-            for(int p=0;p<16;++p){auto&v=voices[p];if(!v.active)continue;const auto&w=bank->wav[p];const size_t index=size_t(v.head);if(index>=w.numFrames()||v.env<.00005f){v.active=false;continue;}
-                const auto next=std::min(index+1,w.numFrames()-1);const float fract=float(v.head-index);const float edge=std::min(1.f,float(v.head/32.))*std::min(1.f,float((w.numFrames()-v.head)/64.));const float amp=v.velocity*v.env*gain[p]*master*edge;
-                const auto&l=w.channels[0];const auto&r=w.channels[w.numChannels()>1?1:0];left+=(l[index]+(l[next]-l[index])*fract)*amp;right+=(r[index]+(r[next]-r[index])*fract)*amp;v.head+=increment[p];v.env*=decay[p];
-            }
+            while(midi<c.numMidiEvents&&c.midi[midi].sampleOffset<=frame){const auto&e=c.midi[midi++];if(e.isAllNotesOff())reset();if(e.isNoteOn()){
+                int pad=-1;if(getInt(crate::PadLayout)==1){if(e.note()>=36&&e.note()<52)pad=e.note()-36;}else for(int n=0;n<16;++n)if(major[n]==e.note())pad=n;
+                if(pad>=0){const int choke=bank->kit.pads[pad].choke;if(choke)for(int j=0;j<16;++j)if(bank->kit.pads[j].choke==choke)voices[j].active=false;voices[pad]={0,e.velocity()/127.f,1,true};}
+            }}
+            float left=0,right=0;for(int p=0;p<16;++p){auto&v=voices[p];if(!v.active)continue;const auto&w=bank->wav[p];const size_t index=size_t(v.head);if(index>=w.numFrames()||v.env<.00005f){v.active=false;continue;}const auto next=std::min(index+1,w.numFrames()-1);const float fract=float(v.head-index),edge=std::min(1.f,float(v.head/32.))*std::min(1.f,float((w.numFrames()-v.head)/64.)),amp=v.velocity*v.env*gain[p]*master*edge;const auto&l=w.channels[0];const auto&r=w.channels[w.numChannels()>1?1:0];left+=(l[index]+(l[next]-l[index])*fract)*amp;right+=(r[index]+(r[next]-r[index])*fract)*amp;v.head+=increment[p];v.env*=decay[p];}
             c.outputs[0][frame]=mpc::clamp(left,-1.f,1.f);c.outputs[1][frame]=mpc::clamp(right,-1.f,1.f);
-        }
-        hazard.store(nullptr,std::memory_order_seq_cst);
+        }hazard.store(nullptr,std::memory_order_seq_cst);
     }
 };
-MPC_PLUGIN_ENTRY(CrateDice)
+static VstIntPtr crateDispatch(AEffect*e,VstInt32 op,VstInt32 index,VstIntPtr value,void*ptr,float opt){auto*p=static_cast<CrateDice*>(e->object);if(op==effSetChunk)return p->loadState(static_cast<const uint8_t*>(ptr),size_t(value))?1:0;if(op==effIdle_Deprecated||op==effEditIdle){p->flush();return 1;}if(op==effGetParamDisplay||op==effGetParamName)p->flush();return mpc::detail::dispatcher(e,op,index,value,ptr,opt);}
+static float crateGet(AEffect*e,VstInt32 index){static_cast<CrateDice*>(e->object)->flush();return mpc::detail::getParameter(e,index);}
+extern "C" MPC_EXPORT AEffect* VSTPluginMain(audioMasterCallback host){if(host&&host(nullptr,audioMasterVersion,0,0,nullptr,0)==0)return nullptr;auto*e=mpc::detail::createEffect(new CrateDice(),host);if(e){e->dispatcher=crateDispatch;e->getParameter=crateGet;}return e;}
+#if defined(__APPLE__)
+extern "C" MPC_EXPORT AEffect* main_macho(audioMasterCallback host){return VSTPluginMain(host);}
+#endif

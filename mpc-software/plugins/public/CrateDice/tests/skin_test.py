@@ -1,0 +1,24 @@
+"""Runtime artwork/hit-target contract, not a mock screenshot acceptance test."""
+from pathlib import Path
+import json
+from PIL import Image
+p=Path(__file__).resolve().parents[1];s=p/'skins'
+doc=json.loads((s/'TUI.json').read_text())['pageData'];defs={x['key']:x['value'] for x in doc['componentDefinitions']['localComponentDefinitions']}
+for name,definition in defs.items():
+ for e in definition['componentsData']:
+  x,y,w,h=map(int,e['bounds']['bounds'].split());assert w>0 and h>0,(name,e['name'])
+  c=e['componentData'];d=c.get('data',{});kind=c['type']
+  for key in ('image','filmStrip','onImage','offImage'):
+   if key not in d:continue
+   f=s/d[key];assert f.is_file(),f
+   with Image.open(f) as im:
+    iw,ih=im.size
+    frames=d.get('numFrames',1) if key in ('image','filmStrip') else 1
+    assert ih%frames==0,(f,frames)
+    if f.name!='hit.png':assert (iw,ih//frames)==(w,h),(name,f.name,(iw,ih//frames),(w,h))
+main=defs['CDMain']['componentsData'];locks=[x for x in main if x['componentData'].get('data',{}).get('onImage')=='lock-on.png'];assert len(locks)==16
+for lock in locks:assert list(map(int,lock['bounds']['bounds'].split()))[2:]==[48,48]
+for name in ('CDSide3','CDSide7','CDSide8','CDList1','CDList2','CDList4','CDForm5','CDForm6'):assert defs[name]['hideQLinkBounds'] is True
+q=json.loads((s/'Q-Links.json').read_text());mapping=q['Screen Mode Q-Links']['map'][0]['Q-Links'];assert [mapping[f'Q-Link {i}'] for i in (13,9,5,1)]==[476,477,478,479]
+assert all(v==-1 for k,v in mapping.items() if int(k.split()[-1]) not in (13,9,5,1))
+print('Skin assets, 16 independent48px locks, overlays and Q-Link routing passed')
