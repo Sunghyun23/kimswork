@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "version": "0.5.8",
-  "status": "0.5.8 public preview release candidate; device and package checks complete",
+  "status": "published0.5.8 public preview; actual-device website screenshots and manual deployed",
   "previous_release_evidence": "release-0.3.0.json",
   "identity": {
     "vendor": "kim",
@@ -78,6 +78,10 @@
     "clean_runtime_files": 439,
     "bundled_audio_files": 0,
     "personal_content_in_package": false,
-    "sha256": "fa7bd044463d149ce2aa6a05e0fd9526ffa8c64374b266805bb07829a7296279"
+    "sha256": "fa7bd044463d149ce2aa6a05e0fd9526ffa8c64374b266805bb07829a7296279",
+    "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.5.8",
+    "anonymous_download_matches": true,
+    "pages_run": 47667917198,
+    "pages_result": "success"
   }
 }

@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-07",
+  "version": "0.5.8",
+  "status": "published public preview",
+  "source_commit": "02a098246e0d71693da6fedac03041ab645800d4",
+  "tag": "crate-dice/v0.5.8",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.5.8",
+  "asset": "crate-dice-0.5.8-mpc.zip",
+  "asset_sha256": "fa7bd044463d149ce2aa6a05e0fd9526ffa8c64374b266805bb07829a7296279",
+  "anonymous_download_matches": true,
+  "package": {
+    "zip_entries": 441,
+    "runtime_files": 439,
+    "bundled_audio": 0,
+    "bundled_personal_kits_exports_qa": false
+  },
+  "pages": {
+    "run_id": 47667917198,
+    "url": "https://github.com/Sunghyun23/kimswork/actions/runs/47667917198",
+    "build": "success",
+    "deploy": "success",
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "status": 200,
+        "bytes": 10597,
+        "sha256": "ad317f3f59c47bcd36996e6121ec7d2f2339cb9da85467aacae28ab7ca974355",
+        "matches_local_build": true
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "status": 200,
+        "bytes": 18494,
+        "sha256": "33610206c29e66aa70c4aba8f53b7ae953cc8cf5c3dcc34ca03079ab3dcaee78",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/",
+        "status": 200,
+        "bytes": 7222,
+        "sha256": "13a851d741ffa16819c4af1a59f3460d99510cb34d322d29fd96aedd11e1d646",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/instruments/",
+        "status": 200,
+        "bytes": 5144,
+        "sha256": "9d9b041d1333813ac7495972271f85a11f28a22224f4d242b6cb58edcf8a2972",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-main-0.5.8.webp",
+        "status": 200,
+        "bytes": 115224,
+        "sha256": "8f6302b4c9d4c15f3695f1977b6c15d564e30e08db7130dfee309adb9e25e8c9",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-pattern-0.5.8.webp",
+        "status": 200,
+        "bytes": 77002,
+        "sha256": "d5aaa3730e7ac50f8591d1057c7839800aa298d52d1a2ef539287a3418a7c594",
+        "matches_local_build": true
+      }
+    ],
+    "local_links_checked": 532
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "internal /nvme",
+    "installed_files_sha256_exact": 504,
+    "personal_content_files_preserved": 69,
+    "sd_access": "none",
+    "reload": "Existing QA Crate Dice track unloaded/reloaded through header; new individual buttons and Pad1 sample/rhythm changed status confirm0.5.8; other Fabric XL track preserved",
+    "physical_qlink": "not physically rotated in this task; mappings/proxies tested",
+    "limit": "Remote touch acceptance completed; physical Q-Link unchanged and not rotated; this task did not repeat startup audio measurement (0.5.7 evidence preserved separately)",
+    "individual_dice": "MAIN Pad1 sample changed wet14 to wet18, other15 assignments unchanged visually; sample lock disabled Dice and held assignment. PATTERN Kick changed steps while Snare stayed; rhythm lock held Kick; Snare independent command and pages5-8/9-12/13-16 correctly target6/11/16; disabled lanes stayedOFF",
+    "screenshots": [
+      "design/device-0.5.8/main.png",
+      "design/device-0.5.8/pattern.png"
+    ]
+  },
+  "tests": {
+    "ubsan_core": 50,
+    "ubsan_sampler": 872,
+    "ubsan_workspace": 1318,
+    "repeat_timing": 112,
+    "repeat_audio_assertions": 316303,
+    "legacy_pattern_checks": 1885958,
+    "midi_export_checks": 5843,
+    "sixteen_pad_checks": 58939,
+    "step_editor_checks": 1283472,
+    "random_rhythm_checks": 11125,
+    "manual_density_checks": 984,
+    "startup_silence_checks": 1412,
+    "startup_negative_control": "Without duplicate suppression the same test fails: host replay silently assigns first kick",
+    "limited_stack": {
+      "before": "32KiB render thread terminated exit138",
+      "after": "32KiB thread passed1200 live-edit +1200 cached blocks,268800 finite sample checks",
+      "nested_pattern_frame_bytes": {
+        "before": 49936,
+        "after": 784
+      },
+      "scope": "native measurements; no hardware stack size inferred"
+    },
+    "idle_ui_regression": "PASS: MIDI26\u2192pad2 with UI idle only, no screen touch/value polling; callbacks on UI thread",
+    "same_page_host_notifications": {
+      "full_refresh": 61,
+      "focused_refresh": 11,
+      "scope": "native focused test; not hardware latency milliseconds"
+    },
+    "builds": "native/arm32/arm64 pass",
+    "sdk_validator": "0 errors,0 warnings",
+    "skin_contract": "PASS:32 individual commands each bound exactly once;32 disabled hit surfaces; page+lock conditions;40px Dice,48px locks;64touch cells;Q-Link routing unchanged",
+    "host_simulator": "18PASS,1WARN,0FAIL;32frame/30second procedural fixture;2212 params restore; known extra-kit re-save normalization warning"
+  }
+}
