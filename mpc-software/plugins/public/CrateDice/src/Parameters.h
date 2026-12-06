@@ -2,9 +2,10 @@
 #pragma once
 #include "mpc_plugin.h"
 #include "Core.h"
+#include "Repeat.h"
 namespace crate {
 inline constexpr const char* keyboard="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -_";
-enum Id { View=69,DetailLevel,DetailTune,DetailDecay,DetailRole,DetailSource,SamplePick,Pulse,KitTitle,Status,SourceInfo,Row0,RowEnd=Row0+8,Sample0=RowEnd,SampleEnd=Sample0+16,Role0=SampleEnd,RoleEnd=Role0+16,Wave0=RoleEnd,WaveEnd=Wave0+256,SelectedTitle=WaveEnd,SelectedSample,Path0,Path1,Path2,RowPosition,BrowserCursor,CanRoll,Dirty,Busy,NamePosition,NameCharacter,PadLayout,CommandStart,LibraryOpen=CommandStart,LoadOpen,SaveOpen,ExportOpen,Close,Up,Previous,Next,UseFolder,Roots,Audition,SamplePrevious,SampleNext,SampleOpen,SourceOpen,Rescan,IncludeSamples,SaveNow,SaveAs,ExportNow,Destination,NameBack,NameClear,OpenCursor,RemoveRow0,RemoveRowEnd=RemoveRow0+8,OpenRow0=RemoveRowEnd,OpenRowEnd=OpenRow0+8,Key0=OpenRowEnd,KeyEnd=Key0+39,SourceEnabled0=KeyEnd,SourceEnabledEnd=SourceEnabled0+8,Q0=SourceEnabledEnd,QEnd=Q0+4,AllSamples=QEnd,RoleFrame0=AllSamples+1,RoleFrameEnd=RoleFrame0+16,CursorRow=RoleFrameEnd,RowCount,Count };
+enum Id { View=69,DetailLevel,DetailTune,DetailDecay,DetailRole,DetailSource,SamplePick,Pulse,KitTitle,Status,SourceInfo,Row0,RowEnd=Row0+8,Sample0=RowEnd,SampleEnd=Sample0+16,Role0=SampleEnd,RoleEnd=Role0+16,Wave0=RoleEnd,WaveEnd=Wave0+256,SelectedTitle=WaveEnd,SelectedSample,Path0,Path1,Path2,RowPosition,BrowserCursor,CanRoll,Dirty,Busy,NamePosition,NameCharacter,PadLayout,CommandStart,LibraryOpen=CommandStart,LoadOpen,SaveOpen,ExportOpen,Close,Up,Previous,Next,UseFolder,Roots,Audition,SamplePrevious,SampleNext,SampleOpen,SourceOpen,Rescan,IncludeSamples,SaveNow,SaveAs,ExportNow,Destination,NameBack,NameClear,OpenCursor,RemoveRow0,RemoveRowEnd=RemoveRow0+8,OpenRow0=RemoveRowEnd,OpenRowEnd=OpenRow0+8,Key0=OpenRowEnd,KeyEnd=Key0+39,SourceEnabled0=KeyEnd,SourceEnabledEnd=SourceEnabled0+8,Q0=SourceEnabledEnd,QEnd=Q0+4,AllSamples=QEnd,RoleFrame0=AllSamples+1,RoleFrameEnd=RoleFrame0+16,CursorRow=RoleFrameEnd,RowCount,RepeatEnabled,RepeatRate,RepeatSwing,RepeatAccent,RepeatHumanize,QB0,QBEnd=QB0+4,Count=QBEnd };
 inline bool command(int i){return (i>=CommandStart&&i<KeyEnd&&i!=IncludeSamples);}
 inline void appendParams(mpc::Plugin& p){
  auto add=[&](mpc::Param x){x.automatable=false;p.addParam(x);};
@@ -30,6 +31,10 @@ inline void appendParams(mpc::Plugin& p){
  add(mpc::boolParam("all_samples","Show All Samples",false));
  for(int i=0;i<16;++i)add(mpc::intParam(("role_frame_"+std::to_string(i)).c_str(),("Role Frame "+std::to_string(i+1)).c_str(),0,15,0));
  add(mpc::intParam("cursor_row","Cursor Row",0,7,0));add(mpc::intParam("row_count","Row Count",0,8,0));
+ add(mpc::boolParam("repeat_enabled","Repeat",false));
+ std::vector<std::string> divisions;for(const auto&d:repeatDivisions)divisions.emplace_back(d.name);
+ add(mpc::choiceParam("repeat_rate","Repeat Rate",divisions,6));add(mpc::floatParam("repeat_swing","Repeat Swing",0,100,0,"%",0));add(mpc::floatParam("repeat_accent","Repeat Accent",0,100,25,"%",0));add(mpc::floatParam("repeat_humanize","Repeat Humanize",0,100,0,"%",0));
+ add(mpc::choiceParam("q_repeat_rate","Rate",divisions,6));add(mpc::floatParam("q_repeat_swing","Swing",0,100,0,"%",0));add(mpc::floatParam("q_repeat_accent","Accent",0,100,25,"%",0));add(mpc::floatParam("q_repeat_humanize","Humanize",0,100,0,"%",0));
  if(p.numParams()!=Count)throw std::runtime_error("Crate Dice parameter declaration mismatch");
 }
 } // namespace crate

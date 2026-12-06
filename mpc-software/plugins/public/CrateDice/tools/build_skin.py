@@ -13,9 +13,10 @@ for generated in out.glob('*.png'):
 meta=json.loads((P/'build/params.json').read_text())['params'];names={x['name']:x['index'] for x in meta}
 # SDK getParamName is presentation text; permanent index65 remains pad selection.
 H=lambda n:'Parameter '+str(names[n] if isinstance(n,str) else n)
-serif='/System/Library/Fonts/Supplemental/Arial.ttf'
-if not Path(serif).exists():serif='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-FONT=ImageFont.truetype
+fontFile=P/'design/typography/SpaceGrotesk.ttf'
+if not fontFile.is_file():raise SystemExit('Missing pinned Space Grotesk build font')
+def typeface(size,weight=500):
+ font=ImageFont.truetype(str(fontFile),size);font.set_variation_by_axes([weight]);return font
 rng=random.Random(19)
 def save(im,name):im.save(out/name);return name
 def plate(w,h,kind='dark'):
@@ -37,9 +38,14 @@ def plate(w,h,kind='dark'):
   d.line((8,3,w-9,3),fill='#adffff' if kind=='amber' else '#33485c')
  return save(im,name)
 def textImage(text,w,h,size=23,color='#edf5ff'):
- name='text-'+str(len(list(out.glob('text-*.png'))))+'.png';im=Image.new('RGBA',(w,h));d=ImageDraw.Draw(im);font=FONT(serif,size)
- while size>9 and d.textbbox((0,0),text,font=font)[2]>w-12: size-=1;font=FONT(serif,max(size,9))
- d.text((w/2,h/2),text,font=font,fill=color,anchor='mm');return save(im,name)
+ name='text-'+str(len(list(out.glob('text-*.png'))))+'.png';scale=3
+ weight=600 if size>=28 else 500;tracking=1.1 if text=='CRATE DICE' else .35
+ def measured(font):return sum(font.getlength(c) for c in text)+max(0,len(text)-1)*tracking*scale
+ font=typeface(size*scale,weight)
+ while size>10 and measured(font)>(w-12)*scale:size-=1;font=typeface(size*scale,weight)
+ im=Image.new('RGBA',(w*scale,h*scale));d=ImageDraw.Draw(im);x=(w*scale-measured(font))/2
+ for char in text:d.text((x,h*scale/2),char,font=font,fill=color,anchor='lm');x+=font.getlength(char)+tracking*scale
+ return save(im.resize((w,h),Image.Resampling.LANCZOS),name)
 # Assets are sized at runtime resolution. No concept-image crops or fake waveforms.
 save(Image.new('RGBA',(2,2),(0,0,0,0)),'hit.png')
 for locked in (False,True):
@@ -78,6 +84,9 @@ for frame in range(127):
   angle=math.radians(135+270*tick/10);bd.line((44+math.cos(angle)*39,44+math.sin(angle)*39,44+math.cos(angle)*42,44+math.sin(angle)*42),fill='#7692a6',width=1)
  bezel.alpha_composite(im,(8,8));ImageDraw.Draw(bezel).arc((7,8,81,82),135,135+270*frame/126,fill='#72cbdc',width=2);knob.alpha_composite(bezel,(0,frame*88))
 save(knob,'knob.png')
+small=Image.new('RGBA',(48,48*127))
+for frame in range(127):small.alpha_composite(knob.crop((0,frame*88,88,(frame+1)*88)).resize((48,48),Image.Resampling.LANCZOS),(0,frame*48))
+save(small,'knob-small.png')
 for state,ink in [('on','#08232e'),('off','#d5e5f1')]:
  im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im);d.line([(16,1),(30,8),(30,24),(16,31),(2,24),(2,8),(16,1)],fill=ink,width=2);d.line([(2,8),(16,15),(30,8)],fill=ink,width=2);d.line([(16,15),(16,31)],fill=ink,width=2)
  for xx,yy in [(16,7),(7,16),(10,24),(23,15),(23,23)]:d.ellipse((xx-1,yy-1,xx+1,yy+1),fill=ink)
@@ -100,9 +109,9 @@ for pad in range(16):
   if role==8 and pad in range(8,12):name+=' '+str(pad-7)
   if role==2 and pad==7:name+=' 2'
   if role==7 and pad==6:name+=' 2'
-  text=str(pad+1)+' '+name;font=FONT(serif,21);d=ImageDraw.Draw(strip)
+  text=str(pad+1)+' '+name;font=typeface(21,600);d=ImageDraw.Draw(strip)
   size=21
-  while d.textbbox((0,0),text,font=font)[2]>147:size-=1;font=FONT(serif,size)
+  while d.textbbox((0,0),text,font=font)[2]>147:size-=1;font=typeface(size,600)
   d.line((5,role*36+2,213,role*36+2),fill=roleColors[role],width=3);d.text((64,role*36+22),text,font=font,fill='#edf5ff',anchor='lm')
  save(strip,'role-'+str(pad)+'.png')
 
@@ -112,6 +121,10 @@ def img(file,b,handle=None,frames=None):
  return g.entry(file,'Image',data,b,'No','Show','Always')
 def label(text,b,size=21,handle=None,color='ffedf5ff',left=False):
  data=g.label_data('Value' if handle else 'Text',color,size,'left verticallyCentred' if left else 'horizontallyCentred verticallyCentred',None if handle else text)
+ style=next(v for k,v in data if k=='textStyle');font=next(v for k,v in style if k=='font')
+ for i,(key,value) in enumerate(font):
+  if key=='name':font[i]=(key,'Nexa' if size>=24 else 'Roboto')
+  elif key=='style':font[i]=(key,'SemiBold' if size>=24 else 'Regular')
  return g.entry(text or 'value','Label',data,b,'No','Show','Always',remap=[('Data',handle or 'Parameter 0')])
 def heading(text,b,size=25):
  x,y,w,h=map(int,b.split());return img(textImage(text,w,h,size),b)
@@ -143,7 +156,12 @@ def button(text,key,b,kind='dark',enabled=None):
  entry=inst(name,b)
  return conditional(entry,'NonZero/'+H(enabled)) if enabled else entry
 def radio(text,index,count,key,b):
- x,y,w,h=map(int,b.split());name='Radio'+str(len(defs));define(name,[g.entry('radio','Button',g.button_data(plate(w,h,'selected'),plate(w,h),index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))]),label(text,f'0 0 {w} {h}',20),g.entry('radio hit','Button',g.button_data('hit.png','hit.png',index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))])]);return inst(name,b)
+ x,y,w,h=map(int,b.split());name='Radio'+str(len(defs));define(name,[g.entry('radio','Button',g.button_data(plate(w,h,'selected'),plate(w,h),index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))]),heading(text,f'0 0 {w} {h}',20),g.entry('radio hit','Button',g.button_data('hit.png','hit.png',index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))])]);return inst(name,b)
+def boundKnob(title,key,b,small=False):
+ global counter
+ counter+=1;name='CDKnob'+str(counter);x,y,w,h=map(int,b.split())
+ define(name,[g.entry(title,'Knob',g.knob_filmstrip_data('knob-small.png' if small else 'knob.png',127,'Vertical'),f'0 0 {w} {h}','Yes','Show','Always')],[g.action('Mouse Down','Q-Link','Data','')])
+ return inst(name,b,H(key))
 def dynamicButton(prefix,key,handle,b):
  entry=button('',key,b);typ=next(v for k,v in next(v for k,v in entry if k=='componentData') if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');parts.insert(-1,heading(prefix,'8 0 82 40',17));parts.insert(-1,label('','94 0 194 40',17,handle,left=True));parts.insert(-1,img('caret.png','288 0 20 40'));return entry
 def roleButton(b):
@@ -154,16 +172,19 @@ main=[panel('0 0 1280 628','plain'),img('orbit.png','8 0 400 54'),heading('CRATE
 main.append(button('SOURCE FOLDERS','Library','758 62 240 42'))
 for row in range(4):
  for col in range(4):
-  pad=(3-row)*4+col; x=14+col*225;y=137+row*98;w=219;h=94
+  pad=(3-row)*4+col; x=14+col*225;y=137+row*86;w=219;h=80
   main.append(g.entry('pad artwork','Button',g.button_data(plate(w,h,'selected'),plate(w,h),pad,16),f'{x} {y} {w} {h}','No','Show','Always',remap=[('Data','Parameter 65')]))
   main.append(img('role-'+str(pad)+'.png',f'{x} {y} 219 36',H('Role Frame '+str(pad+1)),16))
-  for bin in range(16):main.append(img('wave-bars.png',f'{x+13+bin*12} {y+69} 6 16',H('Wave '+str(pad*16+bin)),512))
-  main.append(label('',f'{x+64} {y+36} 149 27',17,H('Sample '+str(pad+1)),left=True))
+  for bin in range(16):main.append(img('wave-bars.png',f'{x+13+bin*12} {y+61} 6 16',H('Wave '+str(pad*16+bin)),512))
+  main.append(label('',f'{x+64} {y+35} 149 23',17,H('Sample '+str(pad+1)),left=True))
   main.append(g.entry('select pad','Button',g.button_data('hit.png','hit.png',pad,16),f'{x} {y} {w} {h}','Yes','Show','Always',remap=[('Data','Parameter 65')]))
   main.append(g.entry('pad lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'{x+8} {y+8} 48 48','No','Show','Always',remap=[('Data',H('Lock '+str(pad+1)))]))
-main.extend([panel('928 110 338 425'),label('','940 119 314 35',24,'Parameter 376'),panel('941 163 314 42'),button('<','Sample Prev','941 163 46 42'),label('','991 163 213 42',18,H('Sample Name')),button('>','Sample Next','1209 163 46 42'),button('CHOOSE SAMPLE','Choose Sample','941 216 198 42'),button('PLAY','Audition','1147 216 108 42','amber'),dynamicButton('SOURCE:', 'Pad Sources',H('Pad Source'),'941 272 314 40'),roleButton('941 323 314 40')])
+main.extend([panel('928 110 338 425'),label('','940 119 314 35',24,'Parameter 376'),panel('941 163 314 42'),button('<','Sample Prev','941 163 46 42'),label('','991 163 213 42',18,H('Sample Name')),button('>','Sample Next','1209 163 46 42'),button('CHOOSE','Choose Sample','941 216 149 42'),button('PLAY','Audition','1098 216 68 42','amber'),radio('REPEAT',1,1,'Repeat','1174 216 81 42'),dynamicButton('SOURCE:', 'Pad Sources',H('Pad Source'),'941 272 314 40'),roleButton('941 323 314 40')])
 for i,(title,key) in enumerate([('LEVEL','Pad Level'),('TUNE','Pad Tune'),('DECAY','Pad Decay')]):
- x=942+i*105;main.append(heading(title,f'{x} 374 99 27',19));main.append(g.entry(title,'Knob',g.knob_filmstrip_data('knob.png',127,'Vertical'),f'{x+5} 398 88 88','Yes','Show','Always',remap=[('Data',H(key))]));main.append(panel(f'{x+3} 491 93 30'));main.append(label('',f'{x+3} 491 93 30',20,'WithSuffix['+{'LEVEL':' dB','TUNE':' st','DECAY':' ms'}[title]+']/'+H(key)))
+ x=942+i*105;main.append(heading(title,f'{x} 374 99 27',19));main.append(boundKnob(title,['Level','Tune','Decay'][i],f'{x+5} 398 88 88'));main.append(panel(f'{x+3} 491 93 30'));main.append(label('',f'{x+3} 491 93 30',20,'WithSuffix['+{'LEVEL':' dB','TUNE':' st','DECAY':' ms'}[title]+']/'+H(key)))
+main.append(panel('14 480 894 55'))
+for i,(title,key) in enumerate([('B / RATE','Repeat Rate'),('SWING','Repeat Swing'),('ACCENT','Repeat Accent'),('HUMANIZE','Repeat Humanize')]):
+ x=18+i*223;main.append(boundKnob(title,['Rate','Swing','Accent','Humanize'][i],f'{x+2} 484 48 48',True));main.append(heading(title,f'{x+56} 482 158 23',16));main.append(label('',f'{x+56} 505 158 26',20,H(key) if i==0 else 'WithSuffix[ %]/'+H(key)))
 main.append(label('','18 539 1246 25',20,H('Status'),left=True))
 for i,(title,key) in enumerate([('LIBRARY','Library'),('LOAD KIT','Load Kit'),('SAVE KIT','Save Kit'),('ROLL KIT','Roll Kit'),('EXPORT XPM','Export XPM')]):
  b=f'{14+i*252} 566 242 55'
@@ -184,8 +205,8 @@ for view,title in [(1,'CHOOSE FOLDER'),(2,'SOURCE FOLDERS'),(4,'LOAD KIT')]:
   # Ensure caption-center touches reach the same command surface.
   children[-2:]=[children[-1],children[-2]]
   # Dynamic captions are placed inside the command's own definition, below its final hit.
-  entry=children.pop();component=next(v for k,v in entry if k=='componentData');typ=next(v for k,v in component if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');parts.insert(-1,label('',f'18 0 {914 if view==2 else 1130} 44',22,H('Row '+str(n+1)),left=True));children.pop();children.append(entry)
-  if view==2:children.append(button('REMOVE','Remove Row '+str(n+1),f'994 {y} 200 44'))
+  entry=children.pop();component=next(v for k,v in entry if k=='componentData');typ=next(v for k,v in component if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');parts.insert(-1,label('',f'18 0 {914 if view==2 else 1130} 44',22,H('Row '+str(n+1)),left=True));children.pop();children.append(conditional(entry,'RangedEnabling/'+str(n+1)+'/8/9/'+H('Row Count')))
+  if view==2:children.append(conditional(button('REMOVE','Remove Row '+str(n+1),f'994 {y} 200 44'),'RangedEnabling/'+str(n+1)+'/8/9/'+H('Row Count')))
  children.extend([label('', '26 520 510 34',21,H('Position'),left=True),button('< PREV','Previous','720 518 220 42'),button('NEXT >','Next','950 518 244 42'),label('', '26 560 1168 25',20,H('Status'),left=True)])
  if view==1:children.extend([button('DRIVES','Drives','26 586 200 36'),button('UP','Up','238 586 200 36'),button('USE THIS FOLDER','Use Folder','720 576 474 46','amber')])
  elif view==2:children.extend([button('+ ADD FOLDER','Drives','26 583 250 40'),button('RESCAN','Rescan','290 583 240 40'),heading('Tap a source to turn it ON / OFF','560 583 634 40',19)])
@@ -231,10 +252,14 @@ for n in range(1,17):replacements.append(O(('key',H('Lock '+str(n))),('value',['
 replacements.append(O(('key',H('With Samples')),('value',['Off','On'])))
 replacements.append(O(('key',H('Show All Samples')),('value',['Off','On'])))
 replacements.append(O(('key',H('Pad Notes')),('value',['C Major','Chromatic'])))
-tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['928 150 338 385']),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
+for key in ['Repeat Rate','Rate']:
+ replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
+replacements.append(O(('key',H('Repeat')),('value',['Off','On'])))
+tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['928 150 338 385','14 480 894 55']),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
 tui=O(('pageData',O(('version',1),('componentDefinitions',O(('version',2),('importFiles',[]),('localComponentDefinitions',defs))),('replacementStrings',replacements),('info',O(('version',1),('type','CompleteDescription'))),('tabs',[tab]))))
 q={i:-1 for i in range(1,17)}
 for number,key in zip([13,9,5,1],['Sample / Item','Level','Tune','Decay']):q[number]=names[key]
+for number,key in zip([14,10,6,2],['Rate','Swing','Accent','Humanize']):q[number]=names[key]
 qlinks=O(('version',4),('info',O(('version',1),('type','CompleteDescription'))),('Screen Mode Q-Links',O(('version',4),('map',[O(('Tab',1),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))]))),('Program Mode Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))
 (out/'TUI.json').write_text(g.dump_json(tui)+'\n');(out/'Q-Links.json').write_text(g.dump_json(qlinks)+'\n')
 print('Crate Dice MAIN, paged browsers, forms and native-size assets:',out)

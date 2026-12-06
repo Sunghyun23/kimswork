@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 .codex-attachments/
 mpc-software/plugins/*/*/build/
+mpc-software/plugins/*/*/dist/
 mpc-software/apps/*/*/build/
 mpc-software/apps/*/*/dist/
 mpc-software/third_party/mpc-plugin-builder-sdk/

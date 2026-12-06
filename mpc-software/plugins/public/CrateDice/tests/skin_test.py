@@ -20,5 +20,14 @@ main=defs['CDMain']['componentsData'];locks=[x for x in main if x['componentData
 for lock in locks:assert list(map(int,lock['bounds']['bounds'].split()))[2:]==[48,48]
 for name in ('CDSide3','CDSide7','CDSide8','CDList1','CDList2','CDList4','CDForm5','CDForm6'):assert defs[name]['hideQLinkBounds'] is True
 q=json.loads((s/'Q-Links.json').read_text());mapping=q['Screen Mode Q-Links']['map'][0]['Q-Links'];assert [mapping[f'Q-Link {i}'] for i in (13,9,5,1)]==[476,477,478,479]
-assert all(v==-1 for k,v in mapping.items() if int(k.split()[-1]) not in (13,9,5,1))
+assert [mapping[f'Q-Link {i}'] for i in (14,10,6,2)]==[504,505,506,507]
+assert all(v==-1 for k,v in mapping.items() if int(k.split()[-1]) not in (13,9,5,1,14,10,6,2))
+knobs=[value for key,value in defs.items() if key.startswith('CDKnob')]
+assert len(knobs)==7
+assert all('Q-Link' in json.dumps(value) for value in knobs), 'Touch must select its own mapped Q-Link bank'
 print('Skin assets, 16 independent48px locks, overlays and Q-Link routing passed')
+
+for definition in knobs:
+ for entry in definition["componentsData"]:
+  assert entry["handle remapping"]["map"] == [], 'Child knobs inherit Data; a self-remap isolates the host parameter'
+  assert entry["componentData"]["data"]["handleName"] == "Data"

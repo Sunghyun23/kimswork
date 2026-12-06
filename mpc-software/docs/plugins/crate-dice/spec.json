@@ -1,0 +1,148 @@
+{
+  "product": "Crate Dice",
+  "status": "0.3.0 public preview; remote MPC workflow verified",
+  "target_project": "mpc-software/plugins/public/CrateDice",
+  "kind": "instrument",
+  "outputs": 2,
+  "sdk_commit": "febd2ca5bd9eb16c4a412837196e145566bc981b",
+  "approved_design": "../../../plugins/public/CrateDice/design/space-direction/direction.md",
+  "pads_bottom_to_top": [
+    [
+      "Kick",
+      "Snare",
+      "Closed Hat",
+      "Open Hat"
+    ],
+    [
+      "Clap",
+      "Snap",
+      "Hat 2",
+      "Snare 2"
+    ],
+    [
+      "Perc 1",
+      "Perc 2",
+      "Perc 3",
+      "Perc 4"
+    ],
+    [
+      "FX",
+      "Texture",
+      "Sub",
+      "Crash"
+    ]
+  ],
+  "controls": {
+    "lock_touch_size": 48,
+    "detail": [
+      "Sample Previous",
+      "Choose Sample",
+      "Sample Next",
+      "Audition",
+      "Source",
+      "Role",
+      "Level",
+      "Tune",
+      "Decay"
+    ],
+    "footer": [
+      "Library",
+      "Load Kit",
+      "Save Kit",
+      "Roll Kit",
+      "Export XPM"
+    ]
+  },
+  "library": {
+    "multiple_roots": true,
+    "recursive": true,
+    "scan_originals_in_place": true,
+    "classify_priority": [
+      "explicit user override",
+      "filename specific role",
+      "nearest parent folder specific role",
+      "remaining relative parent folders"
+    ],
+    "ambiguous": "unclassified; never silently assume closed/open hat",
+    "exclude_loops": true,
+    "source_filters": [
+      "all active roots",
+      "per pad root restriction"
+    ],
+    "browser": "custom paged TUI; SDK native folder chooser unavailable/unverified"
+  },
+  "randomization": {
+    "change": [
+      "unlocked sample assignments"
+    ],
+    "preserve": [
+      "pad role",
+      "level",
+      "tune",
+      "decay",
+      "locked samples"
+    ],
+    "avoid_duplicate_percussion": true,
+    "empty_pool": "preserve assignment and report",
+    "all_locked": "disable Roll Kit",
+    "unlock_all": true
+  },
+  "persistence": {
+    "save_kit": [
+      "pad role",
+      "sample references",
+      "lock",
+      "level",
+      "tune",
+      "decay",
+      "choke"
+    ],
+    "save_as": true,
+    "collect_samples_optional": true,
+    "do_not_persist": [
+      "browser cursor",
+      "open panels",
+      "selected pad",
+      "temporary audition"
+    ],
+    "host_recall": "minimum kit playback state only; no whole UI serialization"
+  },
+  "xpm": {
+    "export": [
+      "XPM program",
+      "referenced WAV copies"
+    ],
+    "import": "Not implemented in Crate Dice",
+    "hardware_roundtrip": "Native MPC loads repaired export and resolves 14 copied WAVs; physical pad performance not certified"
+  },
+  "public_content": "code and original UI only; no SOPHIE, Cosmic, Tape or other owner sample payloads",
+  "device": "MPC XL / OS 3.10.1.12; installed on internal NVMe",
+  "implementation_order": [
+    "manufacturer/UID then SDK scaffold",
+    "classification and multi-root scan tests",
+    "bounded sampler and sample handoff",
+    "16-pad custom TUI plus paged folder browser",
+    "kit save/load and portable samples",
+    "XPM roundtrip",
+    "native/ARM/host checks",
+    "authorized device validation"
+  ],
+  "verified": [
+    "native + ARM32 + ARM64 builds",
+    "SDK validation and 19 host simulator passes",
+    "remote folder, source, sample, role and lock workflows",
+    "all seven touchscreen knobs and Repeat settings",
+    "portable save/load after restart",
+    "actual audition audio captured",
+    "native XPM resolves samples",
+    "338 runtime files match installed SHA-256"
+  ],
+  "unverified": [
+    "physical Q-Link rotation",
+    "physical held-pad Note Repeat",
+    "native MPC project recall",
+    "worst-case device CPU"
+  ],
+  "manufacturer": "kim",
+  "uid": "K5br"
+}

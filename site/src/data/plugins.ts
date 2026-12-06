@@ -6,6 +6,100 @@ export interface Plugin {
  release: null | { version: string; tag: string; asset: string; preview?: boolean };
 }
 export const plugins: Plugin[] = [
+{
+  "slug": "crate-dice",
+  "name": "Crate Dice",
+  "kind": "instrument",
+  "category": "DRUM KIT SAMPLER & XPM BUILDER",
+  "tagline": "Your folders. A fresh kit.",
+  "summary": "Build drum kits from your own WAV folders. Lock your favorites, roll the rest, play with Note Repeat and export a portable MPC program.",
+  "description": "Crate Dice turns a personal sample collection into a playable 16-pad kit. Add several folders, let filenames and folder paths suggest drum roles, then refine each pad before exporting.",
+  "developmentVersion": "0.3.0",
+  "image": "crate-dice-main-0.3.0.webp",
+  "imageAlt": "Crate Dice 0.3.0 running on MPC XL with user-selected samples",
+  "intro": "Start with + FOLDER, choose a sample folder and press USE THIS FOLDER. Roll Kit fills unlocked pads within their drum roles. No sample library is bundled; the screenshots show a personal test library.",
+  "mapping": [
+    [
+      "A \u00b7 Selected pad",
+      "Sample / browser item",
+      "Level",
+      "Tune",
+      "Decay"
+    ],
+    [
+      "B \u00b7 Note Repeat",
+      "Rate",
+      "Swing",
+      "Accent",
+      "Humanize"
+    ]
+  ],
+  "limitations": [
+    "Public preview. Physical Q-Link rotation, physical held-pad Repeat, worst-case hardware CPU and native MPC project recall are not certified.",
+    "Bring your own WAV files. The sounds visible in screenshots are not included.",
+    "Named kits use LOAD KIT and SAVE KIT inside the plugin. The MPC header PRESET contains Startup Kit only.",
+    "Exports are sound kits with copied WAV files; Note Repeat does not send generated MIDI to MPC tracks.",
+    "Existing XPM import into Crate Dice is not supported."
+  ],
+  "verifiedDevice": "MPC XL / OS 3.10.1.12: remote touchscreen workflow, sample audition audio, kit save/load and native XPM sample resolution checked. Both ARM binaries built; other models not tested.",
+  "features": [
+    {
+      "title": "Pick folders, not a closed library.",
+      "text": "Recursively index multiple source folders. Enable or disable each source and restrict individual pads to one source. Original files stay unchanged."
+    },
+    {
+      "title": "Keep the good hits.",
+      "text": "Sixteen large, independent locks protect sample assignments. Roll Kit respects drum roles and source restrictions while keeping Level, Tune and Decay."
+    },
+    {
+      "title": "Play the small details.",
+      "text": "Audition a pad, step through its samples or choose from a sidebar. Note Repeat follows host tempo with straight, dotted and triplet divisions, Swing, Accent and bounded Humanize."
+    },
+    {
+      "title": "Take the kit into MPC.",
+      "text": "Save a named reference or portable .cdkit, then export a native drum-program XPM with its WAV dependencies. Decay is printed into exported audio; Level, Tune and choke remain program settings."
+    }
+  ],
+  "changes": [
+    {
+      "title": "0.3.0 \u00b7 A complete folder-to-kit workflow.",
+      "text": "Space-themed interface, recursive folders, sample/role/source browsers, sixteen locks, named kits and portable XPM export."
+    },
+    {
+      "title": "0.3.0 \u00b7 Repeat and direct controls.",
+      "text": "Two Q-Link groups provide selected-pad editing and fifteen straight/T/DOT repeat rates. Hardware QA caught and corrected the knob handle connection; unused library rows and remove buttons are hidden."
+    }
+  ],
+  "manual": "plugins/crate-dice/manual/",
+  "screenshots": [
+    {
+      "image": "crate-dice-main-0.3.0.webp",
+      "alt": "Actual Crate Dice main page on MPC XL",
+      "caption": "Actual MPC XL screen. Personal test samples shown; no samples are included in the download."
+    },
+    {
+      "image": "crate-dice-samples-0.3.0.webp",
+      "alt": "Actual Crate Dice sample selection sidebar",
+      "caption": "Choose from matching drum roles or all indexed WAV files without losing the main-page context."
+    },
+    {
+      "image": "crate-dice-save-0.3.0.webp",
+      "alt": "Actual Crate Dice named kit save page",
+      "caption": "Name a kit and choose referenced or included WAV files."
+    },
+    {
+      "image": "crate-dice-export-0.3.0.webp",
+      "alt": "Actual Crate Dice XPM export page",
+      "caption": "Export an XPM and its copied WAV dependencies into a new folder."
+    }
+  ],
+  "release": {
+    "version": "0.3.0",
+    "tag": "crate-dice/v0.3.0",
+    "asset": "crate-dice-0.3.0-mpc.zip",
+    "preview": true
+  }
+},
   {
     "slug": "felt-club",
     "name": "Felt Club",

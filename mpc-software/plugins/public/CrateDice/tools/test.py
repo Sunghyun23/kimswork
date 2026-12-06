@@ -12,3 +12,9 @@ subprocess.run([str(out/'sampler_test')],check=True)
 
 subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-fsanitize=undefined','-I'+str(sdk/'framework'),str(p/'tests/workspace_test.cpp'),'-o',str(out/'workspace_test')],check=True)
 subprocess.run([str(out/'workspace_test')],check=True)
+
+subprocess.run(["clang++","-std=c++17","-O1","-g","-Wall","-Wextra","-Werror","-fsanitize=undefined",str(p/"tests/repeat_test.cpp"),"-o",str(out/"repeat_test")],check=True)
+subprocess.run([str(out/"repeat_test")],check=True)
+
+subprocess.run(["clang++","-std=c++17","-O1","-g","-Wall","-Wextra","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests/repeat_sampler_test.cpp"),"-o",str(out/"repeat_sampler_test")],check=True)
+subprocess.run([str(out/"repeat_sampler_test")],check=True)

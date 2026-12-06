@@ -18,7 +18,7 @@ def render(entries,ox=0,oy=0,binding='Parameter 0'):
  for entry in entries:
   bounds=entry['bounds']
   if not all(visible(h) for h in bounds.get('additionalInvalidatingHandles',[])):continue
-  x,y,w,h=map(int,bounds['bounds'].split());x+=ox;y+=oy;component=entry['componentData'];kind=component['type'];data=component.get('data',{});remap={r['key']:r['value'] for r in entry.get('handle remapping',{}).get('map',[])};handle=remap.get('Data',binding);suffix='';modifier=re.match(r'WithSuffix\[(.*?)\]/(.*)',handle)
+  x,y,w,h=map(int,bounds['bounds'].split());x+=ox;y+=oy;component=entry['componentData'];kind=component['type'];data=component.get('data',{});remap={r['key']:r['value'] for r in entry.get('handle remapping',{}).get('map',[])};handle=remap.get('Data',binding);handle=binding if handle=='Data' else handle;suffix='';modifier=re.match(r'WithSuffix\[(.*?)\]/(.*)',handle)
   if modifier:suffix=modifier[1];handle=modifier[2]
   norm=value(handle)
   if kind in defs:render(defs[kind]['componentsData'],x,y,handle)

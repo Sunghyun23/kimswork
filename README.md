@@ -44,9 +44,9 @@ python3 mpc-software/plugins/public/GrooveDice/tools/test.py
 
 Install developer dependencies from `mpc-software/requirements-dev.txt`. Follow the pinned SDK skills for building, testing and packaging. Each plugin, app and expansion has an independent version; moving folders does not change plugin UID, parameter IDs or historical release tags.
 
-## Crate Dice development
+## Crate Dice
 
-[Crate Dice](mpc-software/plugins/public/CrateDice/README.md) is a new public-source drum-kit randomizer project by kim. Local0.2.0 implements the space-themed interface, folder/source browsing, locked sample randomization, named kits and portable XPM export. The candidate is installed on MPC XL internal storage; interactive hardware/XPM acceptance is still pending. No stable release or website deployment is implied. User-selected samples are excluded from public source and packages.
+[Crate Dice](https://kimswork.app/plugins/crate-dice/) is a folder-based 16-pad drum-kit sampler and randomizer by kim. Version0.3.0 public preview adds source folders, independent locks, Note Repeat, named kits and portable XPM export. User samples are not included. See the [manual](mpc-software/docs/plugins/crate-dice/manual.md) and [verification](mpc-software/plugins/public/CrateDice/validation.json) for the MPC XL remote-test scope and outstanding physical-input checks.
 
 ## Products
 

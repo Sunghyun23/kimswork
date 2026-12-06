@@ -1,0 +1,54 @@
+{
+  "device": "MPC XL",
+  "os": "3.10.1.12",
+  "date": "2026-12-06",
+  "source": "MPC Remote Screen Viewer native Screenshot action",
+  "images": [
+    {
+      "file": "main.png",
+      "time": "19:32:10",
+      "sha256": "d24387463adbd3a34683e4804248a21a7bd25b65efa79b1b8c3e88fbb02eeeac",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "samples.png",
+      "time": "19:20:14",
+      "sha256": "3a72339e21b9f794507466653b61eb3b0d590c8a27d575defa74f1046b289a19",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "save.png",
+      "time": "19:32:22",
+      "sha256": "1fdb69499cb766161c24f59502ecaa568d29eedcb1ccf1b7aaefd0bac808054c",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "export.png",
+      "time": "19:32:39",
+      "sha256": "d0fcd8c817151e0d7b0b90f4b3ff989b782dea49f324710552349953d26cb4e6",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    {
+      "file": "native-xpm-loaded.png",
+      "time": "19:30:50",
+      "sha256": "989e98c98967c2ec34adf39c06a77660e8fe991ff9df92eea2d54bceff78b390",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  ],
+  "notes": "Unedited device PNG captures. Personal test samples shown; sample audio and kit manifests are excluded from public source and downloads. Sample sidebar is from the same final UI before the XPM-only binary correction."
+}

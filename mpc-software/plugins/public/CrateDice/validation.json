@@ -1,7 +1,7 @@
 {
   "date": "2026-12-06",
-  "version": "0.2.0",
-  "status": "local development candidate installed on MPC XL; interactive UI/XPM acceptance in progress",
+  "version": "0.3.0",
+  "status": "public preview: remote MPC UI and native XPM sample resolution passed; physical controls pending",
   "sdk_commit": "febd2ca5bd9eb16c4a412837196e145566bc981b",
   "identity": {
     "name": "Crate Dice",
@@ -35,7 +35,8 @@
       "immediate host state roundtrip",
       "command edges",
       "UID"
-    ]
+    ],
+    "assertions": 775
   },
   "owner_library_read_only": {
     "wav_files": 258,
@@ -58,25 +59,26 @@
     "notes": [
       36,
       38,
-      42
+      40
     ]
   },
   "limits": [
     "UBSan used; no ASan pass claimed",
-    "host tests are not hardware certification",
-    "interactive MPC UI, physical Q-Link and native XPM load still pending",
-    "host PRESET contains Startup Kit only; named kits use in-plugin Load/Save",
+    "Physical Q-Link rotation and physical held-pad Repeat remain unverified",
+    "Native MPC project recall and worst-case hardware CPU remain unverified",
+    "Native XPM sample resolution verified; physical performance and exhaustive program-setting comparison not certified",
+    "Host PRESET contains Startup Kit only; named kits use in-plugin Load/Save",
     "XPM import not implemented",
-    "no stable release or website publication"
+    "Public preview; no bundled sample library"
   ],
   "binary_sha256": {
-    "native/crate-dice.dylib": "970b2596e50cf13697067114d02b608bbe97da3c844f584441b5780f5d9bde0a",
-    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "eb2f414972fba8e5f89f529fd68a6bf2684b275c74645f6553cf6534162713bc",
-    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "29df7a86a338ce0e4855163c8e578d77aee0849cc3ff3e5a98a05a687396fd6b"
+    "native/crate-dice.dylib": "2ec9ddb6b5de18a17d2281b131f7076fe02d158fd5ac9f1d062e99ceb8c93d11",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "70b7fc810e77255798b881189928e7708f548d6119ffcbd45d71d8d5cbe5966e",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "c9e9c329b406f0285f5c9e60a3b692415fb05c37ab6077ec9848e377018e117b"
   },
   "workspace": {
     "ubsan": "pass",
-    "assertions": 13,
+    "assertions": 15,
     "coverage": [
       "folder registration",
       "roll/lock preservation",
@@ -102,17 +104,98 @@
       628
     ],
     "role_colored_waveforms": true,
-    "hardware_led_sync": false
+    "hardware_led_sync": false,
+    "typography": "Space Grotesk static raster / built-in Nexa and Roboto dynamic labels",
+    "qlink_groups": {
+      "A": [
+        "Sample",
+        "Level",
+        "Tune",
+        "Decay"
+      ],
+      "B": [
+        "Rate",
+        "Swing",
+        "Accent",
+        "Humanize"
+      ]
+    },
+    "touch_banks": "all7 knob wrappers explicitly select their mapped Q-Link bank"
   },
   "device": {
     "model": "MPC XL",
     "os": "3.10.1.12",
     "drive": "internal NVMe",
-    "installation_files_verified": 319,
+    "installation_files_verified": 338,
     "app_restarted": true,
-    "interactive_checks": "pending: native Select Project does not respond to remote New Project touch; owner requested one physical press",
-    "xpm_native_load": "not yet verified",
-    "physical_qlinks": "not yet verified",
-    "sha256_readback": "all installed files matched"
+    "interactive_checks": [
+      "recursive folder indexing: 258 WAVs",
+      "sample arrows and MATCH ROLE / ALL WAV sidebar paging",
+      "source enable/disable and role selection",
+      "independent lock, locked Roll Kit and Unlock All",
+      "all seven touchscreen knob values and pointers",
+      "Repeat enable/disable and DOT rate selection",
+      "named portable QA kit save and load after app restart",
+      "unused list rows and REMOVE controls hidden",
+      "native XPM loaded with 14 resolved samples and no missing-sample markers"
+    ],
+    "xpm_native_load": "pass: repaired shared exporter output loaded by native MPC browser; sample pool populated and all 14 assigned files resolved",
+    "physical_qlinks": "not verified; touchscreen knob handling and proxy routing tested separately",
+    "sha256_readback": "all clean runtime files matched final installed bytes",
+    "final_on_device_xpm_export": "14 SampleFile basenames with matching sibling WAVs"
+  },
+  "repeat": {
+    "scheduler_ubsan": "pass",
+    "scheduler_checks": 112,
+    "divisions": 15,
+    "audio_cases": 9,
+    "sample_rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "audio_divisions": [
+      "1/16",
+      "1/16T",
+      "1/16 DOT"
+    ],
+    "variable_block_sizes": [
+      32,
+      257,
+      96,
+      511
+    ],
+    "coverage": [
+      "sample offsets",
+      "hold/release",
+      "channel ownership",
+      "clear",
+      "BPM timing",
+      "swing pair duration",
+      "accent pattern",
+      "bounded nondrifting humanize",
+      "Q-Link B routing and menu isolation"
+    ],
+    "physical_pads": "not yet verified",
+    "audio_assertions": 316293
+  },
+  "fixes": [
+    "Removed self-remapped Data handle from child knobs so inherited parameter values update on MPC",
+    "Hide full-page browser entries and source REMOVE buttons past Row Count",
+    "Place exported WAV files beside XPM and use basename SampleFile references for native MPC resolution"
+  ],
+  "screenshots": "design/device-0.3.0/captures.json",
+  "website": {
+    "astro_build": "pass: 25 pages",
+    "local_links": "pass: 538 references",
+    "responsive_widths": [
+      1440,
+      390,
+      768,
+      344
+    ],
+    "horizontal_overflow": "none in browser DOM measurements",
+    "manual_navigation": "pass",
+    "images": "four unedited native 1280x800 device captures converted losslessly to WebP"
   }
 }

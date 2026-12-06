@@ -1,6 +1,6 @@
 # Crate Dice
 
-A folder-based drum-kit sampler and randomizer for MPC standalone. Manufacturer **kim**, permanent UID **K5br**, version **0.2.0 development**. MIT source; no commercial samples or factory sample library are bundled.
+A folder-based drum-kit sampler and randomizer for MPC standalone. Manufacturer **kim**, permanent UID **K5br**, version **0.3.0 public preview**. MIT source; no commercial samples or factory sample library are bundled.
 
 ## Interface and workflow
 
@@ -9,11 +9,19 @@ The current design is a clean midnight-navy space theme with restrained cyan con
 1. **+ FOLDER** opens the storage browser. Open a drive, navigate to a sample folder, then choose **USE THIS FOLDER**. Discovery includes subfolders. Add up to32 roots; **LIBRARY** enables, disables, removes or rescans them. Original files are never modified.
 2. **ROLL KIT** changes samples for unlocked pads using role and enabled-source restrictions. No available candidate leaves the old assignment in place. Percussion avoids duplicates when possible. Level, Tune and Decay remain unchanged. Large independent lock buttons protect sample assignments; manual selection remains available.
 3. Touch a pad to select it. Use the right-hand sample arrows or **CHOOSE SAMPLE**, **SOURCE** and **ROLE**. **PLAY** auditions the selected pad. Sample/role/source lists open a left sidebar while preserving the main page underneath.
-4. MAIN Q-Link group: **Sample → Level → Tune → Decay**. The first control moves the cursor in lists. Other list controls are inactive, protecting the underlying sound. Save/export forms use the first two controls for name position and character.
+4. MAIN Q-Link A: **Sample → Level → Tune → Decay**. Q-Link B: **Rate → Swing → Accent → Humanize**. The first control moves the cursor in lists. Other list controls are inactive, protecting the underlying sound. Save/export forms use the first two controls for name position and character.
 5. **SAVE KIT** saves a named `.cdkit`, optionally with its WAV dependencies. **LOAD KIT** recalls it. Saving an existing name requires a second confirmation press; **SAVE AS NEW** chooses an unused name. Portable-kit replacement preserves the previous directory under `Content/Kits/.History/`.
 6. **EXPORT XPM** creates a new folder containing a native drum-program `.xpm` and its used PCM24 WAV files. Choose a destination folder or use `Content/Exports/`. Export never overwrites an existing folder. Decay is printed into the WAVs; Level, Tune and choke groups remain native program settings.
 
 The plugin opens MAIN after custom-state restoration. Explicit kit files contain playback settings and source roots, not browser cursors or open dialogs. Older version1 `.cdkit` files remain readable; new files use version2 with source roots. Portable kits use relative sample paths. Moving a reference-only kit does not move its source samples.
+
+## Note Repeat
+
+Switch **REPEAT** on, then hold a physical MIDI pad. The first hit plays immediately; subsequent hits follow host BPM. Releasing the note stops future hits while the final one-shot tail may finish. The switch alone does not start playback. PLAY remains a one-shot audition.
+
+Rate offers15 choices:1/4,1/8,1/16,1/32,1/64, each straight, T(triplet) or DOT(dotted). Default1/16. Swing delays alternating hits while preserving each pair's length; Accent introduces a strong/weak/medium/weak velocity cycle. Humanize adds bounded timing/velocity variation without accumulating timing drift. Initial strike velocity is retained. Q-Link B modifies these settings; B is inactive in browsers/forms. Global Repeat settings are host-project parameters, not part of `.cdkit` or XPM sound-kit exports. No generated MIDI output to MPC tracks is claimed.
+
+Layout/bank changes, reset and CC120/123 clear held repeats. An enabled switch recalled from a project stays silent until a new note is received. Core repeat timing and audio are tested locally. Remote touchscreen settings and actual audition audio are verified on MPC XL; physical repeat and Q-Link rotation remain pending.
 
 ## Pad layout and classification
 
@@ -30,7 +38,7 @@ Role colors are internal screen colors: kick/sub coral, snare/clap amber, hats c
 - One-shot velocity-sensitive playback, per-block Tune/Level/Decay, edge fades, default hat choke group, sample-offset MIDI and CC120/123 voice clearing. Note-off does not stop a one-shot.
 - A worker performs scans, decoding and writes. Immutable banks are published to the audio thread; the audio callback performs no allocation, file access or locking.
 - The host's top PRESET list currently contains only Startup Kit. Named kits use the plugin's LOAD/SAVE actions. Existing XPM import into Crate Dice is not implemented.
-- MPC OS3.10.1+ with External Plugin Support is required. Actual MPC UI/XPM acceptance is recorded separately in `validation.json`; compilation is not device certification.
+- MPC OS3.10.1+ with External Plugin Support is required. Actual MPC UI and XPM checks are recorded separately in `validation.json`; compilation is not device certification.
 
 ## Build and local tools
 
@@ -63,4 +71,8 @@ The pinned deployment utility replaces the plugin directory. Before an update, e
 
 ## License
 
-Project code: MIT, see LICENSE. The shared official SDK is separately MIT licensed. User-selected libraries retain their own licenses; exporting a kit does not grant redistribution rights to its samples.
+Project code: MIT, see LICENSE. The build-time Space Grotesk font is separately SIL OFL1.1 licensed, see design/typography/OFL.txt; raster typography ships in the skin and native dynamic labels use Nexa/Roboto. The shared official SDK is separately MIT licensed. User-selected libraries retain their own licenses; exporting a kit does not grant redistribution rights to its samples.
+
+## 0.3.0 hardware QA
+
+Remote touchscreen checks on MPC XL OS3.10.1.12 found and fixed inherited knob handles and unused source-list controls. Folder indexing, sample selection, independent locks, source controls, all seven knob gestures, repeat settings, portable save/load and XPM creation were exercised. The actual audition recording contains nonzero kick/snare/hat audio. Native XPM testing exposed missing WAV resolution when files were nested; exports now place WAVs beside the XPM. See validation.json for the final readback and exact native-load scope. Physical inputs, native project recall and worst-case CPU remain unverified.
