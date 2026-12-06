@@ -6,4 +6,15 @@ int main(){int checks=0;try{auto check=[&](bool ok,const char*msg){if(!ok)throw 
  settings[15].enabled=false;auto disabled=crate::makePadPattern(global,settings,roles,65535,true);for(int i=0;i<disabled.count;++i)check(disabled.hits[i].lane!=15,"disabled pad stays out");auto missing=crate::makePadPattern(global,settings,roles,1,true);for(int i=0;i<missing.count;++i)check(missing.hits[i].lane==0,"missing samples stay out");
  roles.fill(crate::Role::ClosedHat);for(auto&s:settings){s.enabled=true;s.division=13;s.rule=3;}auto dense=crate::makePadPattern(global,settings,roles,65535,true);check(dense.count==16*96,"dense 1/64T across sixteen pads is not truncated");
  auto four=crate::makePadPattern(global,settings,roles,65535,false);for(int i=0;i<four.count;++i)check(four.hits[i].lane==0,"four-part mode retains first matching role policy");
+
+ // Independent 1/2/4 bar lanes repeat exactly at their own period.
+ roles=std::array<crate::Role,16>{};roles[0]=crate::Role::Kick;roles[1]=crate::Role::Snare;roles[2]=crate::Role::Perc;
+ for(auto&s:settings){s.enabled=false;s.bars=1;}for(int i=0;i<3;++i){settings[i].enabled=true;settings[i].bars=1<<i;settings[i].rule=3;}
+ for(bool mode:{false,true}){auto mixed=crate::makePadPattern(global,settings,roles,7,mode);check(mixed.bars==4,"longest active lane defines total length");
+  for(int pad=0;pad<3;++pad){std::array<std::vector<std::pair<double,float>>,4>bars;for(int i=0;i<mixed.count;++i){auto h=mixed.hits[i];check(h.beat>=0&&h.beat<16,"mixed bounds");if(h.lane==pad){int bar=int(h.beat/4);bars[bar].push_back({h.beat-bar*4,h.velocity});}}
+   for(int bar=1;bar<4;++bar)if(bar%settings[pad].bars==0){check(bars[0].size()==bars[bar].size(),"short lane repeats count");for(size_t n=0;n<bars[0].size();++n)check(std::abs(bars[0][n].first-bars[bar][n].first)<1e-9&&bars[0][n].second==bars[bar][n].second,"short lane repeats exact timing velocity");}
+  }
+ }
+ roles.fill(crate::Role::ClosedHat);for(auto&s:settings){s.enabled=true;s.rule=3;s.division=13;s.bars=4;}auto dense4=crate::makePadPattern(global,settings,roles,65535,true);check(dense4.count==6144&&dense4.bars==4,"four bars dense 16-pad triplets never truncate");
+ settings[15].enabled=false;for(int i=0;i<15;++i)settings[i].bars=1;check(crate::makePadPattern(global,settings,roles,65535,true).bars==1,"disabled long lane does not extend export");
  std::cout<<checks<<" sixteen-pad pattern checks passed\n";return 0;}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

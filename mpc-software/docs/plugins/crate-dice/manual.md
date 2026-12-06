@@ -119,3 +119,9 @@ PATTERN now has **4 PART / 16 PAD**. Choose16 PAD, select any of the4×4 pad car
 In16 PAD, Q-Link A controls Rule, Enabled, Pattern Lock and Select Pad; B controls selected-pad Division, Swing, Accent and Humanize; C1 controls Preview BPM. The pad's current MAIN Role determines musical placement. Open hats, claps, toms, cymbals and FX are available alongside kick/snare/hats/percussion. Missing samples do not play. Only1/2/3/9 start enabled; enable additional pads as needed.
 
 Card locks protect each pad's rhythm from ROLL PATTERN, independently of MAIN sample locks. Shared Swing/Accent/Humanize still apply. Switching modes preserves their settings; it does not roll or change samples. EXPORT MIDI includes every active available pad with the current mapping, velocities and timing. Pattern settings recall with the MPC project.
+
+## 0.4.2 candidate: independent pattern lengths
+
+Select a pad and choose **PAD LENGTH: 1 BAR / 2 BARS / 4 BARS** in PATTERN. Lengths belong to individual pads and are retained by Roll Pattern and project recall. A two/four-bar phrase uses deterministic bar variations; shorter lanes repeat exactly at their own period. The longest enabled, loaded, non-Off lane sets the overall cycle and MIDI export length. Disabled or missing lanes do not extend it. Four-part mode uses the first loaded matching pad for each role and its length; select that pad on MAIN to edit its length.
+
+**VIEW BAR 1–4** displays one bar at a time in the eight-block mini cards and selected-pad sixteen-step detail. It is a view control, not a regeneration or playback command; unavailable pages clamp to the last active bar. MIDI repeats short lanes through the full cycle and writes end-of-track at 3840/7680/15360 ticks (960PPQ). Existing915 parameter IDs remain unchanged;18 new parameters append to933.

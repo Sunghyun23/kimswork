@@ -104,3 +104,9 @@ Each pad uses its current MAIN Role: kick/sub use syncopated kick motifs; snare/
 ROLL PATTERN increments only enabled, unlocked pads' seeds in16 PAD mode, preserving locked rhythms, samples and sample locks. Shared groove adjustments still affect all rhythms, including locked ones: the lock protects against Dice only. A generated phrase repeats consistently. EXPORT MIDI includes all enabled, available pads, their current note mapping, timing and velocities, with paired note-offs.4 PART and16 PAD use separate generation seeds; switching mode does not silently regenerate either mode.
 
 Pattern settings are saved in the MPC project. Named `.cdkit` sound kits keep their earlier sound/repeat purpose and do not replace pattern settings.
+
+## 0.4.2 candidate: independent pattern lengths
+
+Select a pad and choose **PAD LENGTH: 1 BAR / 2 BARS / 4 BARS** in PATTERN. Lengths belong to individual pads and are retained by Roll Pattern and project recall. A two/four-bar phrase uses deterministic bar variations; shorter lanes repeat exactly at their own period. The longest enabled, loaded, non-Off lane sets the overall cycle and MIDI export length. Disabled or missing lanes do not extend it. Four-part mode uses the first loaded matching pad for each role and its length; select that pad on MAIN to edit its length.
+
+**VIEW BAR 1–4** displays one bar at a time in the eight-block mini cards and selected-pad sixteen-step detail. It is a view control, not a regeneration or playback command; unavailable pages clamp to the last active bar. MIDI repeats short lanes through the full cycle and writes end-of-track at 3840/7680/15360 ticks (960PPQ). Existing915 parameter IDs remain unchanged;18 new parameters append to933.

@@ -56,7 +56,8 @@ int main(){auto root=crate::fs::temp_directory_path()/("crate-workspace-"+std::t
  wait([&]{return p.getInt(crate::PatternPad0+77)==3&&p.getInt(crate::PatternPad0+79)==7&&!p.getBool(crate::PatternPad0+75);},"selected last pad proxies");check(true,"16-pad rule/division/on proxies route to selected pad");
  p.set(crate::PatternPad0+75,.00001f);p.set(crate::PatternPad0+76,.00001f);
  wait([&]{return p.get(crate::PatternEnabledProxy)==0&&p.get(crate::PatternLockProxy)==0;},"boolean proxy normalization");check(true,"tiny host boolean values normalize to exact OFF");
- auto patternState=p.internalSaveState();p.set(crate::PatternMode,0);p.set(crate::PatternPad0+3,3);p.loadState(patternState.data(),patternState.size());wait([&]{return p.getInt(crate::PatternMode)==1&&p.getInt(crate::PatternPad0+3)==99;},"16 pad project recall");check(true,"pattern mode and pad seeds recall");
+ p.set(crate::PatternLengthProxy,2);wait([&]{return p.getInt(crate::PatternLength0+15)==2;},"selected length routing");check(p.getInt(crate::PatternLength0)==0,"length edit does not change another pad");
+ auto patternState=p.internalSaveState();p.set(crate::PatternMode,0);p.set(crate::PatternPad0+3,3);p.loadState(patternState.data(),patternState.size());wait([&]{return p.getInt(crate::PatternMode)==1&&p.getInt(crate::PatternPad0+3)==99;},"16 pad project recall");check(true,"pattern mode and pad seeds recall");check(p.getInt(crate::PatternLength0+15)==2,"individual lengths recall");
  p.set(crate::PatternMode,0);check(p.getInt(crate::PatternDivision)==3,"mode switch preserves four-part division");
  std::cout<<checks<<" workspace checks passed\n";crate::fs::remove_all(root);return 0;
  }catch(const std::exception&e){std::cerr<<e.what()<<" (fixture "<<root<<")\n";crate::fs::remove_all(root);return 1;}}

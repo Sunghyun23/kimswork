@@ -261,7 +261,7 @@ for key in ['Repeat Rate','Rate']:
 replacements.append(O(('key',H('Repeat')),('value',['Off','On'])))
 tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['928 150 338 385','14 480 250 55']),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
 # Pattern mode is a view selection only; each mode keeps its own generation state.
-patternUI=[panel('0 0 1280 628','plain'),heading('PATTERN / ONE BAR','20 6 1240 45',30),radio('4 PART',0,2,'Pattern Mode','14 58 180 40'),radio('16 PAD',1,2,'Pattern Mode','206 58 180 40'),heading('CURRENT KIT  /  RHYTHM ONLY','510 60 730 32',20)]
+patternUI=[panel('0 0 1280 628','plain'),heading('PATTERN','20 6 370 45',30),radio('4 PART',0,2,'Pattern Mode','14 58 180 40'),radio('16 PAD',1,2,'Pattern Mode','206 58 180 40'),heading('VIEW BAR','770 62 130 30',18),*[radio(str(i+1),i,4,'View Bar',f'{910+i*88} 58 78 40') for i in range(4)]]
 four=[]
 for col in range(16):
  x=204+col*64;four.append(heading(str(col+1),f'{x} 101 58 26',17))
@@ -307,6 +307,7 @@ for mode,component in enumerate(['CDPatternFour','CDPatternSixteen']):patternUI.
 for i,key in enumerate(['Pattern Division','Pattern Swing','Pattern Accent','Pattern Humanize']):
  x=20+i*310;patternUI.extend([heading('DIVISION' if i==0 else key.upper(),f'{x} 502 300 24',18),boundKnob(key,key,f'{x+10} 527 48 48',True),label('',f'{x+62} 525 230 46',23,H(key))])
 patternUI.extend([radio('FOLLOW HOST',1,1,'Follow Host','242 579 216 44'),radio('PREVIEW',1,1,'Pattern Preview','20 579 210 44'),button('EXPORT MIDI','Export MIDI','722 579 224 44'),boundKnob('BPM','Preview BPM','470 577 48 48',True),label('','524 579 150 44',22,H('Preview BPM')),label('','20 94 170 18',13,H('Status')),button('ROLL PATTERN','Roll Pattern','958 579 300 44','amber')])
+patternUI.extend([heading('PAD LENGTH','420 10 170 36',18),*[radio(str(n)+' BAR'+('S' if n>1 else ''),i,3,'Selected Length',f'{600+i*168} 6 156 44') for i,n in enumerate([1,2,4])]])
 define('CDPattern',patternUI)
 patternTab=O(('version',3),('tabName','PATTERN'),('fnKeyIndex',1),('fnKeySubIndex',0),('qlinkBoundsData',['14 416 1248 80','14 499 1248 76','466 575 216 50']),('componentName','CDPattern'),('initialSize','0 0 1280 628'),('scale',1.0))
 for key in ['Kick Rule','Snare Rule','Hat Rule','Perc Rule']:replacements.append(O(('key',H(key)),('value',['Off','Sparse','Groove','Busy'])))

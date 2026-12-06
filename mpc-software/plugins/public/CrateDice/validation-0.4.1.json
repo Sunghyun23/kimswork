@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-06",
+  "version": "0.4.1",
+  "status": "installed candidate; not published",
+  "previous_release_evidence": "release-0.3.0.json",
+  "changes": [
+    "4 PART / 16 PAD rhythm mode; independent enabled/rule/division/seed/lock per pad",
+    "Role-aware one-bar patterns; pattern Dice keeps kit and locked pad seeds",
+    "All active pad notes included in MIDI export; playback/grid/export share generator",
+    "Explicit OFF/ON and OPEN/LOCK selectors; strict boolean proxy normalization"
+  ],
+  "midi_notes": [
+    24,
+    26,
+    28,
+    29,
+    31,
+    33,
+    35,
+    36,
+    38,
+    40,
+    41,
+    43,
+    45,
+    47,
+    48,
+    50
+  ],
+  "compatibility": "UID and first683 parameter indices retained; append to915 total; four-part and16-pad settings retained independently",
+  "tests": {
+    "ubsan_core": 29,
+    "ubsan_sampler": 808,
+    "ubsan_workspace": 32,
+    "repeat_timing": 112,
+    "repeat_audio_assertions": 316303,
+    "repeat_audio_cases": 9,
+    "native_arm32_arm64_builds": "pass",
+    "sdk_validator": "0 errors,0 warnings",
+    "host_simulator": "18 PASS,1 WARN,0 FAIL; transient UI state differs after re-save; all915 parameters restored",
+    "skin_contract": "pass: MAIN and PATTERN with separate Q-Link maps",
+    "pattern_checks": 1885958,
+    "midi_export_checks": 5299,
+    "sixteen_pad_checks": 149118
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "internal NVMe",
+    "restarted": true,
+    "parent_navigation": "pass: /nvme/Splice -> UP FOLDER -> /nvme",
+    "startup_and_kit_load": "pass",
+    "physical_A1_to_A16": "awaiting owner confirmation; source mapping tests passed",
+    "preserved_personal_files": 68,
+    "library_preservation": "pass: original 258-WAV SOPHIE library kept after loading QA portable kit; source remains ON",
+    "lock_unlock_roll": "pass: wet14 held while locked, changed to wet01 after unlock; Roll Kit reports13 then14 changes",
+    "pattern_tab": "pass: draws, PREVIEW playhead advances, Roll Pattern updates grid without kit changes",
+    "repeat_ui": "pass: Kick ON stays independent of Snare OFF; R shown only on Kick",
+    "activity": "pass: idle glow hidden, generated hits light only struck pads; physical MIDI route covered in native tests",
+    "midi_export": "pass: actual device Pattern-1-2.mid;23 paired notes across24/26/28/29/31/38/50",
+    "physical_repeat_and_qlink": "not verified physically; remote touchscreen and mapping tests passed",
+    "record_count_in": "Groove Dice guard reused; Crate Dice physical acceptance pending",
+    "sixteen_pad": "pass: actual4x4 grid, selected pad/rule/on/lock, Clap/OpenHat/Crash patterns; mode switch and locked kick regeneration checked",
+    "explicit_on_off": "pass: selected Clap OFF then single ON touch; generated lane shown on next refresh; Crash ON and step1 shown",
+    "sha256_runtime_files_matched": 453
+  },
+  "binary_sha256": {
+    "native/crate-dice.dylib": "42ca919dd63613cc0dcf36cfcefbfd7ab79c46957cd1db1fe130aca22a5b5008",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "1832eb71916aa2905a3eb184f33195f24fb38aa44d9b7f52c1efd64161ba1bc1",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "befd32eb68ddfde237034eebe9e1de6cb99d0cc758b0faaca6167420c2234edc"
+  },
+  "screenshot": "design/device-0.4.1/pattern-16-pad.png",
+  "lock_regression": {
+    "cycles": 3,
+    "result": "pass: unlock changes kick sample; relock preserves it; saved lock values agree",
+    "device": "pass: restored original258-WAV source, disabled14-file portable copy as random source; kick wet11 held while locked and changed to dry17 after unlock; Roll Kit reported13 then14 changed",
+    "status": "fixed: named kit load no longer replaces registered source library with collected dependencies"
+  }
+}
