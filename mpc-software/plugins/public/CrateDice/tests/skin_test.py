@@ -40,3 +40,5 @@ sequence=defs["CDPattern"]["componentsData"]
 assert len([e for e in sequence if e["componentData"].get("data",{}).get("onImage")=="lock-on.png"])==4
 assert len([name for name in defs if name.startswith("CDStepCell")])==64
 assert defs["CDLengthMenu"]["hideQLinkBounds"] is True
+
+assert defs["CDLaneAnchor"]["hideQLinkBounds"] is True

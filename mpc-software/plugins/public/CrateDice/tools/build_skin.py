@@ -295,11 +295,16 @@ for row in range(4):
 for col in range(16):patternUI.append(conditional(conditional(panel(f'{274+col*61} 410 55 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')),'IndexedEnabling/1/2/'+H('Pattern Mini 127')))
 patternUI.append(label('','20 417 502 38',20,H('Edit Context'),left=True))
 for i,title in enumerate(['A STEP','B GROOVE','C LANE','D MORE']):patternUI.append(radio(title,i,4,'Edit Bank',f'{548+i*178} 417 170 40'))
-banks=[(['VELOCITY','NUDGE','CHANCE','RATCHET'],['Velocity','Nudge','Chance','Ratchet']),(['DIVISION','SWING','ACCENT','HUMANIZE'],['Pattern Division','Pattern Swing','Pattern Accent','Pattern Humanize']),(['RULE','LENGTH','ENABLED','SELECT PAD'],['Pattern Rule Q 1','Selected Length','Selected Pattern On','Selected Pad']),(['PREVIEW BPM','MODE','PREVIEW','FOLLOW HOST'],['Preview BPM','Pattern Mode','Pattern Preview','Follow Host'])]
+banks=[(['VELOCITY','NUDGE','CHANCE','RATCHET'],['Velocity','Nudge','Chance','Ratchet']),(['RULE','SWING','ACCENT','HUMANIZE'],['Pattern Rule Q 1','Pattern Swing','Pattern Accent','Pattern Humanize']),(['DIVISION','DENSITY','ROLL AMOUNT','LENGTH'],['Pattern Division','Density','Roll Amount','Selected Length']),(['PREVIEW BPM','MODE','ENABLED','SELECT PAD'],['Preview BPM','Pattern Mode','Selected Pattern On','Selected Pad'])]
 for bank,(titles,keys) in enumerate(banks):
  children=[]
  for i,(title,key) in enumerate(zip(titles,keys)):
   x=20+i*312;children.extend([heading(title,f'{x+76} 468 218 26',18),boundKnob(title,65 if key=='Selected Pad' else key,f'{x+12} 487 48 48',True),label('',f'{x+76} 500 218 40',25,'Parameter 65' if key=='Selected Pad' else H(key))])
+ if bank==2:
+  lengthControls=children[-3:];define('CDLaneAux',children[:-3])
+  anchor=[heading('KICK / SNARE: EDIT RULE IN B GROOVE','20 475 920 50',22)]
+  define('CDLaneAnchor',anchor,hide=True)
+  children=[conditional(inst('CDLaneAux','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Auxiliary Lane')),conditional(inst('CDLaneAnchor','0 0 1280 628'),'IndexedEnabling/0/2/'+H('Auxiliary Lane'))]+lengthControls
  define('CDStepBank'+str(bank),children);patternUI.append(conditional(inst('CDStepBank'+str(bank),'0 0 1280 628'),'IndexedEnabling/'+str(bank)+'/4/'+H('Edit Bank')))
 patternUI.append(label('','20 548 1240 24',17,H('Status'),left=True))
 for title,key,b,kind in [('PREVIEW','Pattern Preview','20 579 166 44','dark'),('FOLLOW HOST','Follow Host','198 579 194 44','dark'),('COPY','Copy Bar','404 579 100 44','dark'),('PASTE','Paste Bar','512 579 100 44','dark'),('CLEAR BAR','Clear Bar','624 579 120 44','dark'),('EXPORT MIDI','Export MIDI','756 579 204 44','dark'),('ROLL PATTERN','Roll Pattern','972 579 286 44','amber')]:
@@ -310,14 +315,14 @@ patternTab=O(('version',3),('tabName','PATTERN'),('fnKeyIndex',1),('fnKeySubInde
 for key in ['Kick Rule','Snare Rule','Hat Rule','Perc Rule','Pattern Rule Q 1']:replacements.append(O(('key',H(key)),('value',['Off','Sparse','Groove','Busy'])))
 for key in ['Hat Division','Pattern Division']:replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
 for row in range(4):replacements.append(O(('key',H('Lane Length '+str(row))),('value',['1 BAR','2 BARS','4 BARS'])))
-for key,values in [('Ratchet',['1x','2x','3x','4x','6x','8x']),('Selected Length',['1 BAR','2 BARS','4 BARS']),('Pattern Mode',['4 PART','16 PAD']),('Selected Pattern On',['Off','On']),('Follow Host',['Off','On']),('Pattern Preview',['Off','On']),('Velocity',[str(i) for i in range(1,128)]),('Nudge',[str(i)+' ms' for i in range(-50,51)]),('Chance',[str(i)+'%' for i in range(101)])]:replacements.append(O(('key',H(key)),('value',values)))
+for key,values in [('Ratchet',['1x','2x','3x','4x','6x','8x']),('Selected Length',['1 BAR','2 BARS','4 BARS']),('Pattern Mode',['4 PART','16 PAD']),('Selected Pattern On',['Off','On']),('Follow Host',['Off','On']),('Pattern Preview',['Off','On']),('Velocity',[str(i) for i in range(1,128)]),('Nudge',[str(i)+' ms' for i in range(-50,51)]),('Chance',[str(i)+'%' for i in range(101)]),('Density',[str(i)+'%' for i in range(101)]),('Roll Amount',[str(i)+'%' for i in range(101)])]:replacements.append(O(('key',H(key)),('value',values)))
 tui=O(('pageData',O(('version',1),('componentDefinitions',O(('version',2),('importFiles',[]),('localComponentDefinitions',defs))),('replacementStrings',replacements),('info',O(('version',1),('type','CompleteDescription'))),('tabs',[tab,patternTab]))))
 q={i:-1 for i in range(1,17)}
 for number,key in zip([13,9,5,1],['Sample / Item','Level','Tune','Decay']):q[number]=names[key]
 for number,key in zip([14],['Rate']):q[number]=names[key]
 qlinks=O(('version',4),('info',O(('version',1),('type','CompleteDescription'))),('Screen Mode Q-Links',O(('version',4),('map',[O(('Tab',1),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))]))),('Program Mode Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))
 patternQ={i:-1 for i in range(1,17)}
-for number,key in zip([13,9,5,1,14,10,6,2,15,11,7,3,16,12,8,4],['Velocity','Nudge','Chance','Ratchet','Pattern Division','Pattern Swing','Pattern Accent','Pattern Humanize','Pattern Rule Q 1','Selected Length','Selected Pattern On','Selected Pad','Preview BPM','Pattern Mode','Pattern Preview','Follow Host']):patternQ[number]=65 if key=='Selected Pad' else names[key]
+for number,key in zip([13,9,5,1,14,10,6,2,15,11,7,3,16,12,8,4],['Velocity','Nudge','Chance','Ratchet','Pattern Rule Q 1','Pattern Swing','Pattern Accent','Pattern Humanize','Pattern Division','Density','Roll Amount','Selected Length','Preview BPM','Pattern Mode','Selected Pattern On','Selected Pad']):patternQ[number]=65 if key=='Selected Pad' else names[key]
 page=next(v for k,v in qlinks if k=='Screen Mode Q-Links');maps=next(v for k,v in page if k=='map');maps.append(O(('Tab',2),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in patternQ.items()]))))
 (out/'TUI.json').write_text(g.dump_json(tui)+'\n');(out/'Q-Links.json').write_text(g.dump_json(qlinks)+'\n')
 print('Crate Dice MAIN, paged browsers, forms and native-size assets:',out)
