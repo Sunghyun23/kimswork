@@ -58,7 +58,7 @@
   "lock_regression": {
     "cycles": 3,
     "result": "pass: unlock changes kick sample; relock preserves it; saved lock values agree",
-    "device": "not reproduced: screenshots show open locks but current portable kit has a single candidate for several roles; remote coordinate input unavailable",
-    "status": "awaiting owner distinction between unchanged sample and stuck cyan lock"
+    "device": "pass: restored original258-WAV source, disabled14-file portable copy as random source; kick wet11 held while locked and changed to dry17 after unlock; Roll Kit reported13 then14 changed",
+    "status": "resolved: portable kit sample pool had no alternative for several roles; lock state itself was correct"
   }
 }
