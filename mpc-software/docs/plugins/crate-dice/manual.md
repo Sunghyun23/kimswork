@@ -13,7 +13,7 @@ Before upgrading, back up your existing plugin folder. **Preserve its Content/Ki
 ## First kit
 
 1. Press **+ FOLDER**. Choose a storage device, then open the folder containing your drum samples.
-2. Press **USE THIS FOLDER**. Crate Dice scans that folder and its subfolders without changing the source files.
+2. Press **USE THIS FOLDER**. Use the header’s **UP FOLDER** to go to the parent directory. Crate Dice scans that folder and its subfolders without changing the source files.
 3. Return to MAIN and press **ROLL KIT**. Unlocked pads receive eligible samples for their roles.
 4. Touch a pad to select it. Press **PLAY** to audition it. The sample arrows step through eligible alternatives; **CHOOSE** opens a list.
 5. Lock the samples you like, then roll again. Save the resulting kit or export it as XPM.
@@ -62,7 +62,7 @@ In lists, A1 moves the cursor and OPEN SELECTED opens it. The other sound contro
 
 LIBRARY offers **C MAJOR** (default) and **CHROMATIC**. These map incoming MIDI notes, not hardware pad identity. Match the MPC’s Pad Perform notes to the plugin’s layout if the selected sound differs from the physical pad you play.
 
-C Major starts at MIDI 36 and uses `36,38,40,41,43,45,47,48,50,52,53,55,57,59,60,62`. Chromatic uses 36–51. Velocity controls strike level. Open/closed hats share the default choke group. Note-off allows a normal one-shot tail to finish.
+C Major starts at MIDI 24 (A1 / C0) and uses `24,26,28,29,31,33,35,36,38,40,41,43,45,47,48,50`. Chromatic uses 36–51. Velocity controls strike level. Open/closed hats share the default choke group. Note-off allows a normal one-shot tail to finish.
 
 ## Note Repeat
 

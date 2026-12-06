@@ -193,7 +193,8 @@ for i,(title,key) in enumerate([('LIBRARY','Library'),('LOAD KIT','Load Kit'),('
 define('CDMain',main)
 # Generic paged lists: folders, sources, samples, saved kits, pad role/source.
 for view,title in [(1,'CHOOSE FOLDER'),(2,'SOURCE FOLDERS'),(4,'LOAD KIT')]:
- children=[panel('0 0 1280 628','plain'),heading(title,'22 12 920 45',30),button('BACK','Back','1136 15 128 44')]
+ children=[panel('0 0 1280 628','plain'),heading(title,'246 12 868 45' if view==1 else '22 12 920 45',30),button('BACK','Back','1136 15 128 44')]
+ if view==1:children.append(button('UP FOLDER','Up','26 15 200 44'))
  if view==2:children.extend([radio('C MAJOR',0,2,'Pad Notes','790 68 200 40'),radio('CHROMATIC',1,2,'Pad Notes','1000 68 194 40')])
  if view==3:children.extend([radio('MATCH ROLE',0,2,'Show All Samples','790 68 200 40'),radio('ALL WAVS',1,2,'Show All Samples','1000 68 194 40')])
  if view in (1,4):
@@ -208,7 +209,7 @@ for view,title in [(1,'CHOOSE FOLDER'),(2,'SOURCE FOLDERS'),(4,'LOAD KIT')]:
   entry=children.pop();component=next(v for k,v in entry if k=='componentData');typ=next(v for k,v in component if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');parts.insert(-1,label('',f'18 0 {914 if view==2 else 1130} 44',22,H('Row '+str(n+1)),left=True));children.pop();children.append(conditional(entry,'RangedEnabling/'+str(n+1)+'/8/9/'+H('Row Count')))
   if view==2:children.append(conditional(button('REMOVE','Remove Row '+str(n+1),f'994 {y} 200 44'),'RangedEnabling/'+str(n+1)+'/8/9/'+H('Row Count')))
  children.extend([label('', '26 520 510 34',21,H('Position'),left=True),button('< PREV','Previous','720 518 220 42'),button('NEXT >','Next','950 518 244 42'),label('', '26 560 1168 25',20,H('Status'),left=True)])
- if view==1:children.extend([button('DRIVES','Drives','26 586 200 36'),button('UP','Up','238 586 200 36'),button('USE THIS FOLDER','Use Folder','720 576 474 46','amber')])
+ if view==1:children.extend([button('DRIVES','Drives','26 586 200 36'),button('USE THIS FOLDER','Use Folder','720 576 474 46','amber')])
  elif view==2:children.extend([button('+ ADD FOLDER','Drives','26 583 250 40'),button('RESCAN','Rescan','290 583 240 40'),heading('Tap a source to turn it ON / OFF','560 583 634 40',19)])
  else:children.append(button('OPEN SELECTED','Open Item','720 576 474 46','amber'))
  # Data-wheel focus and Enter both operate a real cursor parameter.

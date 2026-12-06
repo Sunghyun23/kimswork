@@ -3,6 +3,7 @@
 #include "Core.h"
 #include "Xpm.h"
 #include "Browser.h"
+#include "PadNotes.h"
 #include "Parameters.h"
 #include <atomic>
 #include <chrono>
@@ -16,7 +17,7 @@ thread_local bool internalChange=false;
 struct InternalScope{bool old=internalChange;InternalScope(){internalChange=true;}~InternalScope(){internalChange=old;}};
 struct Bank{uint64_t generation=0;crate::Kit kit;std::array<dsp::WavData,16> wav;};
 struct Voice{double head=0;float velocity=0,env=0;bool active=false;};
-mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=300;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
+mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=301;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
 std::string caption(std::string s,size_t limit=30){if(s.size()<=limit)return s;return s.substr(0,limit/2-2)+"..."+s.substr(s.size()-(limit-limit/2-1));}
 }
 class CrateDice final:public mpc::Plugin{
@@ -251,11 +252,10 @@ public:
         const double beatIncrement=bpm/(60.*c.sampleRate);std::array<float,16> repeatVelocity{};
         auto strike=[&](int pad,float velocity){const int choke=bank->kit.pads[pad].choke;if(choke)for(int j=0;j<16;++j)if(bank->kit.pads[j].choke==choke)voices[j].active=false;voices[pad]={0,velocity,1,true};};
         const auto previewBits=preview.exchange(0);for(int i=0;i<16;++i)if(previewBits&(1u<<i))strike(i,1);
-        const float master=std::pow(10.f,get(0)/20.f);int midi=0;static const int major[]={36,38,40,41,43,45,47,48,50,52,53,55,57,59,60,62};
-        auto padForNote=[&](int note){if(layout==1)return note>=36&&note<52?note-36:-1;for(int n=0;n<16;++n)if(major[n]==note)return n;return -1;};
+        const float master=std::pow(10.f,get(0)/20.f);int midi=0;
         for(int frame=0;frame<c.numFrames;++frame){
             while(midi<c.numMidiEvents&&c.midi[midi].sampleOffset<=frame){const auto&e=c.midi[midi++];if(e.isAllNotesOff())reset();if(e.isNoteOn()||e.isNoteOff()){
-                const int pad=padForNote(e.note());if(pad>=0){if(e.isNoteOn()){strike(pad,e.velocity()/127.f);if(repeating)repeater.press(pad,e.channel(),e.velocity()/127.f,repeatSettings);}else repeater.release(pad,e.channel());}
+                const int pad=crate::padForNote(e.note(),layout);if(pad>=0){if(e.isNoteOn()){strike(pad,e.velocity()/127.f);if(repeating)repeater.press(pad,e.channel(),e.velocity()/127.f,repeatSettings);}else repeater.release(pad,e.channel());}
             }}
             if(repeating){const uint32_t hits=repeater.tick(beatIncrement,repeatSettings,repeatVelocity);for(int p=0;p<16;++p)if(hits&(1u<<p))strike(p,repeatVelocity[size_t(p)]);}
             float left=0,right=0;for(int p=0;p<16;++p){auto&v=voices[p];if(!v.active)continue;const auto&w=bank->wav[p];const size_t index=size_t(v.head);if(index>=w.numFrames()||v.env<.00005f){v.active=false;continue;}const auto next=std::min(index+1,w.numFrames()-1);const float fract=float(v.head-index),edge=std::min(1.f,float(v.head/32.))*std::min(1.f,float((w.numFrames()-v.head)/64.)),amp=v.velocity*v.env*gain[p]*master*edge;const auto&l=w.channels[0];const auto&r=w.channels[w.numChannels()>1?1:0];left+=(l[index]+(l[next]-l[index])*fract)*amp;right+=(r[index]+(r[next]-r[index])*fract)*amp;v.head+=increment[p];v.env*=decay[p];}

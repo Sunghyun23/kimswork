@@ -2,11 +2,15 @@
 
 A folder-based drum-kit sampler and randomizer for MPC standalone. Manufacturer **kim**, permanent UID **K5br**, version **0.3.0 public preview**. MIT source; no commercial samples or factory sample library are bundled.
 
+## Current device candidate
+
+0.3.1 fixes Notes / C Major mapping to start at A1 (MIDI24), and moves UP FOLDER into the folder-browser header. Native/ARM builds, automated checks and actual parent navigation pass. Installed on MPC XL internal NVMe; physical A1–A16 confirmation is pending. The public download remains0.3.0.
+
 ## Interface and workflow
 
 The current design is a clean midnight-navy space theme with restrained cyan controls, orbital header artwork and role colors. The former brown/serif design is historical. See [design direction](design/space-direction/direction.md). Generated concepts and the offline skin composition are not hardware screenshots.
 
-1. **+ FOLDER** opens the storage browser. Open a drive, navigate to a sample folder, then choose **USE THIS FOLDER**. Discovery includes subfolders. Add up to32 roots; **LIBRARY** enables, disables, removes or rescans them. Original files are never modified.
+1. **+ FOLDER** opens the storage browser. Open a drive, navigate to a sample folder, then choose **USE THIS FOLDER**. Use the header’s **UP FOLDER** to go to the parent directory. Discovery includes subfolders. Add up to32 roots; **LIBRARY** enables, disables, removes or rescans them. Original files are never modified.
 2. **ROLL KIT** changes samples for unlocked pads using role and enabled-source restrictions. No available candidate leaves the old assignment in place. Percussion avoids duplicates when possible. Level, Tune and Decay remain unchanged. Large independent lock buttons protect sample assignments; manual selection remains available.
 3. Touch a pad to select it. Use the right-hand sample arrows or **CHOOSE SAMPLE**, **SOURCE** and **ROLE**. **PLAY** auditions the selected pad. Sample/role/source lists open a left sidebar while preserving the main page underneath.
 4. MAIN Q-Link A: **Sample → Level → Tune → Decay**. Q-Link B: **Rate → Swing → Accent → Humanize**. The first control moves the cursor in lists. Other list controls are inactive, protecting the underlying sound. Save/export forms use the first two controls for name position and character.
@@ -27,7 +31,7 @@ Layout/bank changes, reset and CC120/123 clear held repeats. An enabled switch r
 
 Physical bottom row: Kick / Snare / Closed Hat / Open Hat. Next: Clap / Snap / Hat2 / Snare2. Next: Perc1–4. Top: FX / Texture / Sub / Crash. Source classification uses filenames and nearest parent folders inside the chosen root. Short aliases such as `bd`, `sd` and `hh` match tokens. Generic hats remain Hat unless explicitly identified as open or closed. Loops are excluded; unclassified files can be selected manually through **ALL WAVS** and assigned a role.
 
-The default MIDI layout is C Major with16 notes starting at MIDI36: `36,38,40,41,43,45,47,48,50,52,53,55,57,59,60,62`. LIBRARY also offers Chromatic36–51. These are note mappings, not hardware pad-identity messages; the host's Pad Perform settings determine the received notes. Physical mapping remains subject to actual device verification.
+The default MIDI layout is C Major with16 notes starting at MIDI24 (A1 / C0): `24,26,28,29,31,33,35,36,38,40,41,43,45,47,48,50`. LIBRARY also offers Chromatic36–51. These are note mappings, not hardware pad-identity messages; the host's Pad Perform settings determine the received notes. Physical mapping remains subject to actual device verification.
 
 Role colors are internal screen colors: kick/sub coral, snare/clap amber, hats cyan, percussion lavender and effects blue. No physical-pad LED synchronization is claimed; the pinned SDK exposes no documented LED-color interface.
 

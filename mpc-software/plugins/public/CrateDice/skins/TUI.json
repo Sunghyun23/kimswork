@@ -14760,7 +14760,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 421",
+                                "handleName": "Parameter 394",
                                 "additionalData": ""
                             },
                             {
@@ -14795,8 +14795,8 @@
                                     "type": "Button",
                                     "data": {
                                         "version": 2,
-                                        "onImage": "amber-1168-44.png",
-                                        "offImage": "dark-1168-44.png",
+                                        "onImage": "amber-200-44.png",
+                                        "offImage": "dark-200-44.png",
                                         "buttonId": 1,
                                         "numButtonsInGroup": 1,
                                         "handleName": "Data",
@@ -14818,7 +14818,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 1168 44"
+                                    "bounds": "0 0 200 44"
                                 }
                             },
                             {
@@ -14844,49 +14844,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 1168 44"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "value",
-                                    "type": "Label",
-                                    "data": {
-                                        "version": 1,
-                                        "textStyle": {
-                                            "version": 1,
-                                            "font": {
-                                                "version": 1,
-                                                "name": "Roboto",
-                                                "style": "Regular",
-                                                "height": 22.0
-                                            },
-                                            "colour": "ffedf5ff",
-                                            "justification": "left verticallyCentred",
-                                            "case": "Original"
-                                        },
-                                        "type": "Value",
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "Parameter 80"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "18 0 1130 44"
+                                    "bounds": "0 0 200 44"
                                 }
                             },
                             {
@@ -14916,7 +14874,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 1168 44"
+                                    "bounds": "0 0 200 44"
                                 }
                             }
                         ]
@@ -14931,7 +14889,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 422",
+                                "handleName": "Parameter 421",
                                 "additionalData": ""
                             },
                             {
@@ -15047,7 +15005,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 81"
+                                            "value": "Parameter 80"
                                         }
                                     ]
                                 },
@@ -15102,7 +15060,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 423",
+                                "handleName": "Parameter 422",
                                 "additionalData": ""
                             },
                             {
@@ -15218,7 +15176,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 82"
+                                            "value": "Parameter 81"
                                         }
                                     ]
                                 },
@@ -15273,7 +15231,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 424",
+                                "handleName": "Parameter 423",
                                 "additionalData": ""
                             },
                             {
@@ -15389,7 +15347,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 83"
+                                            "value": "Parameter 82"
                                         }
                                     ]
                                 },
@@ -15444,7 +15402,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 425",
+                                "handleName": "Parameter 424",
                                 "additionalData": ""
                             },
                             {
@@ -15560,7 +15518,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 84"
+                                            "value": "Parameter 83"
                                         }
                                     ]
                                 },
@@ -15615,7 +15573,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 426",
+                                "handleName": "Parameter 425",
                                 "additionalData": ""
                             },
                             {
@@ -15731,7 +15689,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 85"
+                                            "value": "Parameter 84"
                                         }
                                     ]
                                 },
@@ -15786,7 +15744,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 427",
+                                "handleName": "Parameter 426",
                                 "additionalData": ""
                             },
                             {
@@ -15902,7 +15860,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 86"
+                                            "value": "Parameter 85"
                                         }
                                     ]
                                 },
@@ -15957,7 +15915,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 428",
+                                "handleName": "Parameter 427",
                                 "additionalData": ""
                             },
                             {
@@ -16073,7 +16031,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Parameter 87"
+                                            "value": "Parameter 86"
                                         }
                                     ]
                                 },
@@ -16128,7 +16086,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 395",
+                                "handleName": "Parameter 428",
                                 "additionalData": ""
                             },
                             {
@@ -16136,6 +16094,177 @@
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
                                 "handleName": "Local/2/cdPress30",
+                                "additionalData": ""
+                            }
+                        ],
+                        "backgroundData": {
+                            "version": 1,
+                            "focussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            },
+                            "unfocussed": {
+                                "version": 1,
+                                "colour": "00000000",
+                                "image": ""
+                            }
+                        },
+                        "ignoreMousePresses": false,
+                        "disableCoarseDataWheel": false,
+                        "componentsData": [
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "press artwork",
+                                    "type": "Button",
+                                    "data": {
+                                        "version": 2,
+                                        "onImage": "amber-1168-44.png",
+                                        "offImage": "dark-1168-44.png",
+                                        "buttonId": 1,
+                                        "numButtonsInGroup": 1,
+                                        "handleName": "Data",
+                                        "gestureBehaviour": "Instant"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Local/2/cdPress30"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 1168 44"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "text-42.png",
+                                    "type": "Image",
+                                    "data": {
+                                        "version": 2,
+                                        "imageType": "Regular",
+                                        "colour": "0",
+                                        "image": "text-42.png"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 1168 44"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "value",
+                                    "type": "Label",
+                                    "data": {
+                                        "version": 1,
+                                        "textStyle": {
+                                            "version": 1,
+                                            "font": {
+                                                "version": 1,
+                                                "name": "Roboto",
+                                                "style": "Regular",
+                                                "height": 22.0
+                                            },
+                                            "colour": "ffedf5ff",
+                                            "justification": "left verticallyCentred",
+                                            "case": "Original"
+                                        },
+                                        "type": "Value",
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 87"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "18 0 1130 44"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "press hit",
+                                    "type": "Slider",
+                                    "data": {
+                                        "version": 2,
+                                        "sliderType": "ColourBar",
+                                        "direction": "Horizontal",
+                                        "backgroundColour": "00000000",
+                                        "outlineColour": "00000000",
+                                        "valueColour": "00000000",
+                                        "isBipolar": false,
+                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress30"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": []
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "No",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "0 0 1168 44"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "key": "CDButton31",
+                    "value": {
+                        "version": 2,
+                        "actions": [
+                            {
+                                "version": 1,
+                                "onAction": "Mouse Down",
+                                "handler": "Toggle Switch",
+                                "handleName": "Parameter 395",
+                                "additionalData": ""
+                            },
+                            {
+                                "version": 1,
+                                "onAction": "Mouse Down",
+                                "handler": "Toggle Switch",
+                                "handleName": "Local/2/cdPress31",
                                 "additionalData": ""
                             }
                         ],
@@ -16176,7 +16305,7 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress30"
+                                            "value": "Local/2/cdPress31"
                                         }
                                     ]
                                 },
@@ -16193,13 +16322,13 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "text-42.png",
+                                    "name": "text-43.png",
                                     "type": "Image",
                                     "data": {
                                         "version": 2,
                                         "imageType": "Regular",
                                         "colour": "0",
-                                        "image": "text-42.png"
+                                        "image": "text-43.png"
                                     }
                                 },
                                 "handle remapping": {
@@ -16229,7 +16358,7 @@
                                         "outlineColour": "00000000",
                                         "valueColour": "00000000",
                                         "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress30"
+                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress31"
                                     }
                                 },
                                 "handle remapping": {
@@ -16249,7 +16378,7 @@
                     }
                 },
                 {
-                    "key": "CDButton31",
+                    "key": "CDButton32",
                     "value": {
                         "version": 2,
                         "actions": [
@@ -16264,7 +16393,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress31",
+                                "handleName": "Local/2/cdPress32",
                                 "additionalData": ""
                             }
                         ],
@@ -16305,135 +16434,6 @@
                                     "map": [
                                         {
                                             "key": "Data",
-                                            "value": "Local/2/cdPress31"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 0 244 42"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "text-43.png",
-                                    "type": "Image",
-                                    "data": {
-                                        "version": 2,
-                                        "imageType": "Regular",
-                                        "colour": "0",
-                                        "image": "text-43.png"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 0 244 42"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "press hit",
-                                    "type": "Slider",
-                                    "data": {
-                                        "version": 2,
-                                        "sliderType": "ColourBar",
-                                        "direction": "Horizontal",
-                                        "backgroundColour": "00000000",
-                                        "outlineColour": "00000000",
-                                        "valueColour": "00000000",
-                                        "isBipolar": false,
-                                        "handleName": "ResetOnGestureEnd/Local/2/cdPress31"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": []
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "No",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "0 0 244 42"
-                                }
-                            }
-                        ]
-                    }
-                },
-                {
-                    "key": "CDButton32",
-                    "value": {
-                        "version": 2,
-                        "actions": [
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Parameter 398",
-                                "additionalData": ""
-                            },
-                            {
-                                "version": 1,
-                                "onAction": "Mouse Down",
-                                "handler": "Toggle Switch",
-                                "handleName": "Local/2/cdPress32",
-                                "additionalData": ""
-                            }
-                        ],
-                        "backgroundData": {
-                            "version": 1,
-                            "focussed": {
-                                "version": 1,
-                                "colour": "00000000",
-                                "image": ""
-                            },
-                            "unfocussed": {
-                                "version": 1,
-                                "colour": "00000000",
-                                "image": ""
-                            }
-                        },
-                        "ignoreMousePresses": false,
-                        "disableCoarseDataWheel": false,
-                        "componentsData": [
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
-                                    "name": "press artwork",
-                                    "type": "Button",
-                                    "data": {
-                                        "version": 2,
-                                        "onImage": "amber-200-36.png",
-                                        "offImage": "dark-200-36.png",
-                                        "buttonId": 1,
-                                        "numButtonsInGroup": 1,
-                                        "handleName": "Data",
-                                        "gestureBehaviour": "Instant"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
                                             "value": "Local/2/cdPress32"
                                         }
                                     ]
@@ -16444,7 +16444,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 200 36"
+                                    "bounds": "0 0 244 42"
                                 }
                             },
                             {
@@ -16470,7 +16470,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 200 36"
+                                    "bounds": "0 0 244 42"
                                 }
                             },
                             {
@@ -16500,7 +16500,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "0 0 200 36"
+                                    "bounds": "0 0 244 42"
                                 }
                             }
                         ]
@@ -16515,7 +16515,7 @@
                                 "version": 1,
                                 "onAction": "Mouse Down",
                                 "handler": "Toggle Switch",
-                                "handleName": "Parameter 394",
+                                "handleName": "Parameter 398",
                                 "additionalData": ""
                             },
                             {
@@ -16835,7 +16835,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "22 12 920 45"
+                                    "bounds": "246 12 868 45"
                                 }
                             },
                             {
@@ -16865,6 +16865,35 @@
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
                                     "bounds": "1136 15 128 44"
+                                }
+                            },
+                            {
+                                "version": 2,
+                                "componentData": {
+                                    "version": 1,
+                                    "name": "CDButton22",
+                                    "type": "CDButton22",
+                                    "data": {
+                                        "version": 1,
+                                        "handleName": "Data"
+                                    }
+                                },
+                                "handle remapping": {
+                                    "version": 1,
+                                    "map": [
+                                        {
+                                            "key": "Data",
+                                            "value": "Parameter 0"
+                                        }
+                                    ]
+                                },
+                                "bounds": {
+                                    "version": 1,
+                                    "acceptsHWFocus": "Children",
+                                    "showWhenDataModelInvalid": "Show",
+                                    "whenVisible": "Always",
+                                    "boundsType": "Absolute",
+                                    "bounds": "26 15 200 44"
                                 }
                             },
                             {
@@ -16997,8 +17026,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton22",
-                                    "type": "CDButton22",
+                                    "name": "CDButton23",
+                                    "type": "CDButton23",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17029,8 +17058,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton23",
-                                    "type": "CDButton23",
+                                    "name": "CDButton24",
+                                    "type": "CDButton24",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17061,8 +17090,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton24",
-                                    "type": "CDButton24",
+                                    "name": "CDButton25",
+                                    "type": "CDButton25",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17093,8 +17122,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton25",
-                                    "type": "CDButton25",
+                                    "name": "CDButton26",
+                                    "type": "CDButton26",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17125,8 +17154,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton26",
-                                    "type": "CDButton26",
+                                    "name": "CDButton27",
+                                    "type": "CDButton27",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17157,8 +17186,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton27",
-                                    "type": "CDButton27",
+                                    "name": "CDButton28",
+                                    "type": "CDButton28",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17189,8 +17218,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton28",
-                                    "type": "CDButton28",
+                                    "name": "CDButton29",
+                                    "type": "CDButton29",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17221,8 +17250,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton29",
-                                    "type": "CDButton29",
+                                    "name": "CDButton30",
+                                    "type": "CDButton30",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17295,8 +17324,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton30",
-                                    "type": "CDButton30",
+                                    "name": "CDButton31",
+                                    "type": "CDButton31",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17324,8 +17353,8 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton31",
-                                    "type": "CDButton31",
+                                    "name": "CDButton32",
+                                    "type": "CDButton32",
                                     "data": {
                                         "version": 1,
                                         "handleName": "Data"
@@ -17395,35 +17424,6 @@
                                 "version": 2,
                                 "componentData": {
                                     "version": 1,
-                                    "name": "CDButton32",
-                                    "type": "CDButton32",
-                                    "data": {
-                                        "version": 1,
-                                        "handleName": "Data"
-                                    }
-                                },
-                                "handle remapping": {
-                                    "version": 1,
-                                    "map": [
-                                        {
-                                            "key": "Data",
-                                            "value": "Parameter 0"
-                                        }
-                                    ]
-                                },
-                                "bounds": {
-                                    "version": 1,
-                                    "acceptsHWFocus": "Children",
-                                    "showWhenDataModelInvalid": "Show",
-                                    "whenVisible": "Always",
-                                    "boundsType": "Absolute",
-                                    "bounds": "26 586 200 36"
-                                }
-                            },
-                            {
-                                "version": 2,
-                                "componentData": {
-                                    "version": 1,
                                     "name": "CDButton33",
                                     "type": "CDButton33",
                                     "data": {
@@ -17446,7 +17446,7 @@
                                     "showWhenDataModelInvalid": "Show",
                                     "whenVisible": "Always",
                                     "boundsType": "Absolute",
-                                    "bounds": "238 586 200 36"
+                                    "bounds": "26 586 200 36"
                                 }
                             },
                             {

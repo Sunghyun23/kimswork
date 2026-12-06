@@ -9,7 +9,10 @@ try{
  CrateDice instrument;instrument.internalSetSampleRate(44100);instrument.internalSetBlockSize(256);instrument.internalResume();
  std::array<float,256> left{},right{};float* outputs[]={left.data(),right.data()};mpc::ProcessContext context;context.outputs=outputs;context.numOutputs=2;context.numFrames=256;context.sampleRate=44100;
  int checks=0;auto check=[&](bool v,const char*message){if(!v)throw std::runtime_error(message);++checks;};
- auto play=[&](int velocity,int offset){instrument.reset();left.fill(0);right.fill(0);auto note=mpc::MidiEvent::noteOn(0,36,velocity,offset);context.midi=&note;context.numMidiEvents=1;instrument.process(context);double energy=0;for(float n:left){check(std::isfinite(n),"finite audio");energy+=n*n;}return energy;};
+ auto play=[&](int velocity,int offset){instrument.reset();left.fill(0);right.fill(0);auto note=mpc::MidiEvent::noteOn(0,24,velocity,offset);context.midi=&note;context.numMidiEvents=1;instrument.process(context);double energy=0;for(float n:left){check(std::isfinite(n),"finite audio");energy+=n*n;}return energy;};
+ constexpr int expected[]={24,26,28,29,31,33,35,36,38,40,41,43,45,47,48,50};
+ for(int n=0;n<16;++n){check(crate::padForNote(expected[n],0)==n,"A-bank C Major pad order");check(crate::padForNote(36+n,1)==n,"legacy chromatic pad order");}
+ check(crate::padForNote(23,0)==-1&&crate::padForNote(25,0)==-1&&crate::padForNote(52,0)==-1,"unassigned C Major notes ignored");
  const auto soft=play(32,0),loud=play(127,0);check(loud>soft*10&&soft>0,"velocity scales sample");play(100,64);bool silent=true;for(int i=0;i<64;++i)silent&=left[i]==0;check(silent,"MIDI sample offset");
  instrument.reset();left.fill(0);right.fill(0);auto invalid=mpc::MidiEvent::noteOn(0,100,127);context.midi=&invalid;context.numMidiEvents=1;instrument.process(context);double sum=0;for(float n:left)sum+=std::abs(n);check(sum==0,"out of range notes ignored");
  std::vector<uint8_t> saved=instrument.internalSaveState();instrument.set(1,-30);check(instrument.internalLoadState(saved.data(),saved.size()),"host state accepted");auto restored=instrument.internalSaveState();check(restored==saved,"immediate host state roundtrip");
