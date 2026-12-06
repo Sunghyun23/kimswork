@@ -111,3 +111,11 @@ Select a pad on MAIN and enable its REPEAT, then hold that physical pad. Repeat 
 PATTERN is a separate bottom tab. Its generator borrows Groove Dice's musical kick motifs, snare beats2/4, hat accents and supporting percussion. It plays the current loaded kit. Q-Link A adjusts the four part rules; B adjusts Hat Division/Swing/Accent/Humanize; C1 adjusts Preview BPM. PREVIEW uses the local tempo; FOLLOW HOST takes priority and follows MPC. ROLL PATTERN regenerates rhythm only, while MAIN ROLL KIT replaces unlocked samples only.
 
 EXPORT MIDI writes a one-bar type0 MIDI file to `Content/Exports`, preserving pad note mapping, velocities and groove timing. Import it into an MPC sequence track using Crate Dice. Existing exports are retained with unique names. XPM remains the sound-kit export; MIDI is the separate performance export. This candidate is not yet a public release; physical held-pad/Q-Link/record-count-in acceptance is listed separately from automated tests.
+
+## 0.4.1 candidate: full16-pad patterns
+
+PATTERN now has **4 PART / 16 PAD**. Choose16 PAD, select any of the4×4 pad cards, turn ENABLED on, then choose its rule/division. The right panel shows that pad's16-step overview. Mini cards summarize pairs of16th steps into8 blocks.
+
+In16 PAD, Q-Link A controls Rule, Enabled, Pattern Lock and Select Pad; B controls selected-pad Division, Swing, Accent and Humanize; C1 controls Preview BPM. The pad's current MAIN Role determines musical placement. Open hats, claps, toms, cymbals and FX are available alongside kick/snare/hats/percussion. Missing samples do not play. Only1/2/3/9 start enabled; enable additional pads as needed.
+
+Card locks protect each pad's rhythm from ROLL PATTERN, independently of MAIN sample locks. Shared Swing/Accent/Humanize still apply. Switching modes preserves their settings; it does not roll or change samples. EXPORT MIDI includes every active available pad with the current mapping, velocities and timing. Pattern settings recall with the MPC project.

@@ -260,35 +260,64 @@ for key in ['Repeat Rate','Rate']:
  replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
 replacements.append(O(('key',H('Repeat')),('value',['Off','On'])))
 tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['928 150 338 385','14 480 250 55']),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
-# A dedicated musical-pattern tab. Kit randomization is intentionally absent here.
-patternUI=[panel('0 0 1280 628','plain'),heading('PATTERN / ONE BAR','20 10 1240 48',30),heading('CURRENT KIT  /  KICK - SNARE - HAT - PERC','80 60 1120 32',20)]
+# Pattern mode is a view selection only; each mode keeps its own generation state.
+patternUI=[panel('0 0 1280 628','plain'),heading('PATTERN / ONE BAR','20 6 1240 45',30),radio('4 PART',0,2,'Pattern Mode','14 58 180 40'),radio('16 PAD',1,2,'Pattern Mode','206 58 180 40'),heading('CURRENT KIT  /  RHYTHM ONLY','510 60 730 32',20)]
+four=[]
 for col in range(16):
- x=204+col*64
- patternUI.append(heading(str(col+1),f'{x} 101 58 26',17))
+ x=204+col*64;four.append(heading(str(col+1),f'{x} 101 58 26',17))
 for lane,title in enumerate(['KICK','SNARE','HI-HAT','PERC']):
- y=134+lane*66;patternUI.append(heading(title,f'14 {y} 176 56',23))
+ y=134+lane*66;four.append(heading(title,f'14 {y} 176 56',23))
  for col in range(16):
-  x=204+col*64
-  patternUI.append(g.entry('pattern step','Button',g.button_data(plate(58,56,'amber'),plate(58,56),1,1),f'{x} {y} 58 56','No','Show','Always',remap=[('Data',H('Pattern Cell '+str(lane*16+col)))]))
+  x=204+col*64;four.append(g.entry('pattern step','Button',g.button_data(plate(58,56,'amber'),plate(58,56),1,1),f'{x} {y} 58 56','No','Show','Always',remap=[('Data',H('Pattern Cell '+str(lane*16+col)))]))
 for col in range(16):
- x=204+col*64
- patternUI.append(conditional(panel(f'{x} 401 58 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')))
+ x=204+col*64;four.append(conditional(panel(f'{x} 401 58 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')))
 for i,key in enumerate(['Kick Rule','Snare Rule','Hat Rule','Perc Rule']):
- x=20+i*310;patternUI.extend([heading(key.upper(),f'{x} 419 300 26',19),boundKnob(key,key,f'{x+10} 448 48 48',True),label('',f'{x+62} 446 230 46',24,H(key))])
-for i,key in enumerate(['Hat Division','Pattern Swing','Pattern Accent','Pattern Humanize']):
- x=20+i*310;patternUI.extend([heading(key.upper(),f'{x} 502 300 24',18),boundKnob(key,key,f'{x+10} 527 48 48',True),label('',f'{x+62} 525 230 46',23,H(key))])
-patternUI.extend([radio('FOLLOW HOST',1,1,'Follow Host','242 579 216 44'),radio('PREVIEW',1,1,'Pattern Preview','20 579 210 44'),button('EXPORT MIDI','Export MIDI','722 579 224 44'),boundKnob('BPM','Preview BPM','470 577 48 48',True),label('','524 579 150 44',22,H('Preview BPM')),label('','20 94 170 32',16,H('Status')),button('ROLL PATTERN','Roll Pattern','958 579 300 44','amber')])
+ x=20+i*310;four.extend([heading(key.upper(),f'{x} 419 300 26',19),boundKnob(key,'Pattern Rule Q '+str(i+1),f'{x+10} 448 48 48',True),label('',f'{x+62} 446 230 46',24,H(key))])
+define('CDPatternFour',four)
+sixteen=[]
+for row in range(4):
+ for col in range(4):
+  pad=(3-row)*4+col;x=14+col*225;y=112+row*70;w=219;h=64
+  sixteen.append(g.entry('pattern pad selection','Button',g.button_data(plate(w,h,'selected'),plate(w,h),pad,16),f'{x} {y} {w} {h}','No','Show','Always',remap=[('Data','Parameter 65')]))
+  # Dynamic role filmstrip: same permanent role frame handles as MAIN.
+  strip=Image.new('RGBA',(219,26*16))
+  for role,title in enumerate(['Unknown','Kick','Snare','Clap','Snap','Closed Hat','Open Hat','Hat','Perc','Tom','Crash','Ride','FX','Texture','Sub','Loop']):
+   d=ImageDraw.Draw(strip);text=str(pad+1)+' '+title.upper();size=17
+   while typeface(size,600).getlength(text)>148:size-=1
+   d.text((9,role*26+13),text,font=typeface(size,600),fill=roleColors[role],anchor='lm')
+  save(strip,'pattern-role-'+str(pad)+'.png');sixteen.append(img('pattern-role-'+str(pad)+'.png',f'{x} {y+2} 219 26',H('Role Frame '+str(pad+1)),16))
+  for step in range(8):
+   sixteen.append(g.entry('mini step','Button',g.button_data(plate(16,12,'amber'),plate(16,12),1,1),f'{x+10+step*18} {y+39} 16 12','No','Show','Always',remap=[('Data',H('Pattern Mini '+str(pad*8+step)))]))
+  sixteen.append(g.entry('pattern enabled LED','Button',g.button_data(plate(8,8,'amber'),plate(8,8),1,1),f'{x+145} {y+27} 8 8','No','Show','Always',remap=[('Data',H('Pattern Pad On '+str(pad+1)))]))
+  glow=Image.new('RGBA',(219,64));ImageDraw.Draw(glow).rounded_rectangle((2,2,216,61),6,outline='#9cffff',width=3);save(glow,'pattern-pad-hit.png');sixteen.append(conditional(img('pattern-pad-hit.png',f'{x} {y} 219 64'),'IndexedEnabling/1/2/'+H('Pad Activity '+str(pad+1))))
+  sixteen.append(g.entry('pattern pad select hit','Button',g.button_data('hit.png','hit.png',pad,16),f'{x} {y} {w} {h}','Yes','Show','Always',remap=[('Data','Parameter 65')]))
+  sixteen.append(g.entry('pattern lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'{x+163} {y+8} 48 48','No','Show','Always',remap=[('Data',H('Pattern Pad Lock '+str(pad+1)))]))
+sixteen.extend([panel('928 112 338 274'),label('','941 123 312 42',22,H('Selected Pad')),heading('SELECTED PATTERN','941 168 312 28',18)])
+for step in range(16):
+ x=941+(step%4)*80;y=203+(step//4)*44
+ sixteen.append(g.entry('selected pattern step','Button',g.button_data(plate(72,38,'amber'),plate(72,38),1,1),f'{x} {y} 72 38','No','Show','Always',remap=[('Data',H('Selected Pattern Cell '+str(step)))]))
+ sixteen.append(heading(str(step+1),f'{x} {y} 72 38',16))
+for i,title in enumerate(['PAD RULE','ENABLED','PATTERN LOCK','SELECT PAD']):
+ x=20+i*310;sixteen.append(heading(title,f'{x} 419 300 26',19))
+ if i==1:sixteen.extend([radio('OFF',0,2,'Selected Pattern On',f'{x+10} 448 134 44'),radio('ON',1,2,'Selected Pattern On',f'{x+156} 448 134 44')])
+ elif i==2:sixteen.extend([radio('OPEN',0,2,'Selected Pattern Lock',f'{x+10} 448 134 44'),radio('LOCK',1,2,'Selected Pattern Lock',f'{x+156} 448 134 44')])
+ else:sixteen.extend([boundKnob(title,'Pattern Rule Q '+str(i+1),f'{x+10} 448 48 48',True),label('',f'{x+62} 446 230 46',24,H('Pattern Rule Q '+str(i+1)))])
+define('CDPatternSixteen',sixteen)
+for mode,component in enumerate(['CDPatternFour','CDPatternSixteen']):patternUI.append(conditional(inst(component,'0 0 1280 628'),'IndexedEnabling/'+str(mode)+'/2/'+H('Pattern Mode')))
+for i,key in enumerate(['Pattern Division','Pattern Swing','Pattern Accent','Pattern Humanize']):
+ x=20+i*310;patternUI.extend([heading('DIVISION' if i==0 else key.upper(),f'{x} 502 300 24',18),boundKnob(key,key,f'{x+10} 527 48 48',True),label('',f'{x+62} 525 230 46',23,H(key))])
+patternUI.extend([radio('FOLLOW HOST',1,1,'Follow Host','242 579 216 44'),radio('PREVIEW',1,1,'Pattern Preview','20 579 210 44'),button('EXPORT MIDI','Export MIDI','722 579 224 44'),boundKnob('BPM','Preview BPM','470 577 48 48',True),label('','524 579 150 44',22,H('Preview BPM')),label('','20 94 170 18',13,H('Status')),button('ROLL PATTERN','Roll Pattern','958 579 300 44','amber')])
 define('CDPattern',patternUI)
 patternTab=O(('version',3),('tabName','PATTERN'),('fnKeyIndex',1),('fnKeySubIndex',0),('qlinkBoundsData',['14 416 1248 80','14 499 1248 76','466 575 216 50']),('componentName','CDPattern'),('initialSize','0 0 1280 628'),('scale',1.0))
 for key in ['Kick Rule','Snare Rule','Hat Rule','Perc Rule']:replacements.append(O(('key',H(key)),('value',['Off','Sparse','Groove','Busy'])))
-replacements.append(O(('key',H('Hat Division')),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
+for key in ['Hat Division','Pattern Division']:replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
 tui=O(('pageData',O(('version',1),('componentDefinitions',O(('version',2),('importFiles',[]),('localComponentDefinitions',defs))),('replacementStrings',replacements),('info',O(('version',1),('type','CompleteDescription'))),('tabs',[tab,patternTab]))))
 q={i:-1 for i in range(1,17)}
 for number,key in zip([13,9,5,1],['Sample / Item','Level','Tune','Decay']):q[number]=names[key]
 for number,key in zip([14],['Rate']):q[number]=names[key]
 qlinks=O(('version',4),('info',O(('version',1),('type','CompleteDescription'))),('Screen Mode Q-Links',O(('version',4),('map',[O(('Tab',1),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))]))),('Program Mode Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))
 patternQ={i:-1 for i in range(1,17)}
-for number,key in zip([13,9,5,1,14,10,6,2,15],['Kick Rule','Snare Rule','Hat Rule','Perc Rule','Hat Division','Pattern Swing','Pattern Accent','Pattern Humanize','Preview BPM']):patternQ[number]=names[key]
+for number,key in zip([13,9,5,1,14,10,6,2,15],['Pattern Rule Q 1','Pattern Rule Q 2','Pattern Rule Q 3','Pattern Rule Q 4','Pattern Division','Pattern Swing','Pattern Accent','Pattern Humanize','Preview BPM']):patternQ[number]=names[key]
 page=next(v for k,v in qlinks if k=='Screen Mode Q-Links');maps=next(v for k,v in page if k=='map');maps.append(O(('Tab',2),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in patternQ.items()]))))
 (out/'TUI.json').write_text(g.dump_json(tui)+'\n');(out/'Q-Links.json').write_text(g.dump_json(qlinks)+'\n')
 print('Crate Dice MAIN, paged browsers, forms and native-size assets:',out)

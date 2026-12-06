@@ -4,7 +4,7 @@ A folder-based drum-kit sampler and randomizer for MPC standalone. Manufacturer 
 
 ## Current device candidate
 
-0.4.0 adds per-pad Repeat settings, MIDI-driven pad-hit highlights and an independent PATTERN tab. 0.3.2 keeps the registered randomization library when loading a named kit, including source ON/OFF states. Collected WAVs remain playback dependencies; stale per-pad source restrictions fall back to all active sources. Only an empty library bootstraps from the loaded kit's sources. Full host project recall still restores its saved library. 0.3.1 also corrected Notes / C Major A1 to MIDI24 and added the header UP FOLDER button. The public download remains0.3.0; current candidate acceptance is in validation.json.
+0.4.1 adds a 4 PART / 16 PAD pattern-mode selector, independent per-pad rhythmic ON/OFF/locks/rules/divisions and full16-pad MIDI export. 0.4.0 adds per-pad Repeat settings, MIDI-driven pad-hit highlights and an independent PATTERN tab. 0.3.2 keeps the registered randomization library when loading a named kit, including source ON/OFF states. Collected WAVs remain playback dependencies; stale per-pad source restrictions fall back to all active sources. Only an empty library bootstraps from the loaded kit's sources. Full host project recall still restores its saved library. 0.3.1 also corrected Notes / C Major A1 to MIDI24 and added the header UP FOLDER button. The public download remains0.3.0; current candidate acceptance is in validation.json.
 
 ## Interface and workflow
 
@@ -27,11 +27,11 @@ Rate offers15 choices:1/4,1/8,1/16,1/32,1/64, each straight, T(triplet) or DOT(d
 
 Layout/bank changes, reset and CC120/123 clear held repeats. An enabled switch recalled from a project stays silent until a new note is received. Core repeat timing and audio are tested locally. Remote touchscreen settings and actual audition audio are verified on MPC XL; physical repeat and Q-Link rotation remain pending.
 
-## Pattern tab (0.4.0 candidate)
+## Pattern tab (0.4.1 candidate)
 
 A separate bottom **PATTERN** tab plays the current kit. **ROLL PATTERN** creates a new one-bar phrase, preserving sample assignments and pad Repeat settings; **ROLL KIT** on MAIN changes unlocked samples without regenerating the phrase. Kick avoids the snare backbeats, snare retains beats2/4, hats use strong/weak/medium/weak accents, and percussion supports the groove. Generation principles and the count-in guard are adapted from this repository's MIT Groove Dice implementation; this is not an imported MIDI library.
 
-Q-Link A edits Kick/Snare/Hat/Perc rules (Off/Sparse/Groove/Busy). Q-Link B edits Hat Division, Swing, Accent and Humanize. Q-Link C1 edits Preview BPM. All15 straight/T/DOT divisions are available. The16-step overview shows generated hits; triplet/substep hits are grouped in their containing16th cell. It is a read-only overview, not a step editor. Rule/division edits apply without pressing Dice. Current role assignments choose the first available loaded Kick/Snare/Closed Hat(or generic Hat)/Perc pad; missing roles remain silent.
+In 4 PART, Q-Link A edits Kick/Snare/Hat/Perc rules (Off/Sparse/Groove/Busy). Q-Link B edits Hat Division, Swing, Accent and Humanize. Q-Link C1 edits Preview BPM. All15 straight/T/DOT divisions are available. The16-step overview shows generated hits; triplet/substep hits are grouped in their containing16th cell. It is a read-only overview, not a step editor. Rule/division edits apply without pressing Dice. In **4 PART**, current role assignments choose the first available loaded Kick/Snare/Closed Hat(or generic Hat)/Perc pad; missing roles remain silent.
 
 **PREVIEW** plays independently at Preview BPM. **FOLLOW HOST** takes priority and follows valid MPC musical transport/BPM; stopping the host stops new pattern hits. The Groove Dice count-in guard is reused, but Crate Dice physical record/count-in acceptance is separate from automated tests. **EXPORT MIDI** writes a type0 `.mid` to the plugin's `Content/Exports` folder, with960PPQ, one4/4 bar, tempo, note lengths, velocities, swing and humanize offsets. It uses the current C Major/Chromatic pad mapping; load the MIDI onto the Crate Dice track in MPC. Files get a unique suffix rather than being overwritten. This is file export, not live MIDI routing. Pattern Seed/rules are host-project parameters; named sound kits do not replace them. No MIDI output/recording into MPC sequencer notes is supported by the SDK.
 
@@ -92,3 +92,15 @@ Project code: MIT, see LICENSE. The build-time Space Grotesk font is separately 
 ## 0.3.0 hardware QA
 
 Remote touchscreen checks on MPC XL OS3.10.1.12 found and fixed inherited knob handles and unused source-list controls. Folder indexing, sample selection, independent locks, source controls, all seven knob gestures, repeat settings, portable save/load and XPM creation were exercised. The actual audition recording contains nonzero kick/snare/hat audio. Native XPM testing exposed missing WAV resolution when files were nested; exports now place WAVs beside the XPM. See validation.json for the final readback and exact native-load scope. Physical inputs, native project recall and worst-case CPU remain unverified.
+
+## 16 PAD pattern mode
+
+Choose **16 PAD** at the top of PATTERN. The4×4 layout follows physical pad order (1–4 at the bottom). Select a pad to see its16-step detail on the right. Its card shows an8-block rhythmic overview, an enabled light and an independent48px pattern lock. These locks are separate from MAIN's sample locks. Cards flash on actual sounding events.
+
+Q-Link A becomes **Pad Rule / Enabled / Pattern Lock / Select Pad**. B remains **selected-pad Division / Swing / Accent / Humanize**; C1 is Preview BPM. Mode changes preserve each mode's settings. Enable a pad using the ENABLED button (or A2); a pad with no loaded sample stays silent. For a controlled starting groove, pads1/2/3/9 are enabled by default; the other12 are available individually.
+
+Each pad uses its current MAIN Role: kick/sub use syncopated kick motifs; snare/clap/snap keep backbeats with softer supporting layers; hats follow division/accents; open hats sit on offbeats; toms lead into the bar end; crash accents the downbeat; ride supports the pulse; FX/texture stay sparse. Role changes belong on MAIN. Loop samples remain excluded.
+
+ROLL PATTERN increments only enabled, unlocked pads' seeds in16 PAD mode, preserving locked rhythms, samples and sample locks. Shared groove adjustments still affect all rhythms, including locked ones: the lock protects against Dice only. A generated phrase repeats consistently. EXPORT MIDI includes all enabled, available pads, their current note mapping, timing and velocities, with paired note-offs.4 PART and16 PAD use separate generation seeds; switching mode does not silently regenerate either mode.
+
+Pattern settings are saved in the MPC project. Named `.cdkit` sound kits keep their earlier sound/repeat purpose and do not replace pattern settings.

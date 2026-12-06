@@ -5,7 +5,8 @@
 #include <vector>
 #include <fstream>
 namespace crate {
-inline void writePatternMidi(const Pattern&pattern,const std::array<int,4>&pads,int layout,double bpm,const fs::path&file){
+template<class Sequence,size_t N>
+inline void writePatternMidi(const Sequence&pattern,const std::array<int,N>&pads,int layout,double bpm,const fs::path&file){
  struct Event {int tick;bool on;int note,velocity;};std::vector<Event> events;
  for(int i=0;i<pattern.count;++i){auto&h=pattern.hits[i];int pad=pads[size_t(h.lane)],note=noteForPad(pad,layout);if(pad<0||note<0)continue;int tick=std::clamp(int(std::lround(h.beat*960)),0,3839);events.push_back({tick,true,note,std::clamp(int(std::lround(h.velocity*127)),1,127)});events.push_back({std::min(3840,tick+60),false,note,0});}
  std::sort(events.begin(),events.end(),[](auto&a,auto&b){if(a.tick!=b.tick)return a.tick<b.tick;return a.on<b.on;});

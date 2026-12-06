@@ -48,5 +48,15 @@ int main(){auto root=crate::fs::temp_directory_path()/("crate-workspace-"+std::t
  // Browsing Q-Link2 must not alter the selected pad's level.
  press(crate::LibraryOpen);wait([&]{return p.getInt(crate::View)==2;},"post-restore library command retained");auto level=p.get(1);p.set(crate::Q0+1,-30);std::this_thread::sleep_for(std::chrono::milliseconds(32));check(p.get(1)==level,"browser inactive QLink protects sound");
  auto accent=p.get(crate::RepeatAccent);p.set(crate::QB0+2,10);std::this_thread::sleep_for(std::chrono::milliseconds(32));check(p.get(crate::RepeatAccent)==accent,"browser inactive Repeat bank protects settings");
+ // Pattern Dice is independent of kit Dice; locked pad rhythm seeds survive.
+ p.set(crate::PatternMode,1);for(int pad=0;pad<16;++pad){int id=crate::PatternPad0+pad*5;p.set(id,pad==0||pad==1||pad==15?1:0);p.set(id+3,99);}p.set(crate::PatternPad0+1,1);
+ std::vector<uint8_t>beforePattern;p.saveExtraState(beforePattern);press(crate::PatternRoll);wait([&]{return p.getInt(crate::PatternPad0+8)==100;},"16 pad Dice");
+ check(p.getInt(crate::PatternPad0+3)==99&&p.getInt(crate::PatternPad0+78)==100,"pattern locks protect only locked pad seeds");std::vector<uint8_t>afterPattern;p.saveExtraState(afterPattern);check(beforePattern==afterPattern,"pattern Dice preserves kit assignments and sample locks");
+ p.set(65,16);std::this_thread::sleep_for(std::chrono::milliseconds(30));p.setNormalised(crate::PatternQA0,1);p.set(crate::PatternDivisionProxy,7);p.set(crate::PatternEnabledProxy,0);
+ wait([&]{return p.getInt(crate::PatternPad0+77)==3&&p.getInt(crate::PatternPad0+79)==7&&!p.getBool(crate::PatternPad0+75);},"selected last pad proxies");check(true,"16-pad rule/division/on proxies route to selected pad");
+ p.set(crate::PatternPad0+75,.00001f);p.set(crate::PatternPad0+76,.00001f);
+ wait([&]{return p.get(crate::PatternEnabledProxy)==0&&p.get(crate::PatternLockProxy)==0;},"boolean proxy normalization");check(true,"tiny host boolean values normalize to exact OFF");
+ auto patternState=p.internalSaveState();p.set(crate::PatternMode,0);p.set(crate::PatternPad0+3,3);p.loadState(patternState.data(),patternState.size());wait([&]{return p.getInt(crate::PatternMode)==1&&p.getInt(crate::PatternPad0+3)==99;},"16 pad project recall");check(true,"pattern mode and pad seeds recall");
+ p.set(crate::PatternMode,0);check(p.getInt(crate::PatternDivision)==3,"mode switch preserves four-part division");
  std::cout<<checks<<" workspace checks passed\n";crate::fs::remove_all(root);return 0;
  }catch(const std::exception&e){std::cerr<<e.what()<<" (fixture "<<root<<")\n";crate::fs::remove_all(root);return 1;}}

@@ -22,3 +22,5 @@ subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-
 subprocess.run([str(out/'pattern_test')],check=True)
 subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=undefined',str(p/'tests/midi_test.cpp'),'-o',str(out/'midi_test')],check=True)
 subprocess.run([str(out/'midi_test')],check=True)
+subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=undefined',str(p/'tests/pattern16_test.cpp'),'-o',str(out/'pattern16_test')],check=True)
+subprocess.run([str(out/'pattern16_test')],check=True)
