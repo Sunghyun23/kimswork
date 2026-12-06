@@ -1,11 +1,12 @@
 {
   "date": "2026-12-06",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "status": "installed candidate; not published",
   "previous_release_evidence": "release-0.3.0.json",
   "changes": [
     "C Major A1 base MIDI24 instead of36, ordered through A16 MIDI50",
-    "Large UP FOLDER button in folder-browser header; duplicate footer UP removed"
+    "Large UP FOLDER button in folder-browser header; duplicate footer UP removed",
+    "Named kit load preserves registered randomization sources and enable flags; portable WAV dependencies remain playable"
   ],
   "midi_notes": [
     24,
@@ -29,7 +30,7 @@
   "tests": {
     "ubsan_core": 27,
     "ubsan_sampler": 808,
-    "ubsan_workspace": 21,
+    "ubsan_workspace": 26,
     "repeat_timing": 112,
     "repeat_audio_assertions": 316293,
     "repeat_audio_cases": 9,
@@ -47,18 +48,20 @@
     "startup_and_kit_load": "pass",
     "physical_A1_to_A16": "awaiting owner confirmation; source mapping tests passed",
     "preserved_personal_files": 60,
-    "sha256_runtime_files_matched": 338
+    "sha256_runtime_files_matched": 338,
+    "library_preservation": "pass: original 258-WAV SOPHIE library kept after loading QA portable kit; source remains ON",
+    "lock_unlock_roll": "pass: wet14 held while locked, changed to wet01 after unlock; Roll Kit reports13 then14 changes"
   },
   "binary_sha256": {
-    "native/crate-dice.dylib": "b81cfb1b65dfc33376ac4b32522f7daec95c20744def8fa8ac160dd6b59ff660",
-    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "2c525740730db4cda4f012890d6c369b6d305a2e03a2cd9796a122c43bcde9fa",
-    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "230e30462d75aea4131f32426f2a41617aa774bc55576ad8745b90fab46f5593"
+    "native/crate-dice.dylib": "50397fd455156dcc16d832ae8be943fb1894b7d2ffbac8811855da4856b0e97b",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "4f6caeee5cc6d6dc11687323870635ea5d6b5cd352665a447fb3ec137db069f8",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "ee65a8a1a6466cf17d7ca987a02776d70cf0c14f745aa3cddd15e7019c381244"
   },
   "screenshot": "design/device-0.3.1/folder-parent.png",
   "lock_regression": {
     "cycles": 3,
     "result": "pass: unlock changes kick sample; relock preserves it; saved lock values agree",
     "device": "pass: restored original258-WAV source, disabled14-file portable copy as random source; kick wet11 held while locked and changed to dry17 after unlock; Roll Kit reported13 then14 changed",
-    "status": "resolved: portable kit sample pool had no alternative for several roles; lock state itself was correct"
+    "status": "fixed: named kit load no longer replaces registered source library with collected dependencies"
   }
 }

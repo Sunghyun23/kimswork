@@ -17,7 +17,7 @@ thread_local bool internalChange=false;
 struct InternalScope{bool old=internalChange;InternalScope(){internalChange=true;}~InternalScope(){internalChange=old;}};
 struct Bank{uint64_t generation=0;crate::Kit kit;std::array<dsp::WavData,16> wav;};
 struct Voice{double head=0;float velocity=0,env=0;bool active=false;};
-mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=301;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
+mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=302;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
 std::string caption(std::string s,size_t limit=30){if(s.size()<=limit)return s;return s.substr(0,limit/2-2)+"..."+s.substr(s.size()-(limit-limit/2-1));}
 }
 class CrateDice final:public mpc::Plugin{
@@ -131,10 +131,23 @@ class CrateDice final:public mpc::Plugin{
         }
         model.name=saved.name;dirty=false;setView(0);message="Saved "+currentKit.filename().string();
     }
+    void loadNamedKit(const crate::fs::path& path){
+        auto kit=crate::loadKit(path);
+        // A sound-kit recall must not replace the user's randomization library.
+        // Collected WAVs are playback dependencies, not a replacement library.
+        const bool keptLibrary=!sources.empty();
+        model=std::move(kit);currentKit=path;
+        if(!keptLibrary)sources=model.sources;
+        if(keptLibrary)for(auto& pad:model.pads)if(!pad.source.empty()&&std::none_of(sources.begin(),sources.end(),[&](const auto& source){return source.path==pad.source;}))pad.source.clear();
+        model.sources=sources;pushPadValues();
+        if(!sources.empty())scanSources();else inferSources();
+        refreshPool();publishBank();dirty=false;setView(0);
+        message=keptLibrary?"Kit loaded; library kept":"Kit loaded";
+    }
     void chooseRow(size_t index){
         const auto count=listCount();if(index>=count)return;put(crate::BrowserCursor,float(index));
         if(view==1||view==4){const auto entry=browser.rows[index];if(entry.folder){browser.open(entry.path,view==4?".cdkit":"");put(crate::BrowserCursor,0);message=browser.error;}
-            else if(view==4){auto kit=crate::loadKit(entry.path);model=std::move(kit);sources=model.sources;currentKit=entry.path;pushPadValues();if(!sources.empty())scanSources();else inferSources();refreshPool();publishBank();dirty=false;setView(0);message="Kit loaded";}}
+            else if(view==4)loadNamedKit(entry.path);}
         else if(view==2){sources[index].enabled=!sources[index].enabled;scanSources();}
         else if(view==3){model.pads[selected()].sample=catalog.samples[sampleItems[index]].path;catalog.samples[sampleItems[index]].role=model.pads[selected()].role;dirty=true;setView(0);refreshPool();publishBank();preview.fetch_or(1u<<selected());}
         else if(view==7){model.pads[selected()].role=crate::Role(index);model.pads[selected()].choke=(index>=5&&index<=7)?1:0;for(auto&s:catalog.samples)if(s.path==model.pads[selected()].sample)s.role=crate::Role(index);dirty=true;refreshPool();publishBank();setView(0);}
@@ -201,7 +214,7 @@ public:
         for(int i=0;i<16;++i){const auto n=std::to_string(i+1);addParam(mpc::floatParam(("level_"+n).c_str(),("Level "+n).c_str(),-60,6,-6,"dB",1));addParam(mpc::floatParam(("tune_"+n).c_str(),("Tune "+n).c_str(),-24,24,0,"st",1));addParam(mpc::floatParam(("decay_"+n).c_str(),("Decay "+n).c_str(),5,16000,2000,"ms",0));addParam(mpc::boolParam(("lock_"+n).c_str(),("Lock "+n).c_str(),false));}
         addParam(mpc::intParam("selected_pad","Selected Pad",1,16,1));addParam(mpc::boolParam("roll_kit","Roll Kit",false));addParam(mpc::boolParam("unlock_all","Unlock All",false));addParam(mpc::boolParam("reload_library","Reload",false));crate::appendParams(*this);
         outputFolder=mpc::contentPath("Exports");browser.discover();readSourceConfig();std::error_code ec;
-        if(crate::fs::is_regular_file(kitPath(),ec)){try{model=crate::loadKit(kitPath());if(!model.sources.empty()){sources=model.sources;scanSources();}pushPadValues();}catch(const std::exception&e){message=e.what();}}
+        if(crate::fs::is_regular_file(kitPath(),ec)){try{model=crate::loadKit(kitPath());if(sources.empty()&&!model.sources.empty()){sources=model.sources;scanSources();}pushPadValues();}catch(const std::exception&e){message=e.what();}}
         refreshPool();publishBank();setView(0);message=catalog.samples.empty()?"LIBRARY > ADD FOLDER to begin":"Ready";publishUI();
         std::vector<float> init;for(int i=0;i<numParams();++i)init.push_back(get(i));addProgram("Startup Kit",init);
         if(!std::getenv("CRATE_DICE_METADATA"))worker=std::thread([this]{run();});

@@ -4,7 +4,7 @@ A folder-based drum-kit sampler and randomizer for MPC standalone. Manufacturer 
 
 ## Current device candidate
 
-0.3.1 fixes Notes / C Major mapping to start at A1 (MIDI24), and moves UP FOLDER into the folder-browser header. Native/ARM builds, automated checks and actual parent navigation pass. Installed on MPC XL internal NVMe; physical A1–A16 confirmation is pending. The public download remains0.3.0.
+0.3.2 keeps the registered randomization library when loading a named kit, including source ON/OFF states. Collected WAVs remain playback dependencies; stale per-pad source restrictions fall back to all active sources. Only an empty library bootstraps from the loaded kit's sources. Full host project recall still restores its saved library. 0.3.1 also corrected Notes / C Major A1 to MIDI24 and added the header UP FOLDER button. The public download remains0.3.0; current candidate acceptance is in validation.json.
 
 ## Interface and workflow
 
@@ -14,7 +14,7 @@ The current design is a clean midnight-navy space theme with restrained cyan con
 2. **ROLL KIT** changes samples for unlocked pads using role and enabled-source restrictions. No available candidate leaves the old assignment in place. Percussion avoids duplicates when possible. Level, Tune and Decay remain unchanged. Large independent lock buttons protect sample assignments; manual selection remains available.
 3. Touch a pad to select it. Use the right-hand sample arrows or **CHOOSE SAMPLE**, **SOURCE** and **ROLE**. **PLAY** auditions the selected pad. Sample/role/source lists open a left sidebar while preserving the main page underneath.
 4. MAIN Q-Link A: **Sample → Level → Tune → Decay**. Q-Link B: **Rate → Swing → Accent → Humanize**. The first control moves the cursor in lists. Other list controls are inactive, protecting the underlying sound. Save/export forms use the first two controls for name position and character.
-5. **SAVE KIT** saves a named `.cdkit`, optionally with its WAV dependencies. **LOAD KIT** recalls it. Saving an existing name requires a second confirmation press; **SAVE AS NEW** chooses an unused name. Portable-kit replacement preserves the previous directory under `Content/Kits/.History/`.
+5. **SAVE KIT** saves a named `.cdkit`, optionally with its WAV dependencies. **LOAD KIT** recalls it while keeping an existing library and its source ON/OFF states. Saving an existing name requires a second confirmation press; **SAVE AS NEW** chooses an unused name. Portable-kit replacement preserves the previous directory under `Content/Kits/.History/`.
 6. **EXPORT XPM** creates a new folder containing a native drum-program `.xpm` and its used PCM24 WAV files. Choose a destination folder or use `Content/Exports/`. Export never overwrites an existing folder. Decay is printed into the WAVs; Level, Tune and choke groups remain native program settings.
 
 The plugin opens MAIN after custom-state restoration. Explicit kit files contain playback settings and source roots, not browser cursors or open dialogs. Older version1 `.cdkit` files remain readable; new files use version2 with source roots. Portable kits use relative sample paths. Moving a reference-only kit does not move its source samples.

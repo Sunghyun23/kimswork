@@ -84,7 +84,7 @@ SAVE KIT updates the same named target only after a second confirmation press. P
 
 ![Actual kit save page](/images/crate-dice-save-0.3.0.webp)
 
-Kits contain pad samples, roles, locks, sound settings and source roots. They do not store browser cursors, open dialogs or temporary audition. Older version-1 kits remain readable. The host’s top PRESET list contains only **Startup Kit**; use Crate Dice’s own LOAD/SAVE for named sound kits.
+Kits contain pad samples, roles, locks, sound settings and source roots. In the 0.3.2 device candidate, loading a named kit preserves an existing randomization library and its ON/OFF states; collected WAVs supply playback without replacing that library. When no library exists, the kit sources provide an initial fallback. Full host project recall still restores the project’s saved library. They do not store browser cursors, open dialogs or temporary audition. Older version-1 kits remain readable. The host’s top PRESET list contains only **Startup Kit**; use Crate Dice’s own LOAD/SAVE for named sound kits.
 
 ## Export a native MPC drum program
 
