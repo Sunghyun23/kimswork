@@ -1,0 +1,7 @@
+build/
+._*
+Content/Kit.cdkit
+Content/Sources.txt
+Content/Samples/
+Content/Kits/
+Content/Exports/

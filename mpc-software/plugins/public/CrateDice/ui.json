@@ -1,0 +1,613 @@
+{
+  "kit": "amber",
+  "pages": [
+    {
+      "name": "PAD 01",
+      "controls": [
+        {
+          "param": "Level 1",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 1",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 1",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 1",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 02",
+      "controls": [
+        {
+          "param": "Level 2",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 2",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 2",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 2",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 03",
+      "controls": [
+        {
+          "param": "Level 3",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 3",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 3",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 3",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 04",
+      "controls": [
+        {
+          "param": "Level 4",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 4",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 4",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 4",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 05",
+      "controls": [
+        {
+          "param": "Level 5",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 5",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 5",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 5",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 06",
+      "controls": [
+        {
+          "param": "Level 6",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 6",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 6",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 6",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 07",
+      "controls": [
+        {
+          "param": "Level 7",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 7",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 7",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 7",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 08",
+      "controls": [
+        {
+          "param": "Level 8",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 8",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 8",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 8",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 09",
+      "controls": [
+        {
+          "param": "Level 9",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 9",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 9",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 9",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 10",
+      "controls": [
+        {
+          "param": "Level 10",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 10",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 10",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 10",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 11",
+      "controls": [
+        {
+          "param": "Level 11",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 11",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 11",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 11",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 12",
+      "controls": [
+        {
+          "param": "Level 12",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 12",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 12",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 12",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 13",
+      "controls": [
+        {
+          "param": "Level 13",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 13",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 13",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 13",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 14",
+      "controls": [
+        {
+          "param": "Level 14",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 14",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 14",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 14",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 15",
+      "controls": [
+        {
+          "param": "Level 15",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 15",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 15",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 15",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    },
+    {
+      "name": "PAD 16",
+      "controls": [
+        {
+          "param": "Level 16",
+          "widget": "fader"
+        },
+        {
+          "param": "Tune 16",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Decay 16",
+          "widget": "knob"
+        },
+        {
+          "param": "Lock 16",
+          "widget": "switch"
+        },
+        {
+          "param": "Roll Kit",
+          "widget": "switch"
+        },
+        {
+          "param": "Unlock All",
+          "widget": "switch"
+        },
+        {
+          "param": "Reload",
+          "widget": "switch"
+        },
+        {
+          "param": "Master",
+          "widget": "fader"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+No sound library is bundled. Optional local development files Kit.cdkit, Sources.txt, Samples/, Kits/ and Exports/ are Git-ignored. Do not package personal libraries. See project README for current milestone and limits.

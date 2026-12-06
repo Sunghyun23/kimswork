@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+import subprocess
+from pathlib import Path
+p=Path(__file__).resolve().parents[1]
+out=p/'build';out.mkdir(exist_ok=True)
+subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-Werror','-fsanitize=undefined',str(p/'tests/core_test.cpp'),'-o',str(out/'core_test')],check=True)
+subprocess.run([str(out/'core_test')],check=True)
+
+sdk=p.parents[2]/'third_party/mpc-plugin-builder-sdk'
+subprocess.run(['clang++','-std=c++17','-O1','-g','-Wall','-Wextra','-fsanitize=undefined','-I'+str(sdk/'framework'),str(p/'tests/sampler_test.cpp'),'-o',str(out/'sampler_test')],check=True)
+subprocess.run([str(out/'sampler_test')],check=True)

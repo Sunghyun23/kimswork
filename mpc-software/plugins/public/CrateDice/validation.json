@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-06",
+  "version": "0.1.0",
+  "status": "initial core/sampler milestone, not release-ready",
+  "sdk_commit": "febd2ca5bd9eb16c4a412837196e145566bc981b",
+  "identity": {
+    "name": "Crate Dice",
+    "manufacturer": "kim",
+    "uid": "K5br"
+  },
+  "core": {
+    "ubsan": "pass",
+    "assertions": 27,
+    "coverage": [
+      "classification",
+      "locks",
+      "sample-only randomization",
+      "distinct percussion",
+      "source restrictions",
+      "no-candidate preservation",
+      "file/state roundtrip",
+      "overwrite rejection",
+      "NaN rejection",
+      "portable collection and failure cleanup",
+      "bounded scan"
+    ]
+  },
+  "sampler": {
+    "ubsan": "pass",
+    "coverage": [
+      "finite outputs",
+      "velocity scaling",
+      "MIDI sample offset",
+      "out-of-range note rejection",
+      "immediate host state roundtrip",
+      "command edges",
+      "UID"
+    ]
+  },
+  "owner_library_read_only": {
+    "wav_files": 258,
+    "drum_folder_files": 156,
+    "duplicate_root_scan_deduplicated": true,
+    "source_bytes_copied_into_public_source": 0
+  },
+  "builds": {
+    "native": "pass",
+    "arm32": "pass",
+    "arm64": "pass",
+    "sdk_validator": "pass",
+    "compiler_warnings": 0
+  },
+  "host_simulator": {
+    "pass": 19,
+    "warn": 0,
+    "fail": 0,
+    "fixture": "original generated test tone, ignored build directory",
+    "notes": [
+      36,
+      38,
+      42
+    ]
+  },
+  "limits": [
+    "ASan aborted in the macOS sanitizer initializer before test execution; UBSan used instead",
+    "native sampler tests and host simulator are not hardware certification",
+    "diagnostic SDK UI only; approved main UI and folder navigation pending",
+    "XPM import/export not implemented",
+    "no device installation/restart",
+    "no release or website publication"
+  ],
+  "binary_sha256": {
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "d95f1aae65b469e2bcaf7fd7c67942b83dce730829528b6032ccbd429cd45c2b",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "5f995175724d41c1779551e54b714278ca49cfa4b67646fc2eff5f000785fdff",
+    "native/crate-dice.dylib": "75d83fad50fdac9ed3b8527eb7f29557c8da2c6fab076516f7bcb45150e0930a"
+  }
+}
