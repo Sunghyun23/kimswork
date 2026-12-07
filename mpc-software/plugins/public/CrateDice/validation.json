@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "status": "local candidate built, native-tested and installed on NVMe; remote UI input blocked, not loaded/accepted on hardware",
   "public_release": "0.5.8 unchanged",
   "identity": {
@@ -16,7 +16,10 @@
     "Export menu on MAIN and PATTERN: XPM sound, MIDI performance, full-FX WAV",
     "Shared live/offline sampler+FX; one1/2/4bar cycle plus bounded tail, stereo44.1kHzPCM24, atomic staging and unique names",
     "XPM prints Normalize and stores Pan; Filter/RoomSend/masterFX are WAV-only",
-    "FX defaults bypass; reverb epoch-stamp reset avoids bulk realtime clear; silent pads and zeroRoom skip DSP"
+    "FX defaults bypass; reverb epoch-stamp reset avoids bulk realtime clear; silent pads and zeroRoom skip DSP",
+    "Generated hits retain logical bar/cell before swing/humanize; display and override erasure use that address instead of performed-time flooring",
+    "Ratchet sub-index retains primary-hit velocity/nudge across wrap; chance remains shared within the cell",
+    "Audio publishes one packed bar+step cursor from the last rendered sample; worker derives visible step for the selected bar, avoiding cross-bar gate/cursor races"
   ],
   "tests": {
     "core": 52,
@@ -47,13 +50,22 @@
     "host_simulator": "18PASS/1WARN/0FAIL; known nonparameter-kit re-save normalization warning;2287params restore",
     "desktop_timing_percent": {
       "average": 0.24,
-      "worst_block": 3.02,
+      "worst_block": 3.08,
       "block_frames": 32,
       "scope": "desktop orientation only; not MPC CPU or all-effects benchmark"
     },
     "builds": "native/arm32/arm64 pass",
     "skin": "30knobs;complete MAIN/PATTERN modal route;14mapped mainQLinks;2unused output slots hidden;32individualDice routes;native-image bounds pass",
-    "sdk_validator": "0errors,0warnings"
+    "sdk_validator": "0errors,0warnings",
+    "step_alignment": 3738,
+    "block_boundary_cursor": 6,
+    "generation_before_after_fingerprint": {
+      "cases": 256,
+      "hash_before": "4445842531679983595",
+      "hash_after": "4445842531679983595",
+      "scope": "128seeds x4PART/16PAD modes, mixed1/2/4bar lengths and15divisions; actual generated beat/lane/velocity bytes unchanged"
+    },
+    "reported_shift_reproduction": "Before: Snare-only seed1/humanize100: beat0.98468 appeared in step4, not logical step5. After: step5 remains lit; erasure follows step5."
   },
   "device": {
     "model": "MPC XL",
@@ -63,12 +75,12 @@
     "personal_content_preserved": 69,
     "sd_access": "none",
     "app_restart": "none",
-    "remote_acceptance": "PENDING: current MAIN/empty Drum001 visible; input reports noWindowsAvailable, owner notified to unlock/activate Remote Screen. No new instance loaded, no hardware FX or WAV export claim.",
+    "remote_acceptance": "PENDING: remote input remained blocked in previous0.6.0 task; native alignment/cursor regressions pass. No0.6.1 instance/UI/hardware timing acceptance claimed.",
     "images": "build/qa/main-bank-1/2/3.png are OFFLINE runtime compositions, not MPC captures"
   },
   "binary_sha256": {
-    "native/crate-dice.dylib": "a5cf7ad8fa71230b5e5cc0805fe0e9085707560b56a48c6c551ea1633bae0db8",
-    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "9d694827da27c7b5c2d8fd8704fead3b5e5d7b2003a822d1d8f032ea9da904fe",
-    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "d58ec57066b79e82ae1aaae8aa863a0f22b83c3bf54b6e5ebbc5555130382da6"
+    "native/crate-dice.dylib": "c30de131f043759ce41c36cf1d7750490450650244c811d36c61ec1b68ed6b99",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "7209637a56bdfd58f8e3da1b435c08179dc1ffd26e7163cffd896130bce3fcd5",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "845a3906938b5a18825bd302a3f7b7e33a671bb92ab827351ce84c202a7c389b"
   }
 }

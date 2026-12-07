@@ -1,6 +1,6 @@
 # Crate Dice
 
-Current local candidate: **0.6.0**. Public download remains **0.5.8**. This candidate adds non-destructive per-pad normalization, pad Pan/Filter/Room Send, master effects and mixed WAV export. See validation.json for actual acceptance status.
+Current local candidate: **0.6.1**. Public download remains **0.5.8**. This candidate adds non-destructive per-pad normalization, pad Pan/Filter/Room Send, master effects and mixed WAV export. See validation.json for actual acceptance status.
 
 **0.5.8 public preview** · manufacturer **kim** · permanent UID **K5br**
 
@@ -88,3 +88,9 @@ EXPORT opens XPM / MIDI / WAV choices on either tab. WAV renders one full active
 XPM remains a sound-kit export. Normalize is baked into its WAVs and pan is stored as a native setting. Pad Filter/Room Send and master FX are not embedded in XPM; choose WAV to print the complete sound. Named kits v4 save pad FX/normalization; master FX remain host-project/preset parameters. Dice changes neither the new pad settings nor master effects.
 
 Public0.5.8 downloads/site are unchanged until a separate release request. Candidate source, build, native tests and device-install evidence are recorded separately from remote/physical acceptance.
+
+## 0.6.1 candidate: stable logical steps
+
+Generated notes retain their original step address before swing/humanization. An early snare stays in its beat-2/beat-4 cell rather than appearing in the previous one; erasing that cell removes the intended note. Manual nudges/ratchets retain their logical address and signed nudge when wrapping a cycle. Ratchets share chance decisions. Generation timing/velocity is unchanged (256-case before/after fingerprint); only mapping edits to their intended cell changes.
+
+The playhead uses one audio-thread cursor snapshot for both bar and step, representing the last rendered sample. The worker shows it only on the matching viewed bar. This fixes one-sample premature bar advancement and separate gate/cursor updates, but does not claim compensation for device display/network/audio latency. Native3738alignment and6cursor cases pass; actual device confirmation remains pending while remote input is blocked.

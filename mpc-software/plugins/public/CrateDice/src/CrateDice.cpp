@@ -23,7 +23,7 @@ thread_local bool internalChange=false;
 struct InternalScope{bool old=internalChange;InternalScope(){internalChange=true;}~InternalScope(){internalChange=old;}};
 using Bank=crate::AudioBank;
 using Voice=crate::AudioVoice;
-mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=600;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
+mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=601;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
 std::string caption(std::string s,size_t limit=30){if(s.size()<=limit)return s;return s.substr(0,limit/2-2)+"..."+s.substr(s.size()-(limit-limit/2-1));}
 }
 class CrateDice final:public mpc::Plugin{
@@ -60,7 +60,7 @@ class CrateDice final:public mpc::Plugin{
 
     static bool patternParameter(int i){return (i>=crate::PatternRule0&&i<=crate::PatternSeed)||i==crate::PatternHumanize||i==crate::PatternAccent||i==crate::PatternMode||(i>=crate::PatternPad0&&i<crate::PatternPadEnd)||(i>=crate::PatternLength0&&i<crate::PatternLengthEnd)||(i>=crate::EditorData0&&i<crate::EditorDataEnd)||(i>=crate::PatternDensity0&&i<crate::PatternDensityEnd)||(i>=crate::PatternOwner0&&i<crate::PatternOwnerEnd)||(i>=crate::OwnSeed0&&i<crate::OwnSeedEnd);}
     uint64_t workerPatternRevision=0,workerBankRevision=0;uint16_t workerAvailable=0;double workerPatternBpm=-1;
-    std::atomic<int> playingBar{-1};std::atomic<double> lastPatternBpm{100};std::atomic<uint32_t> preview{0};std::thread worker;
+    std::atomic<uint32_t> playbackCursor{0};std::atomic<double> lastPatternBpm{100};std::atomic<uint32_t> preview{0};std::thread worker;
     bool testMode=std::getenv("CRATE_DICE_TEST_MODE")!=nullptr;
     crate::fs::path kitPath()const{if(const char*v=std::getenv("CRATE_DICE_KIT"))return v;return mpc::contentPath("Kit.cdkit");}
     crate::fs::path kitFolder()const{return mpc::contentPath("Kits");}
@@ -150,7 +150,7 @@ class CrateDice final:public mpc::Plugin{
     }
     void publishUI(bool sync=true){
         auto&full=uiPattern();int viewBar=std::min(getInt(crate::PatternBar),full.bars-1);put(crate::PatternBar,viewBar);
-        std::array<bool,256> cells{};for(int i=0;i<full.count;++i){auto&h=full.hits[i];if(int(h.beat/4)==viewBar)cells[size_t(h.lane*16+std::min(15,int(std::fmod(h.beat,4.)*4)))]=true;}
+        std::array<bool,256> cells{};for(int i=0;i<full.count;++i){auto&h=full.hits[i];if(crate::hitGridBar(h)==viewBar)cells[size_t(h.lane*16+crate::hitGridStep(h))]=true;}
         for(int i=0;i<127;++i)put(crate::PatternMini0+i,(cells[size_t(i*2)]||cells[size_t(i*2+1)])?1:0);for(int i=0;i<16;++i)put(crate::PatternSelectedCell0+i,cells[size_t(selected()*16+i)]?1:0);
         std::array<int,4> lanePads{{-1,-1,-1,-1}};for(int pad=0;pad<16;++pad){auto r=model.pads[pad].role;int lane=r==crate::Role::Kick?0:r==crate::Role::Snare?1:(r==crate::Role::ClosedHat||r==crate::Role::Hat)?2:r==crate::Role::Perc?3:-1;if(lane>=0&&lanePads[size_t(lane)]<0&&(modelAvailable()&(1u<<pad)))lanePads[size_t(lane)]=pad;}
         for(int i=0;i<64;++i){int pad=getInt(crate::EditorPage)*4+i/16;auto v=crate::visibleStep(full,pad,viewBar,i%16,editBpm());put(crate::EditorCell0+i,v.on?v.velocity/127.f:0);put(crate::PatternCell0+i,pad==selected()&&i%16==getInt(crate::EditorStep)?1:0);}
@@ -263,7 +263,7 @@ class CrateDice final:public mpc::Plugin{
     void run(){
         while(!finish.load()){
             if(restoring.load()){std::this_thread::sleep_for(std::chrono::milliseconds(1));continue;}workerActive.store(true);if(restoring.load()){workerActive.store(false);continue;}
-            bool didRestore=false;uint32_t restoredPulse=0;put(crate::PatternMiniEnd-1,playingBar.load()==getInt(crate::PatternBar)?1:0);
+            bool didRestore=false;uint32_t restoredPulse=0;const uint32_t cursor=playbackCursor.load();const bool cursorVisible=cursor&&int((cursor-1)/16)==getInt(crate::PatternBar);put(crate::PatternStep,cursorVisible?float((cursor-1)%16+1):0);put(crate::PatternMiniEnd-1,cursorVisible?1:0);
             for(int i=0;i<16;++i){if(hitEvents[i].exchange(0))hitLife[i]=15;bool active=hitLife[i]>0;if(hitLife[i]>0)--hitLife[i];if(getBool(crate::Activity0+i)!=active)put(crate::Activity0+i,active?1:0);}
             const int playedPad=inputSelectedPad.exchange(-1,std::memory_order_relaxed);
             bool selectionOnly=playedPad>=0&&playedPad!=selected()&&!restoreReady.load();int priorPage=getInt(crate::EditorPage);bool work=restoreReady.load()||selectionOnly,bankDirty=false,poolDirty=false,uiDirty=false;
@@ -377,7 +377,7 @@ public:
         if((i>=crate::PadFx0&&i<crate::PadFxEnd)||i==crate::MainBank||(i>=crate::OwnSeed0&&i<crate::OwnSeedEnd)||(i>=crate::PatternOwner0&&i<crate::PatternOwnerEnd)||(i>=crate::PatternDensity0&&i<crate::PatternDensityEnd)||(i>=crate::EditorData0&&i<crate::EditorDataEnd)||(i>=crate::EditorPage&&i<=crate::EditorRatchet)||(i>0&&i<66)||i==crate::View||i==crate::DetailRole||i==crate::DetailSource||i==crate::SamplePick||i==crate::BrowserCursor||i==crate::NameCharacter||i==crate::NamePosition||i==crate::AllSamples||(i>=crate::PadRepeat0&&i<crate::PadRepeatEnd)||(i>=crate::PatternRule0&&i<=crate::PatternSeed)||i==crate::PatternHumanize||i==crate::PatternAccent||i==crate::PatternMode||i==crate::PatternBar||(i>=crate::PatternLength0&&i<crate::PatternLengthEnd)||(i>=crate::PatternPad0&&i<crate::PatternPadEnd))events[i].fetch_add(1);
     }
     void prepare(double sampleRate,int)override{fx->prepare(sampleRate);}
-    void reset()override{fx->reset();patternRevision.fetch_add(1,std::memory_order_relaxed);inputSelectedPad.store(-1,std::memory_order_relaxed);for(auto&v:voices)v.active=false;repeater.clear();recordGate.reset();previewBeat=0;}
+    void reset()override{playbackCursor.store(0);fx->reset();patternRevision.fetch_add(1,std::memory_order_relaxed);inputSelectedPad.store(-1,std::memory_order_relaxed);for(auto&v:voices)v.active=false;repeater.clear();recordGate.reset();previewBeat=0;}
     void saveExtraState(std::vector<uint8_t>& out)override{
         crate::Kit saved;{std::lock_guard<std::mutex> lock(control);saved=cachedKit;if(!pendingRestore.empty()){std::istringstream in(pendingRestore);saved=crate::decodeKit(in);}}
         for(int i=0;i<16;++i){saved.pads[i].level=get(1+i*stride);saved.pads[i].tune=get(2+i*stride);saved.pads[i].decay=get(3+i*stride);saved.pads[i].locked=getBool(4+i*stride);saved.pads[i].pan=get(crate::PadFx0+i*4);saved.pads[i].filter=get(crate::PadFx0+i*4+1);saved.pads[i].send=get(crate::PadFx0+i*4+2);saved.pads[i].normalize=getBool(crate::PadFx0+i*4+3);saved.pads[i].repeat=getBool(crate::PadRepeat0+i*5);saved.pads[i].repeatRate=getInt(crate::PadRepeat0+i*5+1);saved.pads[i].repeatSwing=get(crate::PadRepeat0+i*5+2);saved.pads[i].repeatAccent=get(crate::PadRepeat0+i*5+3);saved.pads[i].repeatHumanize=get(crate::PadRepeat0+i*5+4);}std::ostringstream stream;crate::encodeKit(saved,stream);auto s=stream.str();out.assign(s.begin(),s.end());
@@ -443,8 +443,9 @@ public:
             {const uint32_t hits=repeater.tick(beatIncrement,repeatSettings,repeatVelocity);for(int p=0;p<16;++p)if(hits&(1u<<p))strike(p,repeatVelocity[size_t(p)]);}
             if(running){double beat=startBeat+frame*patternIncrement;while(nextHit<pattern.count&&bar*cycleBeats+pattern.hits[nextHit].beat<=beat+1.e-9){auto&h=pattern.hits[nextHit++];int pad=h.lane;if(pad>=0&&crate::playChance(h,bar,uint32_t(getInt(crate::PatternSeed))))strike(pad,h.velocity);}if(beat>=(bar+1)*cycleBeats-1.e-9){++bar;nextHit=0;while(nextHit<pattern.count&&bar*cycleBeats+pattern.hits[nextHit].beat<=beat+1.e-9){auto&h=pattern.hits[nextHit++];int pad=h.lane;if(pad>=0&&crate::playChance(h,bar,uint32_t(getInt(crate::PatternSeed))))strike(pad,h.velocity);}}}
             float left=0,right=0;crate::mixFrame(*bank,voices,voiceControls,*fx,left,right);c.outputs[0][frame]=left;c.outputs[1][frame]=right;
-        }playingBar.store(running?int(std::fmod(startBeat+c.numFrames*patternIncrement,cycleBeats)/4.):-1);if(running&&!follow)previewBeat=startBeat+c.numFrames*patternIncrement;
-        {InternalScope scope;float step=running?float(1+int(std::fmod(startBeat+c.numFrames*patternIncrement,4.)*4)):0;if(get(crate::PatternStep)!=step){set(crate::PatternStep,step);changed[crate::PatternStep].store(true);}}
+        }const double lastBeat=startBeat+std::max(0,c.numFrames-1)*patternIncrement;
+        playbackCursor.store(running?uint32_t(1+int(std::fmod(lastBeat,cycleBeats)*4+1.e-9)):0);
+        if(running&&!follow)previewBeat=startBeat+c.numFrames*patternIncrement;
         hazard.store(nullptr,std::memory_order_seq_cst);
     }
 };

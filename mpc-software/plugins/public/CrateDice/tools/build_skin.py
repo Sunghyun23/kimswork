@@ -321,7 +321,7 @@ for row in range(4):
   children=[img('seq-velocity.png','0 0 54 54',H('Cell Level '+str(cell)),128),conditional(img('seq-selection.png','0 0 54 54'),'IndexedEnabling/1/2/'+H('Pattern Cell '+str(cell)))]
   children.append(g.entry('step touch','Button',g.button_data('hit.png','hit.png',1,1),'0 0 54 54','No','Show','Always',remap=[('Data',H('Edit Cell '+str(cell)))]))
   name='CDStepCell'+str(cell);define(name,children);patternUI.append(inst(name,f'{x} {y+6} 54 54'))
-for col in range(16):patternUI.append(conditional(conditional(panel(f'{324+col*58} 410 54 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')),'IndexedEnabling/1/2/'+H('Pattern Mini 127')))
+for col in range(16):patternUI.append(conditional(panel(f'{324+col*58} 410 54 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')))
 patternUI.append(label('','20 417 502 38',20,H('Edit Context'),left=True))
 for i,title in enumerate(['A STEP','B GROOVE','C LANE','D MORE']):patternUI.append(radio(title,i,4,'Edit Bank',f'{548+i*178} 417 170 40'))
 banks=[(['VELOCITY','NUDGE','CHANCE','RATCHET'],['Velocity','Nudge','Chance','Ratchet']),(['RULE','SWING','ACCENT','HUMANIZE'],['Pattern Rule Q 1','Pattern Swing','Pattern Accent','Pattern Humanize']),(['DIVISION','DENSITY','ROLL AMOUNT','LENGTH'],['Pattern Division','Density','Roll Amount','Selected Length']),(['PREVIEW BPM','MODE','ENABLED','SELECT PAD'],['Preview BPM','Pattern Mode','Selected Pattern On','Selected Pad'])]

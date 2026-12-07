@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-07",
+  "version": "0.6.0",
+  "status": "local candidate built, native-tested and installed on NVMe; remote UI input blocked, not loaded/accepted on hardware",
+  "public_release": "0.5.8 unchanged",
+  "identity": {
+    "vendor": "kim",
+    "uid": "K5br",
+    "parameters": 2287,
+    "compatibility": "first2212 IDs/order retained;75 appended;v1-v3 kits readable, v4 adds per-pad FX"
+  },
+  "changes": [
+    "Selected-pad non-destructive Normalize, target-3dBFS with32x near-silence cap",
+    "Pad Pan, Filter, Room Send; Master Compress, Distortion, Dust, Room, Clipper; existing Master volume exposed as Output",
+    "Main banks A Sound, B Play/FX, C Master FX, D Output; existing16pad grid, Dice and independent locks retained",
+    "Export menu on MAIN and PATTERN: XPM sound, MIDI performance, full-FX WAV",
+    "Shared live/offline sampler+FX; one1/2/4bar cycle plus bounded tail, stereo44.1kHzPCM24, atomic staging and unique names",
+    "XPM prints Normalize and stores Pan; Filter/RoomSend/masterFX are WAV-only",
+    "FX defaults bypass; reverb epoch-stamp reset avoids bulk realtime clear; silent pads and zeroRoom skip DSP"
+  ],
+  "tests": {
+    "core": 52,
+    "sampler": 872,
+    "workspace": 1318,
+    "repeat_timing": 112,
+    "repeat_audio": 316303,
+    "legacy_pattern": 1885958,
+    "MIDI": 5843,
+    "pattern16": 58939,
+    "step_editor": 1283472,
+    "random_rhythm": 11125,
+    "manual_density": 984,
+    "startup_silence": 1412,
+    "limited_stack": "PASS32KiB:1200live+1200cachedblocks,268800finite samples",
+    "idle_ui": "PASS,11notifications,UI-thread callbacks only",
+    "FX": 235386,
+    "FX_rates": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "WAV_export_state": 8,
+    "WAV_live_max_error": 7.45058e-08,
+    "WAV_live_comparison": "one complete120BPM bar, all masterFX enabled, normalized/panned/filtered pad;PCM24 quantization tolerance",
+    "host_simulator": "18PASS/1WARN/0FAIL; known nonparameter-kit re-save normalization warning;2287params restore",
+    "desktop_timing_percent": {
+      "average": 0.24,
+      "worst_block": 3.02,
+      "block_frames": 32,
+      "scope": "desktop orientation only; not MPC CPU or all-effects benchmark"
+    },
+    "builds": "native/arm32/arm64 pass",
+    "skin": "30knobs;complete MAIN/PATTERN modal route;14mapped mainQLinks;2unused output slots hidden;32individualDice routes;native-image bounds pass",
+    "sdk_validator": "0errors,0warnings"
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "internal /nvme",
+    "installed_files_sha256_exact": 533,
+    "personal_content_preserved": 69,
+    "sd_access": "none",
+    "app_restart": "none",
+    "remote_acceptance": "PENDING: current MAIN/empty Drum001 visible; input reports noWindowsAvailable, owner notified to unlock/activate Remote Screen. No new instance loaded, no hardware FX or WAV export claim.",
+    "images": "build/qa/main-bank-1/2/3.png are OFFLINE runtime compositions, not MPC captures"
+  },
+  "binary_sha256": {
+    "native/crate-dice.dylib": "a5cf7ad8fa71230b5e5cc0805fe0e9085707560b56a48c6c551ea1633bae0db8",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "9d694827da27c7b5c2d8fd8704fead3b5e5d7b2003a822d1d8f032ea9da904fe",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "d58ec57066b79e82ae1aaae8aa863a0f22b83c3bf54b6e5ebbc5555130382da6"
+  }
+}

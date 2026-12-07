@@ -23,15 +23,15 @@ inline void makeOneBarPadPatternInto(OneBarPerformancePattern&out,const PatternS
  for(int i=0;i<auxCount;++i){int pad=aux[i];if(settings[pad].locked&&settings[pad].ownerMask)continue;for(int cell:slots)if(owner[cell]<0&&(grid[pad]&(1u<<cell))){owner[cell]=pad;break;}}
  int next=0;for(int cell:slots)if(owner[cell]<0)for(int attempt=0;attempt<auxCount;++attempt){int pad=aux[(next+attempt)%auxCount];if(!(settings[pad].locked&&settings[pad].ownerMask)&&(grid[pad]&(1u<<cell))){owner[cell]=pad;next=(next+attempt+1)%auxCount;break;}}
  for(int cell=0;cell<16;++cell)if(owner[cell]>=0)out.ownerMasks[owner[cell]]|=uint16_t(1u<<cell);
- auto append=[&](double beat,int pad,float velocity){if(out.count<int(out.hits.size()))out.hits[out.count++]={std::clamp(beat,0.,3.999999),pad,std::clamp(velocity,.05f,1.f)};};
+ auto append=[&](double beat,int pad,float velocity,int cell,int sub=0){if(out.count<int(out.hits.size())){PatternHit h{std::clamp(beat,0.,3.999999),pad,std::clamp(velocity,.05f,1.f)};h.gridBar=0;h.key=uint16_t(pad*64+cell+(sub<<10));out.hits[out.count++]=h;}};
  for(int pad=0;pad<16;++pad){if(!active(pad))continue;const auto&s=settings[pad];auto role=roles[pad];uint32_t random=s.seed*2654435761u+uint32_t(pad*7919+17);int rule=std::clamp(s.rule,1,3);float human=std::clamp(global.humanize,0.f,100.f)*.01f,accent=std::clamp(global.accent,0.f,100.f)*.01f;
   auto shapedVelocity=[&](float v,float flat){return std::clamp(flat+(v-flat)*accent+(int(patternDraw(random)%101)-50)*.001f*human,.05f,1.f);};
   if(role==Role::Kick){
-   append(0,pad,shapedVelocity((105+patternDraw(random)%11)/127.f,.8f));
+   append(0,pad,shapedVelocity((105+patternDraw(random)%11)/127.f,.8f),0);
    std::array<int,12>candidates{{2,3,5,6,7,8,9,10,11,13,14,15}};for(int i=11;i>0;--i)std::swap(candidates[i],candidates[patternDraw(random)%uint32_t(i+1)]);
    int count=rule==1?1:rule==2?2+int(patternDraw(random)%2):4+int(patternDraw(random)%2);
-   for(int i=0;i<count;++i){int step=candidates[i];double swing=step%2?std::clamp(global.swing,0.f,65.f)*.00165:0;double jitter=(int(patternDraw(random)%2001)-1000)*.00002*human;append(step*.25+swing+jitter,pad,shapedVelocity((step==8?90:65+patternDraw(random)%28)/127.f,.8f));}
-  }else if(role==Role::Snare){PatternSettings local=global;local.rules.fill(0);local.rules[1]=rule;local.seed=random;auto phrase=makePattern(local);for(int i=0;i<phrase.count;++i)append(phrase.hits[i].beat,pad,phrase.hits[i].velocity);
+   for(int i=0;i<count;++i){int step=candidates[i];double swing=step%2?std::clamp(global.swing,0.f,65.f)*.00165:0;double jitter=(int(patternDraw(random)%2001)-1000)*.00002*human;append(step*.25+swing+jitter,pad,shapedVelocity((step==8?90:65+patternDraw(random)%28)/127.f,.8f),step);}
+  }else if(role==Role::Snare){PatternSettings local=global;local.rules.fill(0);local.rules[1]=rule;local.seed=random;auto phrase=makePattern(local);for(int i=0;i<phrase.count;++i)append(phrase.hits[i].beat,pad,phrase.hits[i].velocity,hitGridStep(phrase.hits[i]));
   }else{
    // Explicit user division is the candidate grid for every auxiliary role.
    // Density selects a subset of available private grid points; roll expands it.
@@ -43,7 +43,7 @@ inline void makeOneBarPadPatternInto(OneBarPerformancePattern&out,const PatternS
    for(int i=0;i<desired;++i){double nominal=points[i];int cell=std::clamp(int(nominal*4+1e-8),0,15);double lower=std::max(cell*.25+.005,nominal),upper=std::min((cell+1)*.25-.005,nominal+division-.005);if(upper<lower)upper=lower;
     int burst=1;int cap=std::min(rule+1,1+int((upper-lower)/(1./96)));if(cap>=2&&patternDraw(random)%100<uint32_t(std::clamp(s.roll,0,100)))burst=2+int(patternDraw(random)%uint32_t(cap-1));
     double span=burst>1?(upper-lower)*double(burst-1)/burst:0;double jitter=(int(patternDraw(random)%2001)-1000)*.00002*human;double start=std::clamp(nominal+(cell%2?std::clamp(global.swing,0.f,65.f)*.00165:0)+jitter,lower,upper-span);
-    for(int hit=0;hit<burst;++hit){float v=(hat?(cell%4==0?85:55):(role==Role::FX||role==Role::Texture?48:65))+float(int(patternDraw(random)%31)-15);if(hit)v*=hit%2?.58f:.76f;append(start+(burst>1?span*hit/(burst-1):0),pad,shapedVelocity(v/127.f,hat?.6f:.47f));}
+    for(int hit=0;hit<burst;++hit){float v=(hat?(cell%4==0?85:55):(role==Role::FX||role==Role::Texture?48:65))+float(int(patternDraw(random)%31)-15);if(hit)v*=hit%2?.58f:.76f;append(start+(burst>1?span*hit/(burst-1):0),pad,shapedVelocity(v/127.f,hat?.6f:.47f),cell,hit);}
    }
   }
  }
@@ -63,8 +63,8 @@ inline void makePadPatternInto(PerformancePattern&out,const PatternSettings&glob
  for(int bar=0;bar<out.bars;++bar){auto local=settings;
   // A lane's local bar determines its seed, so a short phrase repeats exactly.
   for(int pad=0;pad<16;++pad)if(bar%lengths[pad])local[pad].seed+=uint32_t(bar%lengths[pad])*104729u;
-  if(sixteen){makeOneBarPadPatternInto(phrase,global,local,roles,available,true);for(int i=0;i<phrase.count;++i){auto h=phrase.hits[i];h.beat+=bar*4.;if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}
-  else {for(int pad=0;pad<16;++pad)if(enabled[pad]){auto g=global;if(bar%lengths[pad])g.seed+=uint32_t(bar%lengths[pad])*104729u;makeOneBarPadPatternInto(phrase,g,local,roles,available,false);for(int i=0;i<phrase.count;++i)if(phrase.hits[i].lane==pad){auto h=phrase.hits[i];h.beat+=bar*4.;if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}}
+  if(sixteen){makeOneBarPadPatternInto(phrase,global,local,roles,available,true);for(int i=0;i<phrase.count;++i){auto h=phrase.hits[i];h.beat+=bar*4.;h.gridBar=uint8_t(bar);h.key=uint16_t((h.key&0xfc00u)+h.lane*64+(bar%lengths[h.lane])*16+hitGridStep(h));if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}
+  else {for(int pad=0;pad<16;++pad)if(enabled[pad]){auto g=global;if(bar%lengths[pad])g.seed+=uint32_t(bar%lengths[pad])*104729u;makeOneBarPadPatternInto(phrase,g,local,roles,available,false);for(int i=0;i<phrase.count;++i)if(phrase.hits[i].lane==pad){auto h=phrase.hits[i];h.beat+=bar*4.;h.gridBar=uint8_t(bar);h.key=uint16_t((h.key&0xfc00u)+h.lane*64+(bar%lengths[h.lane])*16+hitGridStep(h));if(out.count<int(out.hits.size()))out.hits[out.count++]=h;}}}
  }
  std::sort(out.hits.begin(),out.hits.begin()+out.count,[](auto&a,auto&b){return a.beat<b.beat;});return;
 }
