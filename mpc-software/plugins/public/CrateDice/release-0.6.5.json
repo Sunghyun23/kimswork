@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-07",
+  "version": "0.6.5",
+  "status": "published public preview",
+  "source_commit": "82d882bd70ebb4ab77678a39664377ea4f652a0e",
+  "tag": "crate-dice/v0.6.5",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.5",
+  "asset": "crate-dice-0.6.5-mpc.zip",
+  "asset_sha256": "803d97b7c7245ac078f8d2fb6968aa5836b1b7fd0e6c4d93ac917ebbfad7838c",
+  "anonymous_download_matches": true,
+  "package": {
+    "entries": 482,
+    "runtime_files": 480,
+    "bundled_audio": 0,
+    "private_content": false
+  },
+  "pages": {
+    "run_id": 47759181871,
+    "result": "success",
+    "local_links_checked": 536,
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 12934,
+        "sha256": "05d167a7feeff24aabc8f746233a916b6c577d8102514eea1396ea9b812cca12",
+        "matches_local_build": true
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 22203,
+        "sha256": "5fb2a9ad42a09bed1a9d03da54ac63d0c77f28ea278bbbdf23fcb7872539e966",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/",
+        "bytes": 7233,
+        "sha256": "4ad04575caaf158dc0a00a717c85b86f8a765a5656bd69f8bcc585b896205dde",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/instruments/",
+        "bytes": 5155,
+        "sha256": "bfae8f4fa98b0411eaf8112084c15bfe4d892e16361c0cd1a19900ad2aa31ac0",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-all-wavs-0.6.5.webp",
+        "bytes": 67450,
+        "sha256": "67980a93328c8c66081ebaab3a3b34e8672b20dc83b98391ff3b92625cb3e43d",
+        "matches_local_build": true
+      }
+    ]
+  },
+  "device": {
+    "nvme_files_sha256_matched": 611,
+    "preserved_content_files": 135,
+    "sd_access": false
+  },
+  "validation": "validation-0.6.5.json"
+}
