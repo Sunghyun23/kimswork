@@ -1,6 +1,6 @@
 # Crate Dice
 
-**0.6.3 public preview** · manufacturer **kim** · permanent UID **K5br**
+**0.6.4 public preview** · manufacturer **kim** · permanent UID **K5br**
 
 A folder-based 16-pad drum sampler, kit randomizer and touch pattern sequencer for MPC standalone. Bring your own WAV folders; no sample library is bundled.
 
@@ -10,6 +10,10 @@ A folder-based 16-pad drum sampler, kit randomizer and touch pattern sequencer f
 - Straight/dotted/triplet grids, manual density, short rolls, velocity, nudge, chance and ratchets.
 - Per-pad Normalize, Pan, Filter, Room Send and Distortion; separate master effects.
 - Save reference/portable sound kits. Export processed XPM sounds, MIDI rhythms or a full-FX WAV.
+
+## New in 0.6.4
+
+Independent **SOFT / HARD / FOLD** types for every drum and the master. Use MAIN **A SOUND** for the selected drum and **C MASTER FX** for the mix; amounts remain A4/C2. Touch the type buttons above the knobs. SOFT retains the previous sound; HARD clips aggressively; FOLD folds the waveform. New v6 kits save pad types and older kits default to SOFT. Master type belongs to host/project state. XPM prints the pad type; WAV includes pad and master types.
 
 ## Install and upgrade
 
@@ -45,15 +49,15 @@ PATTERN banks: A Velocity/Nudge/Chance/Ratchet; B Rule/Swing/Accent/Humanize; C 
 - **XPM:** Decay, Normalize, Filter and pad Distortion are printed into PCM24 dependencies beside the program. Level/Pan/Tune/choke remain native settings. Printed distortion captures current drive at full velocity; later native velocity/tuning act after baked FX. PCM24 is limited to full scale. Room Send, reverb, master FX and pattern events are excluded.
 - **MIDI:** standard type-0/960 PPQ, one active cycle with current notes, timing and velocity. Import into a sequence; generated MIDI is not sent live to MPC tracks.
 - **WAV:** one full active pattern cycle with all pad/master FX and Output, stereo 44.1 kHz PCM24, plus a bounded tail up to 16 seconds. Chance decisions are baked for that cycle.
-- Named kits save sound assignments, per-pad controls/FX and source roots. Master FX and complete patterns belong to MPC project/host preset state. Kits v1–4 remain readable; v5 adds per-pad Distortion.
+- Named kits save sound assignments, per-pad controls/FX and source roots. Master FX and complete patterns belong to MPC project/host preset state. Kits v1–5 remain readable; v6 adds per-pad distortion types.
 
 Exports use unique names and preserve earlier files. XPM import into Crate Dice is not supported. Exporting samples grants no new redistribution rights.
 
 ## Verification and limits
 
-Native/ARM32/ARM64 builds and SDK validation pass. Host simulator: **18 PASS / 1 WARN / 0 FAIL**, with a known extra-kit-state normalization warning; all 2,304 parameters restore. Full regression suite includes 32,824 printed-XPM-FX and 313,016 FX assertions.
+Native/ARM32/ARM64 builds and SDK validation pass. Host simulator: **18 PASS / 1 WARN / 0 FAIL**, with a known extra-kit-state normalization warning; all 2,322 parameters restore. Full regression suite includes 98,496 printed-XPM-FX and 313,016 FX assertions.
 
-Actual MPC XL OS 3.10.1.12 checks cover touch controls, independent pad/master FX, processed XPM and full-FX WAV exports, logical step alignment and export dialogs. Two actual 14-sound XPM exports resolved every dependency; 13 unchanged drums were byte-identical and the processed kick matched the shared-DSP reference within 2.38419e−7. Original device files matched readback, and personal Content was preserved. No SD access.
+Actual MPC XL OS 3.10.1.12 checks cover independent pad/master type selection, old-kit loading, new-kit save/recall, audition, pattern preview and XPM/WAV exports. HARD kick and FOLD snare printed PCM matched shared DSP within4.34e−7, with12other drums byte-identical. Three same-pattern master WAVs were nonzero and different. All480clean runtime files and592staged installation files matched readback;116existing Content files were preserved. No SD access. See [0.6.4 verification](design/device-0.6.4/README.md).
 
 Physical Q-Link rotation, physical held-pad Repeat, native project recall, physical exported-XPM performance and worst-case device CPU remain uncertified. This is a **public preview**. See the [online manual](https://kimswork.app/plugins/crate-dice/manual/) and versioned validation records for scope.
 

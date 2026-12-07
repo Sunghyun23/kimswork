@@ -1,0 +1,20 @@
+56 checks passed
+872 sampler checks passed
+1318 workspace checks passed
+112 repeat timing/hold checks passed
+316303 repeat sampler assertions across9 rate/division cases passed
+1885958 pattern checks passed
+5843 MIDI export checks passed
+58939 sixteen-pad pattern checks passed
+1283472 step editor checks passed
+11125 random rhythm checks passed; 152 kick phrases, 127 hat variants
+984 manual density checks passed
+32KiB render stack: 268800 finite samples;1200 live-edit blocks and1200 cached blocks passed
+MIDI pad2 reached cached host UI through subscribed idle without touch/value polling; callbacks stayed on UI thread; 11 value notifications
+1412 startup/restore silence checks; deliberate audition preserved
+313016 FX finite/bypass/normalize/pan/filter/reverb/clipper assertions passed
+716486 distortion mode isolation/transition/legacy/finite checks passed
+98496 XPM printed FX/audio/identity checks passed
+13 WAV export/FX/state checks passed; live error 6.70552e-08
+3738 logical-step alignment/erase/wrap/ratchet checks passed
+6 block-boundary/view-bar cursor checks passed

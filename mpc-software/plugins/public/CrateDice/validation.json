@@ -1,69 +1,69 @@
 {
+  "version": "0.6.4",
+  "status": "release candidate approved for public preview publication",
   "date": "2026-12-07",
-  "version": "0.6.3",
-  "status": "0.6.3 public preview published; GitHub asset hash and live Pages verified",
-  "public_version": "0.5.8 unchanged",
-  "changes": [
-    "XPM prints per-pad Decay/Normalize/Filter/Distortion",
-    "Native Level/Pan/Tune/choke retained; input drive compensated at full velocity",
-    "Printed sample identity includes Filter/Distortion/current drive level",
-    "Shared filter/distortion helpers with live engine; A4 layout unchanged; no new parameters"
-  ],
-  "tests": {
-    "full_suite": "PASS",
-    "XPM_FX": 32824,
-    "FX": 313016,
-    "WAV_export_state": 10,
-    "SDK": "0errors/0warnings",
-    "host_sim": "18PASS/1WARN/0FAIL; known extra-state normalization warning",
-    "installed_file_matches": 548,
-    "preserved_content": 85
+  "identity": {
+    "vendor": "kim",
+    "uid": "K5br",
+    "parameters": 2322,
+    "unchanged_parameter_prefix": 2304
   },
-  "limits": [
-    "Native MPC re-import/performance of the generated XPM was not retested",
-    "Printed XPM evaluated at full velocity; native velocity/tune act afterward",
-    "PCM24 limits fullscale; XPM excludes Room/send/master FX",
-    "No public release/site update; SD untouched"
+  "builds": [
+    "native",
+    "arm32",
+    "arm64"
   ],
-  "hardware": {
-    "remote_input": "PASS: native macOS green full-screen window control, toolbar remains visible; distinct from viewer toolbar Full screen",
-    "restart": "not needed, QA instance NONE/CrateDice reload",
-    "XPM_exports": [
-      "Crate KitD/Crate KitD.xpm",
-      "Crate KitW/Crate KitW.xpm"
+  "sdk": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "host": {
+    "pass": 18,
+    "warnings": 1,
+    "failures": 0,
+    "warning": "Extra kit-state normalizes on re-save; parameter restoration passes."
+  },
+  "native": {
+    "suite": "native-tests.txt",
+    "distortion_mode_checks": 716486,
+    "xpm_fx_checks": 98496,
+    "wav_state_checks": 13,
+    "live_offline_max_error": 6.70552e-08,
+    "legacy": "Kit v1-5 and old 2304-parameter host chunk default new types to SOFT."
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "target": "internal NVMe",
+    "remote_touch": [
+      "Old v5 named kit loaded with SOFT defaults and prior amounts retained.",
+      "Kick HARD and Snare FOLD remain independent after changing pad.",
+      "Master SOFT/HARD/FOLD independent of selected pad.",
+      "Saved new v6 kit; changed pad types; reloaded and restored HARD/FOLD.",
+      "Actual XPM exports 14 resolved dependencies with selected per-pad types.",
+      "Same generated pattern exported with FOLD, SOFT and HARD master; all nonzero stereo PCM24 44100Hz and pairwise different.",
+      "PREVIEW started and stopped; interface remained responsive."
     ],
-    "resolved_samples_per_kit": 14,
-    "unchanged_other_pads": 13,
-    "kick_filter": 35.4000015,
-    "kick_distortion": 45.7999992,
-    "kick_level_db": -6,
-    "PCM": {
-      "frames": 93896,
-      "channels": 2,
-      "sample_rate": 44100,
-      "max_reference_error": 2.38419e-07
-    },
-    "precise_state": "QA reference kit Crate KitQ saved as new",
-    "original_staged_files_matching": 548,
-    "total_device_files": 579,
-    "screenshot": "design/device-0.6.3/xpm-printed-fx.png"
+    "reload": "NONE -> Crate Dice without restarting MPC app",
+    "clean_runtime_files_sha256_matched": 480,
+    "staged_files_sha256_matched": 592,
+    "readback_total_files": 611,
+    "previous_content_files_preserved": 116,
+    "new_qa_files": 19,
+    "sd_access": false
   },
-  "package": {
-    "entries": 469,
-    "runtime_files": 467,
-    "audio_files": 0,
-    "private_content": false,
-    "sha256": "b11ba6f47227246ca6b8660425b7680398f4b34045e819771474fa954f7e5eca"
+  "printed_xpm_reference": {
+    "kick_hard_max_error": 2.08616e-07,
+    "snare_fold_max_error": 4.33996e-07,
+    "reference": "Shared DSP applied to previously exported dry PCM at saved exact settings; tolerance2e-6.",
+    "other_12_samples": "byte-identical to prior dry XPM"
   },
-  "site": {
-    "local_build": "PASS",
-    "links_checked": 532
-  },
-  "publication": {
-    "release": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.3",
-    "source_commit": "2718098adbeeb51078c497de4c9d919a4fdb7721",
-    "anonymous_download_matches": true,
-    "pages_run": 47732145683,
-    "live_checks": 6
-  }
+  "limitations": [
+    "Physical Q-Link rotation and physical pad input were not newly tested.",
+    "No native MPC project save/reopen test; host state restoration tested by native regressions.",
+    "No native re-import/performance test of the new XPM; file dependencies and PCM were verified.",
+    "No worst-case hardware CPU, latency or aliasing certification.",
+    "Four interpolated nonlinear substeps are not a fully filtered 4x oversampler."
+  ],
+  "remote_recovery": "Quitting and relaunching Remote Screen Viewer, reconnecting and native green fullscreen restored coordinate control. Prior stale window lookup failed; exact OS cause unproven."
 }

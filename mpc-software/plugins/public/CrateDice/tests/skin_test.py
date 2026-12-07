@@ -80,3 +80,12 @@ for view in range(1,10):
  entries=[e for e in sequence if e['componentData']['type']==modal]
  assert len(entries)==1 and entries[0]['bounds']['additionalInvalidatingHandles']==[f'IndexedEnabling/{view}/10/Parameter 69']
 print('PATTERN overlays use nine explicit view conditions; no nested MAIN root')
+
+# Each type group has exactly three independent 60x40 touch selectors; Q-Links stay on amounts.
+for bank,handle in [(0,'Pad Dist Type'),(2,'Master Dist Type')]:
+ controls=[x for x in defs['CDMainBank'+str(bank)]['componentsData'] if x['bounds']['bounds'].split()[1]=='367']
+ assert len(controls)==4
+ for entry in controls[1:]:
+  assert entry['bounds']['bounds'].split()[2:]==['60','40']
+  assert ('Parameter '+str(ids[handle])) in json.dumps(defs[entry['componentData']['type']])
+print('Pad/master SOFT/HARD/FOLD touch groups bind separate type handles; amount Q-Links unchanged')

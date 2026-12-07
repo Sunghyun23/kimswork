@@ -196,13 +196,15 @@ for row in range(4):
   main.append(g.entry('pad lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'{x+8} {y+8} 48 48','No','Show','Always',remap=[('Data',H('Lock '+str(pad+1)))]))
   main.extend(diceButton('Roll Sample '+str(pad+1),'Lock '+str(pad+1),f'{x+62} {y+12} 40 40'))
 main.extend([panel('928 110 338 425'),label('','940 119 314 35',24,'Parameter 376'),panel('941 163 314 42'),button('<','Sample Prev','941 163 46 42'),label('','991 163 213 42',18,H('Sample Name')),button('>','Sample Next','1209 163 46 42'),button('CHOOSE','Choose Sample','941 216 149 42'),button('PLAY','Audition','1098 216 68 42','amber'),radio('REPEAT',1,1,'Repeat','1174 216 81 42'),dynamicButton('SOURCE:', 'Pad Sources',H('Pad Source'),'941 272 314 40'),roleButton('941 323 314 40')])
-main.append(radio('NORMALIZE',1,1,'Normalized','941 367 314 40'))
+
 for bank,items in enumerate([
  [('LEVEL','Level'),('TUNE','Tune'),('DECAY','Decay'),('PAD DIST','Pad Dist')],
  [('RATE','Rate'),('PAN','Pan'),('FILTER','Filter'),('ROOM SEND','Room Send')],
  [('COMPRESS','Compress'),('DISTORT','Distortion'),('DUST','Dust'),('ROOM','Room')],
  [('CLIPPER','Clipper'),('OUTPUT','Output')]]):
- children=[]
+ children=[radio('NORMALIZE',1,1,'Normalized','941 367 '+('116' if bank in (0,2) else '314')+' 40')]
+ if bank in (0,2):
+  for mode,title in enumerate(['SOFT','HARD','FOLD']):children.append(radio(title,mode,3,'Pad Dist Type' if bank==0 else 'Master Dist Type',f'{1065+mode*64} 367 60 40'))
  for i,(title,key) in enumerate(items):
   x=941+i*79;children.extend([heading(title,f'{x} 409 77 24',14),boundKnob(title,key,f'{x+14} 436 48 48',True),panel(f'{x} 491 77 30'),heading('BROWSE',f'{x} 491 77 30',14) if key=='Sample / Item' else label('',f'{x} 491 77 30',16,H(key))])
  define('CDMainBank'+str(bank),children)

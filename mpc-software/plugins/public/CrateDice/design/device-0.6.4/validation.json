@@ -1,0 +1,69 @@
+{
+  "version": "0.6.4",
+  "status": "release candidate approved for public preview publication",
+  "date": "2026-12-07",
+  "identity": {
+    "vendor": "kim",
+    "uid": "K5br",
+    "parameters": 2322,
+    "unchanged_parameter_prefix": 2304
+  },
+  "builds": [
+    "native",
+    "arm32",
+    "arm64"
+  ],
+  "sdk": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "host": {
+    "pass": 18,
+    "warnings": 1,
+    "failures": 0,
+    "warning": "Extra kit-state normalizes on re-save; parameter restoration passes."
+  },
+  "native": {
+    "suite": "native-tests.txt",
+    "distortion_mode_checks": 716486,
+    "xpm_fx_checks": 98496,
+    "wav_state_checks": 13,
+    "live_offline_max_error": 6.70552e-08,
+    "legacy": "Kit v1-5 and old 2304-parameter host chunk default new types to SOFT."
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "target": "internal NVMe",
+    "remote_touch": [
+      "Old v5 named kit loaded with SOFT defaults and prior amounts retained.",
+      "Kick HARD and Snare FOLD remain independent after changing pad.",
+      "Master SOFT/HARD/FOLD independent of selected pad.",
+      "Saved new v6 kit; changed pad types; reloaded and restored HARD/FOLD.",
+      "Actual XPM exports 14 resolved dependencies with selected per-pad types.",
+      "Same generated pattern exported with FOLD, SOFT and HARD master; all nonzero stereo PCM24 44100Hz and pairwise different.",
+      "PREVIEW started and stopped; interface remained responsive."
+    ],
+    "reload": "NONE -> Crate Dice without restarting MPC app",
+    "clean_runtime_files_sha256_matched": 480,
+    "staged_files_sha256_matched": 592,
+    "readback_total_files": 611,
+    "previous_content_files_preserved": 116,
+    "new_qa_files": 19,
+    "sd_access": false
+  },
+  "printed_xpm_reference": {
+    "kick_hard_max_error": 2.08616e-07,
+    "snare_fold_max_error": 4.33996e-07,
+    "reference": "Shared DSP applied to previously exported dry PCM at saved exact settings; tolerance2e-6.",
+    "other_12_samples": "byte-identical to prior dry XPM"
+  },
+  "limitations": [
+    "Physical Q-Link rotation and physical pad input were not newly tested.",
+    "No native MPC project save/reopen test; host state restoration tested by native regressions.",
+    "No native re-import/performance test of the new XPM; file dependencies and PCM were verified.",
+    "No worst-case hardware CPU, latency or aliasing certification.",
+    "Four interpolated nonlinear substeps are not a fully filtered 4x oversampler."
+  ],
+  "remote_recovery": "Quitting and relaunching Remote Screen Viewer, reconnecting and native green fullscreen restored coordinate control. Prior stale window lookup failed; exact OS cause unproven."
+}

@@ -1,6 +1,6 @@
 # Crate Dice manual
 
-Version 0.6.3 · public preview · manufacturer kim
+Version 0.6.4 · public preview · manufacturer kim
 
 Build playable drum kits from WAV folders on your MPC, generate and edit rhythms, then export a sound kit as XPM a performance as MIDI or the complete processed pattern as WAV. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
 
@@ -19,7 +19,7 @@ Before upgrading, back up the existing plugin folder. Merge the new program file
 5. Lock favorite samples. Use the small die beside a lock to change just one sound, or **ROLL KIT** to change all unlocked sounds.
 6. Save a named kit or export XPM. Open **PATTERN** to generate and edit a rhythm.
 
-![Actual Crate Dice 0.6.3 MAIN on MPC XL](/images/crate-dice-main-0.6.3.webp)
+![Actual Crate Dice 0.6.4 MAIN on MPC XL](/images/crate-dice-main-0.6.4.webp)
 
 The bottom row is pads 1–4; the top row is 13–16. Default roles are Kick/Snare/Closed Hat/Open Hat, Clap/Snap/Hat 2/Snare 2, Perc 1–4, and FX/Texture/Sub/Crash. Family colors do not control physical pad LEDs. Waveform bars describe assigned audio; incoming MIDI flashes a pad’s outline. A missing role can legitimately show **No sample**.
 
@@ -124,10 +124,18 @@ Exporting samples does not grant new redistribution rights. Personal commercial 
 
 ## Verification and limits
 
-0.6.3 passes native/ARM32/ARM64 builds, SDK validation and the automated regression suite. Host simulation reports **18 PASS /1 WARN /0 FAIL**: non-parameter kit-state normalization on re-save; all2,304parameters restore.32,824XPM-FX assertions cover mono/stereo and multiple sample rates. Humanized hits retain logical cell addresses for display/erase; cursor publication uses a single audio-derived bar/step snapshot.
+0.6.4 passes native/ARM32/ARM64 builds, SDK validation and the automated regression suite. Host simulation reports **18 PASS /1 WARN /0 FAIL**: non-parameter kit-state normalization on re-save; all2,322parameters restore.98,496XPM-FX assertions cover mono/stereo and multiple sample rates. Humanized hits retain logical cell addresses for display/erase; cursor publication uses a single audio-derived bar/step snapshot.
 
 Actual MPC XL OS3.10.1.12 checks cover pad/master FX, independent pad amounts, MAIN/PATTERN export dialogs and step alignment. The same14-sound kit was exported dry and with kick Filter/Distortion: all dependencies resolved,13unmodified drum WAVs were byte-identical, and the processed kick matched the shared-DSP calculation within2.38419e−7. Full-FX WAV export was also checked on0.6.1.548installed/original files matched readback;85personalContent files were preserved. No SD access. Earlier individual Dice/lock/pad-selection acceptance remains applicable.
 
 Physical Q-Link rotation, held-pad Note Repeat, native MPC project recall, physical exported-XPM performance and worst-case hardware CPU remain uncertified. The original Internal Error had no available device crash trace; a reproduced limited-stack failure was fixed and remote tests did not reproduce that error. Other MPC models were not tested. This release remains a **public preview**.
 
 Source code is MIT. Space Grotesk typography is SIL OFL 1.1; the official shared SDK is separately MIT. User libraries retain their own licenses. No personal samples, kit manifests, QA logs or device credentials are bundled.
+
+## 0.6.4: distortion types
+
+MAIN **A SOUND** offers **SOFT / HARD / FOLD** for the selected pad, with amount on **A4 PAD DIST**. **C MASTER FX** offers an independent type for the whole mix, with amount on **C2 DISTORT**. The three type buttons are touch controls; existing Q-Link assignments stay unchanged.
+
+SOFT preserves the former rounded saturation. HARD drives into clipping for aggressive distortion; FOLD folds the driven waveform for a metallic, fractured character. Amount0bypasses distortion in every type. Mode/amount changes are smoothed. Pad Dice and rhythm Dice preserve FX.
+
+Named kit v6 saves all16pad types; older kits default toSOFT. Master type saves in the full host/project state, alongside master amounts. XPM prints the pad type and excludes masterFX; WAV prints both. Full-velocity/pitch and PCM24 limitations above still apply. Actual remote MPC XL checks, exact installation hashes and remaining physical/CPU/project-recall limits are recorded under the source project's design/device-0.6.4.

@@ -78,7 +78,7 @@ inline Catalog scan(const std::vector<Source>& sources,size_t maxFiles=50000) {
     }
     std::sort(c.samples.begin(),c.samples.end(),[](const Sample&a,const Sample&b){return a.path<b.path;});return c;
 }
-struct Pad {Role role=Role::Unknown;fs::path sample;bool locked=false;float level=-6,tune=0,decay=2000;int choke=0;fs::path source;bool repeat=false;int repeatRate=6;float pan=0,filter=0,send=100,distortion=0;bool normalize=false;float repeatSwing=0,repeatAccent=25,repeatHumanize=0;};
+struct Pad {Role role=Role::Unknown;fs::path sample;bool locked=false;float level=-6,tune=0,decay=2000;int choke=0;fs::path source;bool repeat=false;int repeatRate=6;float pan=0,filter=0,send=100,distortion=0;int distortionMode=0;bool normalize=false;float repeatSwing=0,repeatAccent=25,repeatHumanize=0;};
 struct Kit {std::string name="Untitled Kit";std::array<Pad,16> pads;std::vector<Source> sources;};
 inline Kit emptyKit() {
     Kit k;const Role roles[]={Role::Kick,Role::Snare,Role::ClosedHat,Role::OpenHat,Role::Clap,Role::Snap,Role::Hat,Role::Snare,Role::Perc,Role::Perc,Role::Perc,Role::Perc,Role::FX,Role::Texture,Role::Sub,Role::Crash};
@@ -110,17 +110,18 @@ inline void validate(const Kit& k) {
     checkText(k.name);if(k.sources.size()>32)throw std::runtime_error("Too many sources");for(const auto&source:k.sources)checkText(source.path.string());if(k.name.empty())throw std::runtime_error("Empty kit name");
     for(const auto&p:k.pads) {
         checkText(p.sample.string());checkText(p.source.string());
-        if(int(p.role)<0||int(p.role)>int(Role::Loop)||p.role==Role::Loop||!std::isfinite(p.level)||p.level<-60||p.level>6||!std::isfinite(p.tune)||p.tune<-24||p.tune>24||!std::isfinite(p.decay)||p.decay<5||p.decay>16000||!std::isfinite(p.pan)||!std::isfinite(p.distortion)||p.distortion<0||p.distortion>100||p.pan<-100||p.pan>100||!std::isfinite(p.filter)||p.filter<0||p.filter>100||!std::isfinite(p.send)||p.send<0||p.send>100||p.choke<0||p.choke>32||p.repeatRate<0||p.repeatRate>14||!std::isfinite(p.repeatSwing)||p.repeatSwing<0||p.repeatSwing>100||!std::isfinite(p.repeatAccent)||p.repeatAccent<0||p.repeatAccent>100||!std::isfinite(p.repeatHumanize)||p.repeatHumanize<0||p.repeatHumanize>100)throw std::runtime_error("Invalid pad setting");
+        if(int(p.role)<0||int(p.role)>int(Role::Loop)||p.role==Role::Loop||!std::isfinite(p.level)||p.level<-60||p.level>6||!std::isfinite(p.tune)||p.tune<-24||p.tune>24||!std::isfinite(p.decay)||p.decay<5||p.decay>16000||!std::isfinite(p.pan)||!std::isfinite(p.distortion)||p.distortion<0||p.distortion>100||p.distortionMode<0||p.distortionMode>2||p.pan<-100||p.pan>100||!std::isfinite(p.filter)||p.filter<0||p.filter>100||!std::isfinite(p.send)||p.send<0||p.send>100||p.choke<0||p.choke>32||p.repeatRate<0||p.repeatRate>14||!std::isfinite(p.repeatSwing)||p.repeatSwing<0||p.repeatSwing>100||!std::isfinite(p.repeatAccent)||p.repeatAccent<0||p.repeatAccent>100||!std::isfinite(p.repeatHumanize)||p.repeatHumanize<0||p.repeatHumanize>100)throw std::runtime_error("Invalid pad setting");
     }
 }
 inline void encodeKit(const Kit& k,std::ostream& out) {
     validate(k);
-    out<<"CRATE_DICE_KIT 5\n"<<std::quoted(k.name)<<'\n'<<std::setprecision(9);
+    out<<"CRATE_DICE_KIT 6\n"<<std::quoted(k.name)<<'\n'<<std::setprecision(9);
     for(const auto&p:k.pads)out<<int(p.role)<<' '<<std::quoted(p.sample.string())<<' '<<p.locked<<' '<<p.level<<' '<<p.tune<<' '<<p.decay<<' '<<p.choke<<' '<<std::quoted(p.source.string())<<'\n';
     out<<"SOURCES "<<k.sources.size()<<'\n';for(const auto&source:k.sources)out<<std::quoted(source.path.string())<<' '<<source.enabled<<'\n';
     out<<"REPEAT\n";for(const auto&p:k.pads)out<<p.repeat<<' '<<p.repeatRate<<' '<<p.repeatSwing<<' '<<p.repeatAccent<<' '<<p.repeatHumanize<<'\n';
     out<<"FX\n";for(const auto&p:k.pads)out<<p.pan<<' '<<p.filter<<' '<<p.send<<' '<<p.normalize<<'\n';
     out<<"PAD_DISTORTION\n";for(const auto&p:k.pads)out<<p.distortion<<'\n';
+    out<<"PAD_DISTORTION_TYPE\n";for(const auto&p:k.pads)out<<p.distortionMode<<'\n';
     if(!out)throw std::runtime_error("Kit encode failed");
 }
 inline void writeKit(const Kit& k,const fs::path& file) {
@@ -128,7 +129,7 @@ inline void writeKit(const Kit& k,const fs::path& file) {
 }
 inline Kit decodeKit(std::istream& in,const fs::path& base={}) {
     std::string magic;int version=0;Kit k;
-    if(!(in>>magic>>version)||magic!="CRATE_DICE_KIT"||(version!=1&&version!=2&&version!=3&&version!=4&&version!=5)||!(in>>std::quoted(k.name)))throw std::runtime_error("Unsupported kit format");
+    if(!(in>>magic>>version)||magic!="CRATE_DICE_KIT"||(version!=1&&version!=2&&version!=3&&version!=4&&version!=5&&version!=6)||!(in>>std::quoted(k.name)))throw std::runtime_error("Unsupported kit format");
     for(auto&p:k.pads) {
         int role=0,lock=0;std::string sample,source;
         if(!(in>>role>>std::quoted(sample)>>lock>>p.level>>p.tune>>p.decay>>p.choke>>std::quoted(source))||lock<0||lock>1)throw std::runtime_error("Invalid kit data");
@@ -139,6 +140,7 @@ inline Kit decodeKit(std::istream& in,const fs::path& base={}) {
     if(version>=3){std::string key;if(!(in>>key)||key!="REPEAT")throw std::runtime_error("Missing pad repeat settings");for(auto&p:k.pads){int enabled;if(!(in>>enabled>>p.repeatRate>>p.repeatSwing>>p.repeatAccent>>p.repeatHumanize)||enabled<0||enabled>1)throw std::runtime_error("Invalid repeat settings");p.repeat=enabled!=0;}}
     if(version>=4){std::string key;if(!(in>>key)||key!="FX")throw std::runtime_error("Missing pad FX");for(auto&p:k.pads){int n;if(!(in>>p.pan>>p.filter>>p.send>>n)||n<0||n>1)throw std::runtime_error("Invalid FX");p.normalize=n!=0;}}
     if(version>=5){std::string key;if(!(in>>key)||key!="PAD_DISTORTION")throw std::runtime_error("Missing pad distortion");for(auto&p:k.pads)if(!(in>>p.distortion))throw std::runtime_error("Invalid pad distortion");}
+    if(version>=6){std::string key;if(!(in>>key)||key!="PAD_DISTORTION_TYPE")throw std::runtime_error("Missing pad distortion type");for(auto&p:k.pads)if(!(in>>p.distortionMode))throw std::runtime_error("Invalid pad distortion type");}
     in>>std::ws;if(!in.eof())throw std::runtime_error("Unexpected trailing kit data");validate(k);return k;
 }
 inline Kit loadKit(const fs::path& file) {

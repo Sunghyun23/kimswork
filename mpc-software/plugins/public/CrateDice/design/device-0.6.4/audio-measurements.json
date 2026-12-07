@@ -1,0 +1,36 @@
+{
+  "FOLD": {
+    "rate": 44100,
+    "channels": 2,
+    "bits": 24,
+    "frames": 194040,
+    "sha256": "690c6938d520d552e22d6b2b2acb302fad2c7ed099dd4fc57f9042d0fba55f58",
+    "peak": 0.21146657603580665,
+    "rms": 0.06077935925814148
+  },
+  "SOFT": {
+    "rate": 44100,
+    "channels": 2,
+    "bits": 24,
+    "frames": 194040,
+    "sha256": "1e573a5e717f50fac348876cdbaa6adeab30de4156e0584e474b888dcaced85b",
+    "peak": 0.23126855269295604,
+    "rms": 0.07627484193336546
+  },
+  "HARD": {
+    "rate": 44100,
+    "channels": 2,
+    "bits": 24,
+    "frames": 194040,
+    "sha256": "b4ec035c6e221fe2cf631e29b21af5cb3a452c48e63255d9ca90c590ef7d2015",
+    "peak": 0.23343053262597713,
+    "rms": 0.10089873949333437
+  },
+  "differences": {
+    "FOLD-SOFT": 0.2926204553390092,
+    "FOLD-HARD": 0.2980344650786477,
+    "SOFT-HARD": 0.1356169147034782
+  },
+  "xpm_dependencies": 14,
+  "unchanged_other_samples": 12
+}

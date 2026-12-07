@@ -40,6 +40,6 @@ subprocess.run([str(out/"idle_selection_test")],check=True)
 subprocess.run(["clang++","-std=c++17","-O1","-g","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests/startup_silence_test.cpp"),"-o",str(out/"startup_silence_test")],check=True)
 subprocess.run([str(out/"startup_silence_test")],check=True)
 
-for test in ("fx_test","xpm_fx_test","wav_export_test","step_alignment_test","cursor_test"):
+for test in ("fx_test","distortion_modes_test","xpm_fx_test","wav_export_test","step_alignment_test","cursor_test"):
     subprocess.run(["clang++","-std=c++17","-O2","-Wall","-Wextra","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests"/(test+".cpp")),"-o",str(out/test)],check=True)
     subprocess.run([str(out/test)],check=True)

@@ -14,9 +14,9 @@ export const plugins: Plugin[] = [
   "tagline": "Your folders. A fresh kit.",
   "summary": "Build kits from your WAV folders, shape each drum with FX and edit patterns. Export processed XPM kits, MIDI rhythms or a full-FX WAV.",
   "description": "Turn personal WAV folders into playable16-pad kits and editable drum patterns. Lock favorite sounds, shape individual drums and the master mix, then export the result into MPC.",
-  "developmentVersion": "0.6.3",
-  "image": "crate-dice-main-0.6.3.webp",
-  "imageAlt": "Actual Crate Dice0.6.3 MAIN screen on MPC XL with Level, Tune, Decay and per-pad Distortion",
+  "developmentVersion": "0.6.4",
+  "image": "crate-dice-main-0.6.4.webp",
+  "imageAlt": "Actual Crate Dice0.6.4 MAIN screen on MPC XL with Level, Tune, Decay and per-pad Distortion",
   "intro": "Start with + FOLDER, choose a sample folder and press USE THIS FOLDER. Roll Kit fills unlocked pads within their drum roles. No sample library is bundled; the screenshots show a personal test library.",
   "mapping": [
     [
@@ -96,7 +96,7 @@ export const plugins: Plugin[] = [
     },
     {
       "title": "Push each drum. Shape the master.",
-      "text": "Normalize individual hits, set Pan/Filter/Room Send and drive pad Distortion. Master Compress, Distortion, Dust, Room and Clipper finish the mix."
+      "text": "Normalize individual hits, set Pan/Filter/Room Send and drive pad Distortion. Choose SOFT/HARD/FOLD independently for each drum and the master. Master Compress, Distortion, Dust, Room and Clipper finish the mix."
     },
     {
       "title": "Build a rhythm, then shape it.",
@@ -112,6 +112,10 @@ export const plugins: Plugin[] = [
     }
   ],
   "changes": [
+    {
+      "title": "0.6.4 · Three ways to break a drum.",
+      "text": "Choose SOFT, HARD or FOLD separately for every pad and the master. Existing Q-Link amounts stay in place; type switches are smoothed. Named kits save pad types, XPM prints them, and WAV includes master processing. Older kits load with SOFT."
+    },
     {
       "title": "0.6.3 · Pad FX, master FX and audio export.",
       "text": "A4 adds per-pad Distortion. XPM includes printed Filter/Distortion, while WAV renders the complete mix and its tail. Step display and erasure now follow logical cells even with humanized timing; PATTERN export dialogs no longer draw behind MAIN."
@@ -136,9 +140,14 @@ export const plugins: Plugin[] = [
   "manual": "plugins/crate-dice/manual/",
   "screenshots": [
     {
-      "image": "crate-dice-main-0.6.3.webp",
-      "alt": "Actual Crate Dice0.6.3 MAIN screen with per-pad distortion on MPC XL",
-      "caption": "Actual MPC XL0.6.3 MAIN. A=Level/Tune/Decay/Pad Dist. The personal test samples are not bundled."
+      "image": "crate-dice-main-0.6.4.webp",
+      "alt": "Actual Crate Dice0.6.4 MAIN screen with per-pad distortion on MPC XL",
+      "caption": "Actual MPC XL0.6.4 MAIN. Independent pad SOFT/HARD/FOLD above A=Level/Tune/Decay/Pad Dist. The personal test samples are not bundled."
+    },
+    {
+      "image": "crate-dice-master-0.6.4.webp",
+      "alt": "Actual Crate Dice0.6.4 master distortion type controls on MPC XL",
+      "caption": "Actual MPC XL0.6.4 C MASTER FX. Master type is independent of the selected drum; C2 controls its amount."
     },
     {
       "image": "crate-dice-pattern-0.6.1.webp",
@@ -147,9 +156,9 @@ export const plugins: Plugin[] = [
     }
   ],
   "release": {
-    "version": "0.6.3",
-    "tag": "crate-dice/v0.6.3",
-    "asset": "crate-dice-0.6.3-mpc.zip",
+    "version": "0.6.4",
+    "tag": "crate-dice/v0.6.4",
+    "asset": "crate-dice-0.6.4-mpc.zip",
     "preview": true
   }
 },
