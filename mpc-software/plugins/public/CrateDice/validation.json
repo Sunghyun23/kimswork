@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "version": "0.6.1",
-  "status": "local candidate built, native-tested and installed on NVMe; remote UI input blocked, not loaded/accepted on hardware",
+  "status": "local0.6.1 candidate installed and actual MPC XL remote-touch workflows checked; public0.5.8 unchanged",
   "public_release": "0.5.8 unchanged",
   "identity": {
     "vendor": "kim",
@@ -19,7 +19,8 @@
     "FX defaults bypass; reverb epoch-stamp reset avoids bulk realtime clear; silent pads and zeroRoom skip DSP",
     "Generated hits retain logical bar/cell before swing/humanize; display and override erasure use that address instead of performed-time flooring",
     "Ratchet sub-index retains primary-hit velocity/nudge across wrap; chance remains shared within the cell",
-    "Audio publishes one packed bar+step cursor from the last rendered sample; worker derives visible step for the selected bar, avoiding cross-bar gate/cursor races"
+    "Audio publishes one packed bar+step cursor from the last rendered sample; worker derives visible step for the selected bar, avoiding cross-bar gate/cursor races",
+    "Actual device-only modal regression fixed: never mount the full MAIN root under PATTERN; use explicit view-indexed modal instances"
   ],
   "tests": {
     "core": 52,
@@ -75,8 +76,33 @@
     "personal_content_preserved": 69,
     "sd_access": "none",
     "app_restart": "none",
-    "remote_acceptance": "PENDING: remote input remained blocked in previous0.6.0 task; native alignment/cursor regressions pass. No0.6.1 instance/UI/hardware timing acceptance claimed.",
-    "images": "build/qa/main-bank-1/2/3.png are OFFLINE runtime compositions, not MPC captures"
+    "remote_acceptance": "PASS: fullscreen restores native/MPC clicks; new QA Plugin001 track created while existing Drum001 preserved. No app restart. MAIN/PATTERN, all four main control banks, per-pad Normalize, master Distortion/Room/Clipper, Preview/stop and export menus operated.",
+    "images": "Actual1280x800 screenshots saved through Remote Screen File->Save Screenshot; offline build/qa compositions remain explicitly offline.",
+    "step_acceptance": "Actual Snare Sparse/Humanize100 retained steps5/13. Selecting step5 showed negative10ms nudge in step5; second tap erased only5 while13 remained; laneDice restored phrase.",
+    "modal_fix": "Found MAIN root covering PATTERN. Replaced nestedCDRoot/NonZero with explicit IndexedEnabling view1..9 modal instances; reloaded onlyQA plugin; PATTERN, Export menu, XPM form and return verified.",
+    "wav_export": {
+      "sample_rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "frames": 282240,
+      "duration_seconds": 6.4,
+      "peak": 0.22413039207458496,
+      "rms": 0.0264137008687392,
+      "tail_rms_after_cycle": 0.0062979257988128225,
+      "settings": "actual Normalize ON kick, Distortion33%, Room33%; one100BPM bar +4s tail",
+      "sha256": "fcbcc2e9c0778e4596fac01d8654e57505febc5465a20cafd6b55399f41d191e"
+    },
+    "xpm_export": {
+      "dependencies": 14,
+      "all_wavs_resolved": true,
+      "note": "Created through PATTERN->EXPORT->XPM form; no masterFX embedding claim"
+    },
+    "qa_export_files_added": 16,
+    "screenshots": [
+      "design/device-0.6.1/main-fx-wav.png",
+      "design/device-0.6.1/pattern-humanize.png"
+    ],
+    "remaining_limits": "No physical Q-Link rotation, hardware pad Repeat, hardware latency measurement or worst-case MPC CPU acceptance. XPM package dependencies verified, not a new native MPC import/performance test."
   },
   "binary_sha256": {
     "native/crate-dice.dylib": "c30de131f043759ce41c36cf1d7750490450650244c811d36c61ec1b68ed6b99",

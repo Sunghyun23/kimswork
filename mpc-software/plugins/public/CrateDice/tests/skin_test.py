@@ -73,3 +73,10 @@ for page_name in ('CDMain','CDPattern'):
   assert list(map(int,e['bounds']['bounds'].split()))[2:]==[40,40]
   assert len(e['bounds'].get('additionalInvalidatingHandles',[]))==(2 if page_name=='CDPattern' else 1)
 print('32 individual Dice commands, disabled hit surfaces and page/lock visibility passed')
+
+assert not any(e['componentData']['type']=='CDRoot' for e in sequence), 'Never reuse the full MAIN root as a conditional PATTERN overlay'
+for view in range(1,10):
+ modal='CDExportMenu' if view==9 else ('CDSide'+str(view) if view in (3,7,8) else ('CDForm'+str(view) if view in (5,6) else 'CDList'+str(view)))
+ entries=[e for e in sequence if e['componentData']['type']==modal]
+ assert len(entries)==1 and entries[0]['bounds']['additionalInvalidatingHandles']==[f'IndexedEnabling/{view}/10/Parameter 69']
+print('PATTERN overlays use nine explicit view conditions; no nested MAIN root')

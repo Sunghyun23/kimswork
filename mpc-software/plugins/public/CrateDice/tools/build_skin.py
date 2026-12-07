@@ -339,7 +339,9 @@ patternUI.append(label('','20 548 1240 24',17,H('Status'),left=True))
 for title,key,b,kind in [('PREVIEW','Pattern Preview','20 579 166 44','dark'),('FOLLOW HOST','Follow Host','198 579 194 44','dark'),('COPY','Copy Bar','404 579 100 44','dark'),('PASTE','Paste Bar','512 579 100 44','dark'),('CLEAR BAR','Clear Bar','624 579 120 44','dark'),('EXPORT','Export Menu','756 579 204 44','dark'),('ROLL PATTERN','Roll Pattern','972 579 286 44','amber')]:
  if key in ('Pattern Preview','Follow Host'):patternUI.append(radio(title,1,1,key,b))
  else:patternUI.append(button(title,key,b,kind))
-patternUI.append(conditional(inst('CDRoot','0 0 1280 628'),'NonZero/'+H('View')))
+for view in range(1,10):
+ modal='CDExportMenu' if view==9 else ('CDSide'+str(view) if view in (3,7,8) else ('CDForm'+str(view) if view in (5,6) else 'CDList'+str(view)))
+ patternUI.append(conditional(inst(modal,'0 0 1280 628'),'IndexedEnabling/'+str(view)+'/10/'+H('View')))
 define('CDPattern',patternUI)
 patternTab=O(('version',3),('tabName','PATTERN'),('fnKeyIndex',1),('fnKeySubIndex',0),('qlinkBoundsData',['20 465 1240 80']*4),('componentName','CDPattern'),('initialSize','0 0 1280 628'),('scale',1.0))
 for key in ['Kick Rule','Snare Rule','Hat Rule','Perc Rule','Pattern Rule Q 1']:replacements.append(O(('key',H(key)),('value',['Off','Sparse','Groove','Busy'])))
