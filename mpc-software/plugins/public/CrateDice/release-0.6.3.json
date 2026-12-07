@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-07",
+  "version": "0.6.3",
+  "status": "published public preview",
+  "source_commit": "2718098adbeeb51078c497de4c9d919a4fdb7721",
+  "tag": "crate-dice/v0.6.3",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.3",
+  "asset": "crate-dice-0.6.3-mpc.zip",
+  "asset_sha256": "b11ba6f47227246ca6b8660425b7680398f4b34045e819771474fa954f7e5eca",
+  "anonymous_download_matches": true,
+  "package": {
+    "entries": 469,
+    "runtime_files": 467,
+    "bundled_audio": 0,
+    "private_content": false
+  },
+  "pages": {
+    "run_id": 47732145683,
+    "url": "https://github.com/Sunghyun23/kimswork/actions/runs/47732145683",
+    "result": "success",
+    "local_links_checked": 532,
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 11403,
+        "matches_local_build": true,
+        "sha256": "4473e878df41d0640b1eaeafd2432d0029efb6a3b593d2852cf2974f0d44f728"
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 20229,
+        "matches_local_build": true,
+        "sha256": "70655b40c4d4d351f1b4ca6bde8a00e5db0fd76512fcf8bc538b7279cc8c3a3d"
+      },
+      {
+        "path": "software/",
+        "bytes": 7233,
+        "matches_local_build": true,
+        "sha256": "6194c39d093def5ee186972293a3a737dbabb4b3aaf6211f6975c0c78cace567"
+      },
+      {
+        "path": "software/instruments/",
+        "bytes": 5155,
+        "matches_local_build": true,
+        "sha256": "2816c4e4ca2abe730622cfb981c58309729d15da60a5338c9bace29ef637c5b0"
+      },
+      {
+        "path": "images/crate-dice-main-0.6.3.webp",
+        "bytes": 105598,
+        "matches_local_build": true,
+        "sha256": "5f9496f5c73c7e705857503a2ad2d853a981f5e2c7e244826ede277a4f1b31e9"
+      },
+      {
+        "path": "images/crate-dice-pattern-0.6.1.webp",
+        "bytes": 71316,
+        "matches_local_build": true,
+        "sha256": "417cdb1074c6a63ca83230413ff484af10c6447ca0b8bb5f6a674554ad716c74"
+      }
+    ]
+  },
+  "validation": "validation-0.6.3.json",
+  "device": "NVMe0.6.3 installed/reloaded and processedXPM export checked; SD untouched"
+}

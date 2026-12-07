@@ -1,7 +1,7 @@
 {
   "date": "2026-12-07",
   "version": "0.6.3",
-  "status": "0.6.3 public preview, final package and site checks passed; publishing authorized",
+  "status": "0.6.3 public preview published; GitHub asset hash and live Pages verified",
   "public_version": "0.5.8 unchanged",
   "changes": [
     "XPM prints per-pad Decay/Normalize/Filter/Distortion",
@@ -58,5 +58,12 @@
   "site": {
     "local_build": "PASS",
     "links_checked": 532
+  },
+  "publication": {
+    "release": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.3",
+    "source_commit": "2718098adbeeb51078c497de4c9d919a4fdb7721",
+    "anonymous_download_matches": true,
+    "pages_run": 47732145683,
+    "live_checks": 6
   }
 }
