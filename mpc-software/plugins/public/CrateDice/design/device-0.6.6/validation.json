@@ -1,6 +1,6 @@
 {
   "version": "0.6.6",
-  "status": "validated release candidate",
+  "status": "published public preview",
   "changes": [
     "pending generation controls, apply with Roll",
     "worker-only immutable playback snapshots",

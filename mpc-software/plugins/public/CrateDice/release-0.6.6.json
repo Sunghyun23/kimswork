@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-07",
+  "version": "0.6.6",
+  "status": "published public preview",
+  "source_commit": "8eead267a5e45561db594106769033fcacdad39a",
+  "tag": "crate-dice/v0.6.6",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.6",
+  "asset": "crate-dice-0.6.6-mpc.zip",
+  "asset_sha256": "92c9415ae27be88522db998362ab8dfead5ca5747e83c87b311c910548dda0ad",
+  "anonymous_downloads_match": true,
+  "packages": {
+    "crate-dice-0.6.6-mpc.zip": {
+      "sha256": "92c9415ae27be88522db998362ab8dfead5ca5747e83c87b311c910548dda0ad",
+      "bytes": 3512070,
+      "entries": 509
+    },
+    "crate-dice-0.6.6-mpc-armv7.zip": {
+      "sha256": "6df4700b0e690521ddeb0dfa06b271286cfbda49a647621912f2eadd5ebd50ab",
+      "bytes": 3184081,
+      "entries": 515
+    },
+    "crate-dice-0.6.6-mpc-aarch64.zip": {
+      "sha256": "cf8225ae4220737ab9177008dd6a9cf386fc2b3ce288e8fcfa096605ac9a9b33",
+      "bytes": 3223244,
+      "entries": 515
+    }
+  },
+  "pages": {
+    "run_id": 47822348063,
+    "result": "success",
+    "local_links_checked": 538,
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 14037,
+        "sha256": "6502b29cfffa12ed86f88a3ba8587d6d555975d74a115737b84f25a9087671aa",
+        "matches_local_build": true
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 22755,
+        "sha256": "5cbf4a441aa82402b919b1f538edce76a53b37dd1623d0ee9df7c192bd8d92d7",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/",
+        "bytes": 7233,
+        "sha256": "6f2b26e18c2027ab1b51a9bb80f86cc92c10b8da3d6cf11fbdd15cbb55a3fcea",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-main-0.6.6.webp",
+        "bytes": 108824,
+        "sha256": "2b3db13c5fdc2818c845db99ce7bf598a9d4e3b2eea08846d81d15d97bb604bf",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-pattern-0.6.6.webp",
+        "bytes": 77864,
+        "sha256": "371d96f3f468436d925ea21125816213f675ebfef1c229d886a9e984b16a600e",
+        "matches_local_build": true
+      }
+    ]
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 638,
+    "content_files_preserved": 135,
+    "checks": [
+      "1/2/3/4 choices do not open a browser",
+      "3-bar cycle applies after Roll",
+      "Preview preserves C bank",
+      "Density85 to0 keeps old hat steps until lane Dice",
+      "lane Dice removes zero-density hat only; kick/snare unchanged",
+      "whole Roll generates and displays three-bar cycle",
+      "actual1280x800 MAIN/PATTERN screenshots"
+    ]
+  },
+  "verification_limits": {
+    "physical_qlink": false,
+    "worst_case_hardware_cpu": false,
+    "native_project_recall": false,
+    "original_fault_trace_available": false
+  },
+  "open_mpc": {
+    "pr_1435": {
+      "mergeCommit": {
+        "oid": "df161f830ff7d9e12052d26e245867764d12db48"
+      },
+      "mergedAt": "2026-12-07T11:09:27Z",
+      "state": "MERGED",
+      "url": "https://github.com/open-mpc/mpc-vst-plugins/pull/1435"
+    },
+    "existing_catalog_portable_release_check": "pass;0 problems",
+    "new_registry_pr_needed": false
+  },
+  "private_content_published": false,
+  "sd_accessed": false
+}

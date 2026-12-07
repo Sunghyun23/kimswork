@@ -96,5 +96,15 @@
     "author": "kim is chosen brand; Sunghyun23 is the same author account, explained in PR",
     "license": "Content/Licenses/CrateDice-MIT.txt byte-matches project LICENSE in both CPU archives; explained nested-name heuristic in PR"
   },
-  "device_changed": false
+  "device_changed": false,
+  "state": "MERGED",
+  "merge": {
+    "mergeCommit": {
+      "oid": "df161f830ff7d9e12052d26e245867764d12db48"
+    },
+    "mergedAt": "2026-12-07T11:09:27Z",
+    "state": "MERGED",
+    "url": "https://github.com/open-mpc/mpc-vst-plugins/pull/1435"
+  },
+  "followup_release": "crate-dice/v0.6.6"
 }

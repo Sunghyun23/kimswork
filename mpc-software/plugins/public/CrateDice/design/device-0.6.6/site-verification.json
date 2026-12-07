@@ -1,0 +1,36 @@
+{
+  "pages_run": 47822348063,
+  "local_references": 538,
+  "live": [
+    {
+      "path": "plugins/crate-dice/",
+      "bytes": 14037,
+      "sha256": "6502b29cfffa12ed86f88a3ba8587d6d555975d74a115737b84f25a9087671aa",
+      "matches_local_build": true
+    },
+    {
+      "path": "plugins/crate-dice/manual/",
+      "bytes": 22755,
+      "sha256": "5cbf4a441aa82402b919b1f538edce76a53b37dd1623d0ee9df7c192bd8d92d7",
+      "matches_local_build": true
+    },
+    {
+      "path": "software/",
+      "bytes": 7233,
+      "sha256": "6f2b26e18c2027ab1b51a9bb80f86cc92c10b8da3d6cf11fbdd15cbb55a3fcea",
+      "matches_local_build": true
+    },
+    {
+      "path": "images/crate-dice-main-0.6.6.webp",
+      "bytes": 108824,
+      "sha256": "2b3db13c5fdc2818c845db99ce7bf598a9d4e3b2eea08846d81d15d97bb604bf",
+      "matches_local_build": true
+    },
+    {
+      "path": "images/crate-dice-pattern-0.6.6.webp",
+      "bytes": 77864,
+      "sha256": "371d96f3f468436d925ea21125816213f675ebfef1c229d886a9e984b16a600e",
+      "matches_local_build": true
+    }
+  ]
+}
