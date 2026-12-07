@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-07",
+  "version": "0.6.4",
+  "status": "published public preview",
+  "source_commit": "24ead4eb6df34bd26bebeb1c8125291e56507366",
+  "tag": "crate-dice/v0.6.4",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.6.4",
+  "asset": "crate-dice-0.6.4-mpc.zip",
+  "asset_sha256": "e7af6cf1ea269d912c873ddf354e322fd7477b886bd2f6654bc803dccb9d3fd8",
+  "anonymous_download_matches": true,
+  "package": {
+    "entries": 482,
+    "runtime_files": 480,
+    "bundled_audio": 0,
+    "private_content": false
+  },
+  "pages": {
+    "run_id": 47746195056,
+    "url": "https://github.com/Sunghyun23/kimswork/actions/runs/47746195056",
+    "result": "success",
+    "local_links_checked": 534,
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 12174,
+        "matches_local_build": true,
+        "sha256": "de1d9a2e52641eb8d159e7fea9ea7b9e6388a624d33295a2cd52e9fe3e6d9c31"
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 21366,
+        "matches_local_build": true,
+        "sha256": "8c98c0c5c037b7580b1100c01450e443234731f2baf38dbd41565dea6da3266e"
+      },
+      {
+        "path": "software/",
+        "bytes": 7233,
+        "matches_local_build": true,
+        "sha256": "adda0b0cf3380e29b26e145112f111021539ee1e0d0dd94e48bef17ac8177fa4"
+      },
+      {
+        "path": "software/instruments/",
+        "bytes": 5155,
+        "matches_local_build": true,
+        "sha256": "ef3fabae8fe08f9775409d2fba92d03401ab8797551a9502e66b623fd0231597"
+      },
+      {
+        "path": "images/crate-dice-main-0.6.4.webp",
+        "bytes": 107738,
+        "matches_local_build": true,
+        "sha256": "3c552927ffadeb60c440ed4580aaf63cd4015b96d5a544b31107b3ed76b8d770"
+      },
+      {
+        "path": "images/crate-dice-master-0.6.4.webp",
+        "bytes": 107274,
+        "matches_local_build": true,
+        "sha256": "8712b72e2dae30fabdee4a4ca49d0c55b99ad54ed3aacd35799454a4c06fbd9d"
+      },
+      {
+        "path": "images/crate-dice-pattern-0.6.1.webp",
+        "bytes": 71316,
+        "matches_local_build": true,
+        "sha256": "417cdb1074c6a63ca83230413ff484af10c6447ca0b8bb5f6a674554ad716c74"
+      }
+    ]
+  },
+  "validation": "validation-0.6.4.json",
+  "device": "NVMe0.6.4 installed and independently SHA-verified before publication; SD untouched"
+}

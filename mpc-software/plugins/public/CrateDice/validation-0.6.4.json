@@ -1,6 +1,6 @@
 {
   "version": "0.6.4",
-  "status": "release candidate approved for public preview publication",
+  "status": "published public preview; NVMe installed and verified",
   "date": "2026-12-07",
   "identity": {
     "vendor": "kim",
