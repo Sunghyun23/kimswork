@@ -78,3 +78,13 @@ Project code: MIT (`LICENSE`). Build-time Space Grotesk: SIL OFL 1.1 (`design/ty
 ### New in 0.6.6
 
 Pattern-generation knobs now prepare settings. Press **ROLL PATTERN** to apply them, or use an individual lane die for that lane. Playback and exported MIDI/WAV keep the applied pattern until then. Manual step editing still takes effect immediately. Row-local **1 / 2 / 3 / 4** length buttons replace the native menu. Mixed three- and four-bar lanes meet every twelve bars; View Bar arrows expose later bars. Applied patterns and pending settings are both preserved in MPC project state. Pattern construction now runs only on the worker, outside audio processing. Hardware acceptance is recorded separately in design/device-0.6.6.
+
+### Local 0.7.0 global BREAK lane candidate
+
+**PATTERN → BREAK** selects one global mute row outside the sixteen drum lanes. Light a step to silence all drums during that sixteenth-note cell; tap again to remove it. Adjacent steps create a longer gap. The clock keeps running and existing room tails survive.
+
+The row has its own1/2/3/4-bar phrase, Enabled switch, Dice and lock. Its Dice regenerates only BREAK, preserving all drum seeds and samples. Global Roll Pattern also rerolls an enabled unlocked BREAK row; locking keeps its steps and applied phrase length. An empty or disabled row leaves the original cycle unchanged. Different phrase lengths meet at a common cycle up to twelve bars.
+
+Choose Phrase Length, Gap Size, Max Gaps and Placement using touch buttons, then the row Dice applies/generates them. Randomization protects first beats and uses at most one gap per bar. Manual cells and contextual COPY/PASTE/CLEAR BAR edit BREAK immediately. Existing drum Q-Links remain unchanged on drum pages; their editing controls are inactive while the dedicated touch BREAK row is selected.
+
+MIDI export omits the muted attacks; WAV includes the same pad fades and room/master tails. Sound-kit/XPM export remains unchanged. No separate BREAK tab or performance-hold button is included. The five rejected automatic-settings/hold controls are retained inactive; Active/Seed are reused for compatibility; new IDs append. Actual hardware evidence belongs in design/device-0.7.0; public0.6.6 remains the released version.

@@ -1,0 +1,63 @@
+{
+  "seconds": 43.900226757369616,
+  "zero_gaps_over_150ms": [
+    {
+      "start": 2.09039,
+      "duration": 0.298
+    },
+    {
+      "start": 4.49039,
+      "duration": 0.298
+    },
+    {
+      "start": 6.89039,
+      "duration": 0.29803
+    },
+    {
+      "start": 9.29039,
+      "duration": 0.29803
+    },
+    {
+      "start": 11.69039,
+      "duration": 0.29803
+    },
+    {
+      "start": 14.09039,
+      "duration": 0.29803
+    },
+    {
+      "start": 16.49039,
+      "duration": 0.29803
+    },
+    {
+      "start": 18.89039,
+      "duration": 0.29803
+    },
+    {
+      "start": 21.29039,
+      "duration": 0.29803
+    },
+    {
+      "start": 23.69039,
+      "duration": 0.298
+    },
+    {
+      "start": 26.09039,
+      "duration": 0.298
+    }
+  ],
+  "gap_spacing": [
+    2.4,
+    2.4,
+    2.4,
+    2.4,
+    2.4,
+    2.4,
+    2.4,
+    2.4,
+    2.4,
+    2.4
+  ],
+  "scope": "actual MPC remote audio; prototype final global-lane behavior; native recording kept private",
+  "note": "last two step cells at100BPM; lane later disabled and original groove returns"
+}

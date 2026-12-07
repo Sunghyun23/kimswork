@@ -56,7 +56,7 @@ for page in range(4):
 print("16 lane-title selection surfaces target Selected Pad without step commands")
 
 dice={name:value for name,value in defs.items() if name.startswith('CDDice')}
-assert len(dice)==64
+assert len(dice)==66
 commands=[]
 for name,value in dice.items():
  assert value['componentsData'][-1]['componentData']['type']=='Slider'
@@ -71,7 +71,7 @@ for page_name in ('CDMain','CDPattern'):
  assert len(entries)==32
  for e in entries:
   assert list(map(int,e['bounds']['bounds'].split()))[2:]==[40,40]
-  assert len(e['bounds'].get('additionalInvalidatingHandles',[]))==(2 if page_name=='CDPattern' else 1)
+  assert len(e['bounds'].get('additionalInvalidatingHandles',[]))==(3 if page_name=='CDPattern' else 1)
 print('32 individual Dice commands, disabled hit surfaces and page/lock visibility passed')
 
 assert not any(e['componentData']['type']=='CDRoot' for e in sequence), 'Never reuse the full MAIN root as a conditional PATTERN overlay'
@@ -97,3 +97,9 @@ for value in patternKnobs:
  assert hit['bounds']['showWhenDataModelInvalid']=='Hide'
  assert len(hit['bounds']['additionalInvalidatingHandles'])==1
 print('16 pattern touch knobs gate their own hit surface and never select a hidden Q-Link bank')
+
+assert 'CDBreak' not in defs and 'CDBreakHold' not in defs
+assert defs['CDBreakLane']['hideQLinkBounds'] is True
+assert len([name for name in defs if name.startswith('CDBreakStep')])==16
+assert len([name for name in defs if name.startswith('CDRhythmPage')])==5
+print('Global BREAK lane outside16drums; touch steps, independent Dice/lock; no separate tab')

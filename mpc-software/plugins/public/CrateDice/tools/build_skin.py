@@ -299,7 +299,12 @@ for group in range(3):
  if group<2:
   entry=conditional(radio('>',group*4+4,12,'View Bar','1060 6 56 40'),'RangedEnabling/'+str(group*4+5)+'/1023/1024/'+H('Cycle Length'))
   patternUI.append(conditional(entry,gate))
-for i in range(4):patternUI.append(radio('PADS '+str(i*4+1)+' - '+str(i*4+4),i,4,'Pad Page',f'{20+i*312} 57 304 44'))
+for i in range(5):
+ name='CDRhythmPage'+str(i);key='Rhythm Page '+str(i);local='Local/2/rhythmPage'+str(i);text='BREAK' if i==4 else 'PADS '+str(i*4+1)+' - '+str(i*4+4)
+ surface=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','ResetOnGestureEnd/'+local))
+ define(name,[g.entry('selected page','Button',g.button_data(plate(240,44,'selected'),plate(240,44),1,1),'0 0 240 44','No','Show','Always',remap=[('Data',H('Rhythm Page Lit '+str(i)))]),heading(text,'0 0 240 44',21),g.entry('page touch','Slider',surface,'0 0 240 44','No','Show','Always')],[g.action('Mouse Down','Toggle Switch',H(key),'')]);patternUI.append(inst(name,f'{20+i*250} 57 240 44'))
+regularStart=len(patternUI)
+
 for i in range(16):patternUI.append(heading(str(i+1),f'{324+i*58} 105 54 25',17))
 # Velocity height is data-driven, not a decorative equalizer glyph.
 strip=Image.new('RGBA',(54,54*128))
@@ -346,6 +351,28 @@ for bank,(titles,keys) in enumerate(banks):
   define('CDLaneAnchor',anchor,hide=True)
   children=[conditional(inst('CDLaneAux','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Auxiliary Lane')),conditional(inst('CDLaneAnchor','0 0 1280 628'),'IndexedEnabling/0/2/'+H('Auxiliary Lane'))]+lengthControls
  define('CDStepBank'+str(bank),children);patternUI.append(conditional(inst('CDStepBank'+str(bank),'0 0 1280 628'),'IndexedEnabling/'+str(bank)+'/4/'+H('Edit Bank')))
+for index in range(regularStart,len(patternUI)):patternUI[index]=conditional(patternUI[index],'IndexedEnabling/0/2/'+H('Break Editor'))
+breakRow=[heading('BREAK','24 132 178 24',20),radio('ENABLED',1,1,'Break Lane On','24 162 174 42'),g.entry('break lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),'210 141 48 48','No','Show','Always',remap=[('Data',H('Break Lane Lock'))])]
+breakRow.extend(diceButton('Roll Break','Break Lane Lock','264 145 40 40'))
+for step in range(16):
+ x=324+step*58;breakRow.append(heading(str(step+1),f'{x} 105 54 25',17))
+ name='CDBreakStep'+str(step);pressed='Local/2/breakStep'+str(step)
+ surface=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','ResetOnGestureEnd/'+pressed))
+ define(name,[g.entry('mute step','Button',g.button_data(plate(54,54,'amber'),plate(54,54),1,1),'0 0 54 54','No','Show','Always',remap=[('Data',H('Break Cell '+str(step)))]),g.entry('step touch','Slider',surface,'0 0 54 54','No','Show','Always')],[g.action('Mouse Down','Toggle Switch',H('Break Tap '+str(step)),'')]);breakRow.append(inst(name,f'{x} 138 54 54'))
+ breakRow.append(conditional(panel(f'{x} 198 54 4','amber'),'IndexedEnabling/'+str(step+1)+'/17/'+H('Pattern Step')))
+breakRow.extend([label('','20 225 1240 36',21,H('Break Context'),left=True),heading('LIT STEPS SILENCE ALL DRUMS. TOUCH TO ADD OR REMOVE.','20 267 1240 36',22),heading('PHRASE LENGTH','20 322 1240 28',20)])
+for column,index in enumerate([0,1,3,2]):breakRow.append(radio(str([1,2,4,3][index])+' BAR',index,4,'Break Phrase',f'{20+column*150} 358 142 44'))
+for column,(title,key) in enumerate([('GAP SIZE / STEPS','Break Gap Steps'),('MAX GAPS / ONE PER BAR','Break Gaps'),('PLACEMENT','Break Placement')]):
+ x=20+column*416;breakRow.append(heading(title,f'{x} 430 400 28',20))
+ if column<2:
+  for choice in range(4):breakRow.append(radio(str(choice+1),choice,4,key,f'{x+choice*98} 468 90 44'))
+ else:
+  for choice,title in enumerate(['PHRASE END','RANDOM']):breakRow.append(radio(title,choice,2,key,f'{x+choice*200} 468 192 44'))
+# Touch sequencer: hide drum Q-Link guides; the engine guards their hidden edits.
+define('CDBreakLane',breakRow,hide=True)
+patternUI.append(conditional(inst('CDBreakLane','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Break Editor')))
+replacements.append(O(('key',H('Break Gap Steps')),('value',['1','2','3','4'])))
+replacements.append(O(('key',H('Break Gaps')),('value',['1','2','3','4'])))
 patternUI.append(label('','20 548 1240 24',17,H('Status'),left=True))
 for title,key,b,kind in [('PREVIEW','Pattern Preview','20 579 166 44','dark'),('FOLLOW HOST','Follow Host','198 579 194 44','dark'),('COPY','Copy Bar','404 579 100 44','dark'),('PASTE','Paste Bar','512 579 100 44','dark'),('CLEAR BAR','Clear Bar','624 579 120 44','dark'),('EXPORT','Export Menu','756 579 204 44','dark'),('ROLL PATTERN','Roll Pattern','972 579 286 44','amber')]:
  if key in ('Pattern Preview','Follow Host'):patternUI.append(radio(title,1,1,key,b))
