@@ -1,0 +1,1 @@
+OK: crate-dice 0.6.5 (0 warnings)

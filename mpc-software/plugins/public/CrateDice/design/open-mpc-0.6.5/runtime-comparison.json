@@ -1,0 +1,16 @@
+{
+  "crate-dice-0.6.5-mpc-aarch64.zip": {
+    "retained_runtime_bytes_match": 478,
+    "user_data": [
+      "Content"
+    ],
+    "no_bundled_audio": true
+  },
+  "crate-dice-0.6.5-mpc-armv7.zip": {
+    "retained_runtime_bytes_match": 478,
+    "user_data": [
+      "Content"
+    ],
+    "no_bundled_audio": true
+  }
+}

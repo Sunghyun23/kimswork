@@ -35,3 +35,7 @@ Use the same SDK conversion/checks with id/stem crate-press and `crate-press-*-m
 PR1035review:1.6.1catalog artifacts omitted persistent expansion ownership. Release1.6.2supersedes them without rewriting old ZIPs. Use public-only real MPC captures showing128WAV/95MIDI; root README now describes project-level MIT. New Linux fixture executes the actual standard installers against temporary paths only; it is not a device test.
 
 1.6.2review response: https://github.com/open-mpc/mpc-vst-plugins/pull/1035#issuecomment-7011180549 . Actual public-core screenshot and245-character summary include scoped MPC XL UI testing while retaining Pack Builder. Root README documents MIT scope. Formal reviewer-assignment API returned404; re-review was requested through the PR reply, not falsely recorded as assigned. Original owner SD167files restored with full SHA256 match; NVMe untouched.
+
+## Crate Dice0.6.5
+
+Owner authorizes first listing with the hard-104.m4a demo (not Redline). Use crate-dice.json and explicit crate-dice-*-mpc-armv7.zip assets. `CrateDice/tools/package_open_mpc.py --catalog-tools /path/to/open-mpc/tools` always passes `--user-data Content`, preserving Kits, Exports, Sources.txt and personal dependencies. No sample payload is bundled. The linked demo is an earlier offline HARD-shaping study, not exact current-version or hardware audio. Generic audio is linked from the homepage/README and PR, not an unsupported registry field. See crate-dice-submission-body.md and CrateDice/design/open-mpc-0.6.5.

@@ -21,6 +21,10 @@ Loop-tagged WAVs stay out of Roll Kit, individual Dice, MATCH ROLE and sample st
 
 Independent **SOFT / HARD / FOLD** types for every drum and the master. Use MAIN **A SOUND** for the selected drum and **C MASTER FX** for the mix; amounts remain A4/C2. Touch the type buttons above the knobs. SOFT retains the previous sound; HARD clips aggressively; FOLD folds the waveform. New v6 kits save pad types and older kits default to SOFT. Master type belongs to host/project state. XPM prints the pad type; WAV includes pad and master types.
 
+## Listen
+
+[104 BPM HARD distortion study](https://kimswork.app/plugins/crate-dice/#listen) · [Download hard-104.m4a](https://github.com/Sunghyun23/kimswork/releases/download/crate-dice/v0.6.5/hard-104.m4a). This earlier computer-rendered sound-design audition predates the current production shaper; it is not hardware audio or an exact0.6.5preset demonstration. Personal samples are not bundled.
+
 ## Install and upgrade
 
 Requires MPC OS **3.10.1 or later** and Preferences → Enhancements (Beta) → **Enable Enhancements** and **External Plugin Support**. Extract the ZIP and copy `kim - VST - Crate Dice` into a drive’s `VST2 Plugins` folder. Keep the folder name unchanged. Restart the MPC app, or unload and reload an existing instance, and choose **kim → Crate Dice** on a Plugin track.
