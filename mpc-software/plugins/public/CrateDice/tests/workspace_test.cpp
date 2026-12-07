@@ -27,7 +27,7 @@ int main(){auto root=crate::fs::temp_directory_path()/("crate-workspace-"+std::t
  p.set(crate::IncludeSamples,1);press(crate::SaveNow);wait([&]{return crate::fs::exists(root/"Plugin/Content/Kits/AA/Kit.cdkit");},"portable save");check(p.getInt(crate::View)==0,"save returns main");
  press(crate::SaveOpen);press(crate::SaveNow);check(p.getInt(crate::View)==5,"overwrite requires second save");press(crate::SaveNow);wait([&]{return p.getInt(crate::View)==0;},"portable overwrite");check(crate::fs::exists(root/"Plugin/Content/Kits/.History/AA/Kit.cdkit"),"previous portable kit preserved");
  press(crate::ExportOpen);press(crate::ExportNow);wait([&]{return crate::fs::exists(root/"Plugin/Content/Exports/AA/AA.xpm");},"XPM export");check(true,"XPM file exists");
- dsp::WavData wav;auto expected=crate::sampleIdentity(crate::boundedWav(locked.pads[0].sample),locked.pads[0],0)+".wav";check(dsp::loadWav((root/"Plugin/Content/Exports/AA"/expected).string(),wav),"export WAV parses");check(wav.numFrames()==1024,"export length");
+ std::vector<uint8_t> exportState;p.saveExtraState(exportState);std::istringstream exportStream(std::string(exportState.begin(),exportState.end()));auto exportKit=crate::decodeKit(exportStream);dsp::WavData wav;auto expected=crate::sampleIdentity(crate::boundedWav(exportKit.pads[0].sample),exportKit.pads[0],0)+".wav";check(dsp::loadWav((root/"Plugin/Content/Exports/AA"/expected).string(),wav),"export WAV parses");check(wav.numFrames()==1024,"export length");
  // Register a second folder and disable it; recall must retain both choices.
  makeWav(root/"Source2/kick_03.wav");
  press(crate::Roots);press(crate::OpenRow0);press(crate::OpenRow0+2);press(crate::UseFolder);

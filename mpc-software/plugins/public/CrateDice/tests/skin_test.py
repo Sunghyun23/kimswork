@@ -19,7 +19,7 @@ for name,definition in defs.items():
 main=defs['CDMain']['componentsData'];locks=[x for x in main if x['componentData'].get('data',{}).get('onImage')=='lock-on.png'];assert len(locks)==16
 for lock in locks:assert list(map(int,lock['bounds']['bounds'].split()))[2:]==[48,48]
 for name in ('CDSide3','CDSide7','CDSide8','CDList1','CDList2','CDList4','CDForm5','CDForm6'):assert defs[name]['hideQLinkBounds'] is True
-q=json.loads((s/'Q-Links.json').read_text());mapping=q['Screen Mode Q-Links']['map'][0]['Q-Links'];assert [mapping[f'Q-Link {i}'] for i in (13,9,5,1)]==[476,477,478,479]
+q=json.loads((s/'Q-Links.json').read_text());mapping=q['Screen Mode Q-Links']['map'][0]['Q-Links'];assert [mapping[f'Q-Link {i}'] for i in (13,9,5,1)]==[477,478,479,2303]
 assert [mapping[f'Q-Link {i}'] for i in (14,10,6,2)]==[504,505,506,507]
 meta=json.loads((p/'build/params.json').read_text())['params'];ids={x['name']:x['index'] for x in meta}
 assert [mapping[f'Q-Link {i}'] for i in (15,11,7,3,16,12)]==[ids[n] for n in ('Compress','Distortion','Dust','Room','Clipper','Output')]

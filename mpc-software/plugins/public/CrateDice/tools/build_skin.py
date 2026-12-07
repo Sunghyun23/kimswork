@@ -198,7 +198,7 @@ for row in range(4):
 main.extend([panel('928 110 338 425'),label('','940 119 314 35',24,'Parameter 376'),panel('941 163 314 42'),button('<','Sample Prev','941 163 46 42'),label('','991 163 213 42',18,H('Sample Name')),button('>','Sample Next','1209 163 46 42'),button('CHOOSE','Choose Sample','941 216 149 42'),button('PLAY','Audition','1098 216 68 42','amber'),radio('REPEAT',1,1,'Repeat','1174 216 81 42'),dynamicButton('SOURCE:', 'Pad Sources',H('Pad Source'),'941 272 314 40'),roleButton('941 323 314 40')])
 main.append(radio('NORMALIZE',1,1,'Normalized','941 367 314 40'))
 for bank,items in enumerate([
- [('SAMPLE','Sample / Item'),('LEVEL','Level'),('TUNE','Tune'),('DECAY','Decay')],
+ [('LEVEL','Level'),('TUNE','Tune'),('DECAY','Decay'),('PAD DIST','Pad Dist')],
  [('RATE','Rate'),('PAN','Pan'),('FILTER','Filter'),('ROOM SEND','Room Send')],
  [('COMPRESS','Compress'),('DISTORT','Distortion'),('DUST','Dust'),('ROOM','Room')],
  [('CLIPPER','Clipper'),('OUTPUT','Output')]]):
@@ -249,7 +249,7 @@ for view,title in [(5,'SAVE KIT'),(6,'EXPORT XPM')]:
  if view==5:
   children.extend([radio('REFERENCE WAVS',0,2,'With Samples','28 535 270 43'),radio('INCLUDE WAVS',1,2,'With Samples','310 535 270 43'),button('SAVE AS NEW','Save As','670 565 272 51'),button('SAVE KIT','Save','956 565 296 51','amber')])
  else:
-  children.extend([button('OUTPUT FOLDER','Output Folder','28 535 300 43'),heading('Portable WAVs included / Decay printed','340 535 880 38',21),button('EXPORT XPM + WAV','Export','720 571 532 45','amber')])
+  children.extend([button('OUTPUT FOLDER','Output Folder','28 535 300 43'),heading('WAVs: Decay / Normalize / Filter / Dist','340 535 880 38',21),button('EXPORT XPM + WAV','Export','720 571 532 45','amber')])
  define('CDForm'+str(view),children,hide=True)
 # Native dropdown lists retain MAIN underneath a426px left sidebar.
 for view,title in [(3,'CHOOSE SAMPLE'),(7,'PAD ROLE'),(8,'PAD SOURCE')]:
@@ -350,7 +350,7 @@ for row in range(4):replacements.append(O(('key',H('Lane Length '+str(row))),('v
 for key,values in [('Ratchet',['1x','2x','3x','4x','6x','8x']),('Selected Length',['1 BAR','2 BARS','4 BARS']),('Pattern Mode',['4 PART','16 PAD']),('Selected Pattern On',['Off','On']),('Follow Host',['Off','On']),('Pattern Preview',['Off','On']),('Velocity',[str(i) for i in range(1,128)]),('Nudge',[str(i)+' ms' for i in range(-50,51)]),('Chance',[str(i)+'%' for i in range(101)]),('Density',[str(i)+'%' for i in range(101)]),('Roll Amount',[str(i)+'%' for i in range(101)])]:replacements.append(O(('key',H(key)),('value',values)))
 tui=O(('pageData',O(('version',1),('componentDefinitions',O(('version',2),('importFiles',[]),('localComponentDefinitions',defs))),('replacementStrings',replacements),('info',O(('version',1),('type','CompleteDescription'))),('tabs',[tab,patternTab]))))
 q={i:-1 for i in range(1,17)}
-for number,key in zip([13,9,5,1],['Sample / Item','Level','Tune','Decay']):q[number]=names[key]
+for number,key in zip([13,9,5,1],['Level','Tune','Decay','Pad Dist']):q[number]=names[key]
 for number,key in zip([14,10,6,2,15,11,7,3,16,12],['Rate','Pan','Filter','Room Send','Compress','Distortion','Dust','Room','Clipper','Output']):q[number]=names[key]
 qlinks=O(('version',4),('info',O(('version',1),('type','CompleteDescription'))),('Screen Mode Q-Links',O(('version',4),('map',[O(('Tab',1),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))]))),('Program Mode Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))
 patternQ={i:-1 for i in range(1,17)}

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-07",
+  "version": "0.6.2",
+  "status": "A4 PAD DIST built, validated, installed on NVMe, reloaded and remote-touch checked on MPC XL",
+  "installed_version": "0.6.2",
+  "public_version": "0.5.8",
+  "parameters": 2304,
+  "compatibility": "First2287 IDs preserved;16per-pad amounts + selected-pad proxy appended;kitv1\u20134 defaultsDistortionOff;v5 retains amounts",
+  "tests": {
+    "full_native_suite": "PASS",
+    "FX_assertions": 313016,
+    "kit_checks": 54,
+    "WAV_export_state_checks": 10,
+    "live_offline_max_error": 7.45058e-08,
+    "SDK_validation": "0errors/0warnings",
+    "skin": "existing layout PASS, no new knob yet",
+    "host_sim": {
+      "passed": 18,
+      "warnings": 1,
+      "failures": 0,
+      "warning": "Extra kit state is normalized on re-save; all parameter values restore",
+      "block_frames": 32,
+      "desktop_average_percent": 0.29,
+      "desktop_worst_percent": 1.63
+    }
+  },
+  "limits": [
+    "Physical Q-Link rotation not exercised; mapping verified from installed file",
+    "XPM excludes pad distortion; WAV prints it",
+    "No public release/site update"
+  ],
+  "hardware_file_checks": {
+    "matched_files": 548,
+    "content_files": 85,
+    "A4_QLINK1": 2303,
+    "SD": "untouched"
+  },
+  "hardware_UI_checks": {
+    "actual_screenshot": "design/device-0.6.2/main-pad-dist-a4.png",
+    "A_order": [
+      "Level",
+      "Tune",
+      "Decay",
+      "Pad Dist"
+    ],
+    "kick_distortion": 44,
+    "snare_distortion": 29,
+    "master_distortion": 0,
+    "independent_pad_readback": "PASS",
+    "fullscreen_click": "PASS after leaving and re-entering fullscreen; no app restart"
+  }
+}

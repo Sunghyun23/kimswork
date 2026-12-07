@@ -12,24 +12,38 @@ export const plugins: Plugin[] = [
   "kind": "instrument",
   "category": "DRUM KIT SAMPLER & PATTERN SEQUENCER",
   "tagline": "Your folders. A fresh kit.",
-  "summary": "Build a kit from your WAV folders, generate drum patterns and refine one pad at a time. Export sound kits as XPM and rhythms as MIDI.",
-  "description": "Crate Dice turns personal sample folders into playable 16-pad kits and editable drum patterns. Keep the hits you love, roll individual sounds or rhythms, and carry the result into an MPC sequence.",
-  "developmentVersion": "0.5.8",
-  "image": "crate-dice-main-0.5.8.webp",
-  "imageAlt": "Actual Crate Dice 0.5.8 MAIN screen on MPC XL with individual sample Dice buttons",
+  "summary": "Build kits from your WAV folders, shape each drum with FX and edit patterns. Export processed XPM kits, MIDI rhythms or a full-FX WAV.",
+  "description": "Turn personal WAV folders into playable16-pad kits and editable drum patterns. Lock favorite sounds, shape individual drums and the master mix, then export the result into MPC.",
+  "developmentVersion": "0.6.3",
+  "image": "crate-dice-main-0.6.3.webp",
+  "imageAlt": "Actual Crate Dice0.6.3 MAIN screen on MPC XL with Level, Tune, Decay and per-pad Distortion",
   "intro": "Start with + FOLDER, choose a sample folder and press USE THIS FOLDER. Roll Kit fills unlocked pads within their drum roles. No sample library is bundled; the screenshots show a personal test library.",
   "mapping": [
     [
-      "MAIN A · Selected pad",
-      "Sample / browser item",
+      "MAIN A · Sound",
       "Level",
       "Tune",
-      "Decay"
+      "Decay",
+      "Pad Dist"
     ],
     [
-      "MAIN B · Note Repeat",
-      "Rate",
-      "—",
+      "MAIN B · Play / FX",
+      "Repeat Rate",
+      "Pan",
+      "Filter",
+      "Room Send"
+    ],
+    [
+      "MAIN C · Master FX",
+      "Compress",
+      "Distortion",
+      "Dust",
+      "Room"
+    ],
+    [
+      "MAIN D · Output",
+      "Clipper",
+      "Output",
       "—",
       "—"
     ],
@@ -67,9 +81,10 @@ export const plugins: Plugin[] = [
     "Bring your own WAV files. The personal test samples visible in screenshots are not included.",
     "Use LOAD KIT / SAVE KIT for named sound kits; the MPC header PRESET contains Startup Kit only. Host projects preserve patterns.",
     "EXPORT MIDI creates a file to import into a sequence; the plugin does not send live generated MIDI into MPC tracks.",
-    "Existing XPM import is not supported. Generated onset separation does not prevent natural sample-tail overlap; manual edits may overlap."
+    "Existing XPM import is not supported. Generated onset separation does not prevent natural sample-tail overlap; manual edits may overlap.",
+    "XPM prints pad FX at full velocity; later native velocity/tuning act after the baked effects. Room Send and master FX require WAV export."
   ],
-  "verifiedDevice": "MPC XL / OS 3.10.1.12: actual MAIN/PATTERN touch controls, isolated sample/rhythm Dice, locks and four lane pages checked. Owner confirmed physical-pad selection. Earlier kit/XPM workflow verified; both ARM binaries built. Other models not tested.",
+  "verifiedDevice": "MPC XL / OS3.10.1.12: actual touch controls, pad/master FX, processed XPM and full-FX WAV export checked. Both ARM builds validated. Physical Q-Link rotation, project recall and worst-case hardware CPU are not certified.",
   "features": [
     {
       "title": "Choose your folders.",
@@ -80,6 +95,10 @@ export const plugins: Plugin[] = [
       "text": "Each pad has its own sample Dice and lock. Keep Level, Tune, Decay and rhythms intact while trying another sound."
     },
     {
+      "title": "Push each drum. Shape the master.",
+      "text": "Normalize individual hits, set Pan/Filter/Room Send and drive pad Distortion. Master Compress, Distortion, Dust, Room and Clipper finish the mix."
+    },
+    {
       "title": "Build a rhythm, then shape it.",
       "text": "Edit four lanes at a time across all sixteen pads. Each lane has its own 1/2/4-bar length and rhythm Dice. Touch steps or use Q-Link for velocity, nudge, chance and ratchets."
     },
@@ -88,11 +107,15 @@ export const plugins: Plugin[] = [
       "text": "Global Roll Pattern keeps kick/snare anchors and chooses a timekeeper with sparse accents. Set auxiliary division, density and short-roll amount yourself; locked rhythms remain."
     },
     {
-      "title": "Take both sound and rhythm into MPC.",
-      "text": "Save named or portable kits. Export XPM with WAV dependencies and a separate standard MIDI file with velocity, groove and lane lengths."
+      "title": "Keep the kit, print the mix.",
+      "text": "XPM prints Decay, Normalize, Filter and pad Distortion into copied WAVs. Export MIDI for editable rhythms, or WAV for the complete pattern with pad and master FX."
     }
   ],
   "changes": [
+    {
+      "title": "0.6.3 · Pad FX, master FX and audio export.",
+      "text": "A4 adds per-pad Distortion. XPM includes printed Filter/Distortion, while WAV renders the complete mix and its tail. Step display and erasure now follow logical cells even with humanized timing; PATTERN export dialogs no longer draw behind MAIN."
+    },
     {
       "title": "0.5.8 · Individual Dice, separate locks.",
       "text": "Try another sample on MAIN or regenerate one lane on PATTERN. Locked Dice are disabled. Individual rhythm Dice replaces that lane’s manual edits while preserving Enabled, Division, Density, Roll Amount and Length."
@@ -113,20 +136,20 @@ export const plugins: Plugin[] = [
   "manual": "plugins/crate-dice/manual/",
   "screenshots": [
     {
-      "image": "crate-dice-main-0.5.8.webp",
-      "alt": "Actual Crate Dice 0.5.8 MAIN screen on MPC XL with individual sample Dice buttons",
-      "caption": "Actual MPC XL 0.5.8 MAIN. Large sample locks and individual sample Dice. Personal test samples are not included."
+      "image": "crate-dice-main-0.6.3.webp",
+      "alt": "Actual Crate Dice0.6.3 MAIN screen with per-pad distortion on MPC XL",
+      "caption": "Actual MPC XL0.6.3 MAIN. A=Level/Tune/Decay/Pad Dist. The personal test samples are not bundled."
     },
     {
-      "image": "crate-dice-pattern-0.5.8.webp",
-      "alt": "Actual Crate Dice 0.5.8 PATTERN screen with step grid and per-lane Dice",
-      "caption": "Actual MPC XL 0.5.8 PATTERN. Four editable lanes, separate rhythm locks and individual rhythm Dice; all sixteen pads are available across four pages."
+      "image": "crate-dice-pattern-0.6.1.webp",
+      "alt": "Actual Crate Dice0.6.1 PATTERN sequencer on MPC XL",
+      "caption": "Actual MPC XL0.6.1 PATTERN, retained sequencer layout. Four visible lanes across sixteen drums, logical step highlighting and separate rhythm Dice/locks."
     }
   ],
   "release": {
-    "version": "0.5.8",
-    "tag": "crate-dice/v0.5.8",
-    "asset": "crate-dice-0.5.8-mpc.zip",
+    "version": "0.6.3",
+    "tag": "crate-dice/v0.6.3",
+    "asset": "crate-dice-0.6.3-mpc.zip",
     "preview": true
   }
 },

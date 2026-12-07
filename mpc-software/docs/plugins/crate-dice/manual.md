@@ -1,8 +1,8 @@
 # Crate Dice manual
 
-Version 0.5.8 · public preview · manufacturer kim
+Version 0.6.3 · public preview · manufacturer kim
 
-Build playable drum kits from WAV folders on your MPC, generate and edit rhythms, then export a sound kit as XPM and a performance as MIDI. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
+Build playable drum kits from WAV folders on your MPC, generate and edit rhythms, then export a sound kit as XPM a performance as MIDI or the complete processed pattern as WAV. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
 
 ## Install or upgrade
 
@@ -19,7 +19,7 @@ Before upgrading, back up the existing plugin folder. Merge the new program file
 5. Lock favorite samples. Use the small die beside a lock to change just one sound, or **ROLL KIT** to change all unlocked sounds.
 6. Save a named kit or export XPM. Open **PATTERN** to generate and edit a rhythm.
 
-![Actual Crate Dice 0.5.8 MAIN on MPC XL](/images/crate-dice-main-0.5.8.webp)
+![Actual Crate Dice 0.6.3 MAIN on MPC XL](/images/crate-dice-main-0.6.3.webp)
 
 The bottom row is pads 1–4; the top row is 13–16. Default roles are Kick/Snare/Closed Hat/Open Hat, Clap/Snap/Hat 2/Snare 2, Perc 1–4, and FX/Texture/Sub/Crash. Family colors do not control physical pad LEDs. Waveform bars describe assigned audio; incoming MIDI flashes a pad’s outline. A missing role can legitimately show **No sample**.
 
@@ -38,11 +38,22 @@ The large closed cyan lock protects a sample from randomization; the open lock a
 - **Individual sample die:** changes that pad’s sample only, respecting role and active-source restrictions. It does not automatically audition; use PLAY or a physical pad.
 - **ROLL KIT:** changes every unlocked sample. It never regenerates rhythms.
 
-Both preserve Level, Tune, Decay and Repeat settings. Percussion assignments avoid duplicate files where possible. If there is no different eligible sample, the existing assignment stays; this does not mean the lock is stuck. A locked individual die is gray and inactive.
+Both preserve sound settings, pad/master FX and Repeat settings. Percussion assignments avoid duplicate files where possible. If there is no different eligible sample, the existing assignment stays; this does not mean the lock is stuck. A locked individual die is gray and inactive.
 
 ## Sound controls and Note Repeat
 
-MAIN Q-Link A is **Sample / Level / Tune / Decay**. Level ranges from −60 to +6 dB, Tune from −24 to +24 semitones and Decay from 5 to 16,000 ms. Default level is −6 dB. MAIN Q-Link B exposes **Repeat Rate** only; groove controls live on PATTERN.
+MAIN has four control banks. Touch the bank button below the pad grid, a displayed knob, or use its Q-Link.
+
+| MAIN bank | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| A SOUND | Level | Tune | Decay | Pad Dist |
+| B PLAY / FX | Repeat Rate | Pan | Filter | Room Send |
+| C MASTER FX | Compress | Distortion | Dust | Room |
+| D OUTPUT | Clipper | Output | — | — |
+
+Level is−60 to+6dB; Tune±24semitones; Decay5–16,000ms; Pad Dist0–100%. A4 affects only the selected drum; C2 affects the complete mix. Filter is a low-pass. Room Send feeds the master Room reverb. Output is the final master volume. Dice preserves these values.
+
+**NORMALIZE** toggles only the selected drum. It applies non-destructive gain toward−3dBFS source peak, capped at32x for quiet material. Original WAV files are unchanged. Kit formatv5 stores per-pad FX; older kits load with pad DistortionOff. Master FX belong to the MPC project/host preset, not a named sound kit.
 
 Each pad stores its own Repeat switch and rate. Select it, enable **REPEAT**, then hold its MIDI pad: the first strike is immediate and subsequent strikes follow host BPM. Release stops future strikes; the last sample tail may finish. Enabling Repeat alone is silent. **PLAY** is a one-shot audition. Rates are 1/4, 1/8, 1/16, 1/32 and 1/64, each straight, T (triplet, two-thirds of the interval) or DOT (one and a half times the interval).
 
@@ -60,7 +71,7 @@ Kick keeps the downbeat with varied syncopation; Snare anchors beats 2 and 4 wit
 
 Use **PREVIEW** for local playback at the plugin BPM. **FOLLOW HOST** takes priority and follows MPC transport. Playback repeats the current phrase; it does not regenerate each pass. A footer status reports the active-lane count. Global Dice retains manually chosen divisions, density, roll amount and lengths; it replaces unlocked lanes’ generated seeds and manual overrides and may change which unlocked instruments are active.
 
-![Actual Crate Dice 0.5.8 PATTERN on MPC XL](/images/crate-dice-pattern-0.5.8.webp)
+![Actual Crate Dice 0.6.1 PATTERN on MPC XL; retained sequencer layout](/images/crate-dice-pattern-0.6.1.webp)
 
 ### Individual rhythm Dice and locks
 
@@ -101,19 +112,21 @@ Saving over an existing named target requires a second confirmation. Previous po
 
 The MPC header PRESET contains only **Startup Kit**. Use the plugin’s LOAD/SAVE for sound kits. Save the **MPC project or host preset** to retain the full pattern, edits, lane controls, sources and playback state. Automated parameter/state tests pass; native MPC project recall is not yet certified.
 
-## Export XPM and MIDI
+## Export XPM, MIDI and WAV
 
-**EXPORT XPM** saves a native sound program and copied WAV dependencies in a new directory, using a unique name rather than overwriting an export. WAV files must remain beside the XPM. Exported audio is PCM24 with Decay and short edge fades printed in; Level, Tune and choke remain native program settings. Only the first 16 instruments are populated. Repeat and pattern events are not embedded in XPM. XPM import into Crate Dice is not supported.
+**EXPORT → XPM SOUND KIT** saves a native program with WAV dependencies beside it, in a new uniquely named directory. Decay, Normalize, Filter and pad Distortion are printed into PCM24 audio; Level, Pan, Tune and choke stay native settings. Only the first16instruments are populated. The printed distortion captures the current pad drive at full velocity. Later native velocity/tuning act after the baked effects and can differ from the live nonlinear chain. Printed PCM24 is limited to full scale. Repeat/pattern events, Room Send, reverb and all master FX are excluded. XPM import into Crate Dice is not supported.
 
 **EXPORT MIDI** writes a standard type-0 file at 960 PPQ into `Content/Exports`, covering the active cycle (1/2/4 bars). It repeats shorter lanes, uses current pad notes, velocities and timing, bakes a cycle’s probability decisions, and writes paired note-offs and an end-of-track event. Import it into an MPC sequence using Crate Dice or the corresponding exported kit. Note mapping must match the destination. Generated notes are exported to a file; the plugin cannot send live generated MIDI into MPC tracks. Export names are unique.
+
+**EXPORT → WAV PATTERN + FX** prints one complete active1/2/4-bar cycle at the current BPM, with pad FX, master Compress/Distortion/Dust/Room/Clipper and Output. The stereo44.1kHz PCM24 file includes a bounded sample/reverb tail (up to16seconds). Chance decisions are baked for that cycle. Live and offline rendering share the same sampler and FX. Existing export files are preserved through unique names.
 
 Exporting samples does not grant new redistribution rights. Personal commercial kits remain subject to their source license.
 
 ## Verification and limits
 
-0.5.8 passes native/ARM32/ARM64 builds, SDK validation, automated core/sampler/workspace, repeat, pattern, MIDI, manual-edit, low-stack and idle-notification regressions. Host simulation reports **18 PASS / 1 WARN / 0 FAIL**: its known warning is non-parameter kit-state normalization on re-save; all 2,212 parameters restore.
+0.6.3 passes native/ARM32/ARM64 builds, SDK validation and the automated regression suite. Host simulation reports **18 PASS /1 WARN /0 FAIL**: non-parameter kit-state normalization on re-save; all2,304parameters restore.32,824XPM-FX assertions cover mono/stereo and multiple sample rates. Humanized hits retain logical cell addresses for display/erase; cursor publication uses a single audio-derived bar/step snapshot.
 
-Actual 0.5.8 MPC XL touchscreen checks cover individual sound/rhythm Dice, independent locks, gray disabled buttons, lane pages and preservation of unrelated sounds/rhythms. All 504 installed files matched SHA-256 readback; 69 personal Content files were preserved. Earlier actual checks cover portable kits, sample audition and native XPM resolution. The owner confirmed physical-pad selection; hardware UI latency has not been measured. A 0.5.7 actual USB-audio unload/load recording was silent; startup silence regressions still pass in 0.5.8.
+Actual MPC XL OS3.10.1.12 checks cover pad/master FX, independent pad amounts, MAIN/PATTERN export dialogs and step alignment. The same14-sound kit was exported dry and with kick Filter/Distortion: all dependencies resolved,13unmodified drum WAVs were byte-identical, and the processed kick matched the shared-DSP calculation within2.38419e−7. Full-FX WAV export was also checked on0.6.1.548installed/original files matched readback;85personalContent files were preserved. No SD access. Earlier individual Dice/lock/pad-selection acceptance remains applicable.
 
 Physical Q-Link rotation, held-pad Note Repeat, native MPC project recall, physical exported-XPM performance and worst-case hardware CPU remain uncertified. The original Internal Error had no available device crash trace; a reproduced limited-stack failure was fixed and remote tests did not reproduce that error. Other MPC models were not tested. This release remains a **public preview**.
 

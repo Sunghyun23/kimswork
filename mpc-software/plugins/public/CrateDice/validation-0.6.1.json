@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-07",
+  "version": "0.6.1",
+  "status": "local0.6.1 candidate installed and actual MPC XL remote-touch workflows checked; public0.5.8 unchanged",
+  "public_release": "0.5.8 unchanged",
+  "identity": {
+    "vendor": "kim",
+    "uid": "K5br",
+    "parameters": 2287,
+    "compatibility": "first2212 IDs/order retained;75 appended;v1-v3 kits readable, v4 adds per-pad FX"
+  },
+  "changes": [
+    "Selected-pad non-destructive Normalize, target-3dBFS with32x near-silence cap",
+    "Pad Pan, Filter, Room Send; Master Compress, Distortion, Dust, Room, Clipper; existing Master volume exposed as Output",
+    "Main banks A Sound, B Play/FX, C Master FX, D Output; existing16pad grid, Dice and independent locks retained",
+    "Export menu on MAIN and PATTERN: XPM sound, MIDI performance, full-FX WAV",
+    "Shared live/offline sampler+FX; one1/2/4bar cycle plus bounded tail, stereo44.1kHzPCM24, atomic staging and unique names",
+    "XPM prints Normalize and stores Pan; Filter/RoomSend/masterFX are WAV-only",
+    "FX defaults bypass; reverb epoch-stamp reset avoids bulk realtime clear; silent pads and zeroRoom skip DSP",
+    "Generated hits retain logical bar/cell before swing/humanize; display and override erasure use that address instead of performed-time flooring",
+    "Ratchet sub-index retains primary-hit velocity/nudge across wrap; chance remains shared within the cell",
+    "Audio publishes one packed bar+step cursor from the last rendered sample; worker derives visible step for the selected bar, avoiding cross-bar gate/cursor races",
+    "Actual device-only modal regression fixed: never mount the full MAIN root under PATTERN; use explicit view-indexed modal instances"
+  ],
+  "tests": {
+    "core": 52,
+    "sampler": 872,
+    "workspace": 1318,
+    "repeat_timing": 112,
+    "repeat_audio": 316303,
+    "legacy_pattern": 1885958,
+    "MIDI": 5843,
+    "pattern16": 58939,
+    "step_editor": 1283472,
+    "random_rhythm": 11125,
+    "manual_density": 984,
+    "startup_silence": 1412,
+    "limited_stack": "PASS32KiB:1200live+1200cachedblocks,268800finite samples",
+    "idle_ui": "PASS,11notifications,UI-thread callbacks only",
+    "FX": 235386,
+    "FX_rates": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "WAV_export_state": 8,
+    "WAV_live_max_error": 7.45058e-08,
+    "WAV_live_comparison": "one complete120BPM bar, all masterFX enabled, normalized/panned/filtered pad;PCM24 quantization tolerance",
+    "host_simulator": "18PASS/1WARN/0FAIL; known nonparameter-kit re-save normalization warning;2287params restore",
+    "desktop_timing_percent": {
+      "average": 0.24,
+      "worst_block": 3.08,
+      "block_frames": 32,
+      "scope": "desktop orientation only; not MPC CPU or all-effects benchmark"
+    },
+    "builds": "native/arm32/arm64 pass",
+    "skin": "30knobs;complete MAIN/PATTERN modal route;14mapped mainQLinks;2unused output slots hidden;32individualDice routes;native-image bounds pass",
+    "sdk_validator": "0errors,0warnings",
+    "step_alignment": 3738,
+    "block_boundary_cursor": 6,
+    "generation_before_after_fingerprint": {
+      "cases": 256,
+      "hash_before": "4445842531679983595",
+      "hash_after": "4445842531679983595",
+      "scope": "128seeds x4PART/16PAD modes, mixed1/2/4bar lengths and15divisions; actual generated beat/lane/velocity bytes unchanged"
+    },
+    "reported_shift_reproduction": "Before: Snare-only seed1/humanize100: beat0.98468 appeared in step4, not logical step5. After: step5 remains lit; erasure follows step5."
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "internal /nvme",
+    "installed_files_sha256_exact": 533,
+    "personal_content_preserved": 69,
+    "sd_access": "none",
+    "app_restart": "none",
+    "remote_acceptance": "PASS: fullscreen restores native/MPC clicks; new QA Plugin001 track created while existing Drum001 preserved. No app restart. MAIN/PATTERN, all four main control banks, per-pad Normalize, master Distortion/Room/Clipper, Preview/stop and export menus operated.",
+    "images": "Actual1280x800 screenshots saved through Remote Screen File->Save Screenshot; offline build/qa compositions remain explicitly offline.",
+    "step_acceptance": "Actual Snare Sparse/Humanize100 retained steps5/13. Selecting step5 showed negative10ms nudge in step5; second tap erased only5 while13 remained; laneDice restored phrase.",
+    "modal_fix": "Found MAIN root covering PATTERN. Replaced nestedCDRoot/NonZero with explicit IndexedEnabling view1..9 modal instances; reloaded onlyQA plugin; PATTERN, Export menu, XPM form and return verified.",
+    "wav_export": {
+      "sample_rate": 44100,
+      "channels": 2,
+      "bits": 24,
+      "frames": 282240,
+      "duration_seconds": 6.4,
+      "peak": 0.22413039207458496,
+      "rms": 0.0264137008687392,
+      "tail_rms_after_cycle": 0.0062979257988128225,
+      "settings": "actual Normalize ON kick, Distortion33%, Room33%; one100BPM bar +4s tail",
+      "sha256": "fcbcc2e9c0778e4596fac01d8654e57505febc5465a20cafd6b55399f41d191e"
+    },
+    "xpm_export": {
+      "dependencies": 14,
+      "all_wavs_resolved": true,
+      "note": "Created through PATTERN->EXPORT->XPM form; no masterFX embedding claim"
+    },
+    "qa_export_files_added": 16,
+    "screenshots": [
+      "design/device-0.6.1/main-fx-wav.png",
+      "design/device-0.6.1/pattern-humanize.png"
+    ],
+    "remaining_limits": "No physical Q-Link rotation, hardware pad Repeat, hardware latency measurement or worst-case MPC CPU acceptance. XPM package dependencies verified, not a new native MPC import/performance test."
+  },
+  "binary_sha256": {
+    "native/crate-dice.dylib": "c30de131f043759ce41c36cf1d7750490450650244c811d36c61ec1b68ed6b99",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "7209637a56bdfd58f8e3da1b435c08179dc1ffd26e7163cffd896130bce3fcd5",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "845a3906938b5a18825bd302a3f7b7e33a671bb92ab827351ce84c202a7c389b"
+  }
+}

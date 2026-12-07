@@ -23,7 +23,7 @@ thread_local bool internalChange=false;
 struct InternalScope{bool old=internalChange;InternalScope(){internalChange=true;}~InternalScope(){internalChange=old;}};
 using Bank=crate::AudioBank;
 using Voice=crate::AudioVoice;
-mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=601;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
+mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=603;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
 std::string caption(std::string s,size_t limit=30){if(s.size()<=limit)return s;return s.substr(0,limit/2-2)+"..."+s.substr(s.size()-(limit-limit/2-1));}
 }
 class CrateDice final:public mpc::Plugin{
@@ -66,8 +66,8 @@ class CrateDice final:public mpc::Plugin{
     crate::fs::path kitFolder()const{return mpc::contentPath("Kits");}
     int selected()const{return mpc::clamp(getInt(selectParam)-1,0,15);}
     void put(int i,float value){InternalScope scope;const auto before=getNormalised(i);set(i,value);if(before!=getNormalised(i)){changed[size_t(i)].store(true);if(patternParameter(i))patternRevision.fetch_add(1,std::memory_order_relaxed);}}
-    void pullPadValues(){for(int i=0;i<16;++i){auto&p=model.pads[i];p.level=get(1+i*stride);p.tune=get(2+i*stride);p.decay=get(3+i*stride);p.locked=getBool(4+i*stride);p.pan=get(crate::PadFx0+i*4);p.filter=get(crate::PadFx0+i*4+1);p.send=get(crate::PadFx0+i*4+2);p.normalize=getBool(crate::PadFx0+i*4+3);p.repeat=getBool(crate::PadRepeat0+i*5);p.repeatRate=getInt(crate::PadRepeat0+i*5+1);p.repeatSwing=get(crate::PadRepeat0+i*5+2);p.repeatAccent=get(crate::PadRepeat0+i*5+3);p.repeatHumanize=get(crate::PadRepeat0+i*5+4);}}
-    void pushPadValues(){for(int i=0;i<16;++i){auto&p=model.pads[i];put(1+i*stride,p.level);put(2+i*stride,p.tune);put(3+i*stride,p.decay);put(4+i*stride,p.locked?1:0);put(crate::PadFx0+i*4,p.pan);put(crate::PadFx0+i*4+1,p.filter);put(crate::PadFx0+i*4+2,p.send);put(crate::PadFx0+i*4+3,p.normalize?1:0);put(crate::PadRepeat0+i*5,p.repeat?1:0);put(crate::PadRepeat0+i*5+1,float(p.repeatRate));put(crate::PadRepeat0+i*5+2,p.repeatSwing);put(crate::PadRepeat0+i*5+3,p.repeatAccent);put(crate::PadRepeat0+i*5+4,p.repeatHumanize);}}
+    void pullPadValues(){for(int i=0;i<16;++i){auto&p=model.pads[i];p.level=get(1+i*stride);p.tune=get(2+i*stride);p.decay=get(3+i*stride);p.locked=getBool(4+i*stride);p.pan=get(crate::PadFx0+i*4);p.filter=get(crate::PadFx0+i*4+1);p.send=get(crate::PadFx0+i*4+2);p.normalize=getBool(crate::PadFx0+i*4+3);p.distortion=get(crate::PadDist0+i);p.repeat=getBool(crate::PadRepeat0+i*5);p.repeatRate=getInt(crate::PadRepeat0+i*5+1);p.repeatSwing=get(crate::PadRepeat0+i*5+2);p.repeatAccent=get(crate::PadRepeat0+i*5+3);p.repeatHumanize=get(crate::PadRepeat0+i*5+4);}}
+    void pushPadValues(){for(int i=0;i<16;++i){auto&p=model.pads[i];put(1+i*stride,p.level);put(2+i*stride,p.tune);put(3+i*stride,p.decay);put(4+i*stride,p.locked?1:0);put(crate::PadFx0+i*4,p.pan);put(crate::PadFx0+i*4+1,p.filter);put(crate::PadFx0+i*4+2,p.send);put(crate::PadFx0+i*4+3,p.normalize?1:0);put(crate::PadDist0+i,p.distortion);put(crate::PadRepeat0+i*5,p.repeat?1:0);put(crate::PadRepeat0+i*5+1,float(p.repeatRate));put(crate::PadRepeat0+i*5+2,p.repeatSwing);put(crate::PadRepeat0+i*5+3,p.repeatAccent);put(crate::PadRepeat0+i*5+4,p.repeatHumanize);}}
     void refreshPool(){sampleItems.clear();const auto&p=model.pads[selected()];for(size_t i=0;i<catalog.samples.size();++i){const auto&s=catalog.samples[i];if(s.role==crate::Role::Loop)continue;if(((view==3&&getBool(crate::AllSamples))||p.role==crate::Role::Unknown||s.role==p.role)&&(p.source.empty()||s.root==p.source))sampleItems.push_back(i);}}
     void scanSources(){
         message="Scanning source folders...";put(crate::Busy,1);publishUI(false);catalog=crate::scan(sources);
@@ -102,7 +102,7 @@ class CrateDice final:public mpc::Plugin{
         const double sr=44100,bpm=editBpm();auto pattern=std::make_unique<crate::PerformancePattern>(uiPattern());const double beats=pattern->bars*4.;
         if(!pattern->count){put(crate::Busy,0);throw std::runtime_error("No active pattern to export");}
         crate::VoiceControls ctl;std::array<crate::PadFx,16>settings;std::array<Voice,16>renderVoices{};auto renderFx=std::make_unique<crate::FxRack>();renderFx->prepare(sr);
-        for(int i=0;i<16;++i){ctl.increment[i]=owner->wav[i].sampleRate/sr*std::pow(2.,get(2+i*stride)/12.);ctl.gain[i]=std::pow(10.f,get(1+i*stride)/20.f);ctl.decay[i]=std::exp(-6.907755f/(get(3+i*stride)*.001f*sr));int id=crate::PadFx0+i*4;settings[i]={get(id),get(id+1),get(id+2),getBool(id+3)};}
+        for(int i=0;i<16;++i){ctl.increment[i]=owner->wav[i].sampleRate/sr*std::pow(2.,get(2+i*stride)/12.);ctl.gain[i]=std::pow(10.f,get(1+i*stride)/20.f);ctl.decay[i]=std::exp(-6.907755f/(get(3+i*stride)*.001f*sr));int id=crate::PadFx0+i*4;settings[i]={get(id),get(id+1),get(id+2),getBool(id+3),get(crate::PadDist0+i)};}
         renderFx->begin(settings,owner->peaks,mixSettings());uint32_t seed=uint32_t(getInt(crate::PatternSeed));
         crate::fs::create_directories(outputFolder);auto dest=crate::uniquePath(outputFolder,"Crate Pattern",".wav"),stage=dest;stage+=".part";
         try{std::ofstream out(stage,std::ios::binary);if(!out)throw std::runtime_error("Cannot create WAV");auto u16=[&](uint16_t n){out.put(char(n));out.put(char(n>>8));};auto u32=[&](uint32_t n){u16(uint16_t(n));u16(uint16_t(n>>16));};
@@ -134,7 +134,7 @@ class CrateDice final:public mpc::Plugin{
         int sample=0;for(size_t i=0;i<sampleItems.size();++i)if(catalog.samples[sampleItems[i]].path==p.sample)sample=int(i);put(crate::SamplePick,float(sample));
         for(int q=0;q<4;++q){int target=qTarget(q);if(target>=0){InternalScope scope;const float before=getNormalised(crate::Q0+q);setNormalised(crate::Q0+q,getNormalised(target));if(before!=getNormalised(crate::Q0+q))changed[crate::Q0+q].store(true);}}
     }
-    void syncRepeatProxies(){put(crate::OutputProxy,get(0));put(crate::NormalizeProxy,getBool(crate::PadFx0+selected()*4+3)?1:0);for(int q=0;q<4;++q){int target=qRepeatTarget(q);if(target>=0){InternalScope scope;const float before=getNormalised(crate::QB0+q);setNormalised(crate::QB0+q,getNormalised(target));if(before!=getNormalised(crate::QB0+q))changed[crate::QB0+q].store(true);}}}
+    void syncRepeatProxies(){put(crate::PadDistProxy,get(crate::PadDist0+selected()));put(crate::OutputProxy,get(0));put(crate::NormalizeProxy,getBool(crate::PadFx0+selected()*4+3)?1:0);for(int q=0;q<4;++q){int target=qRepeatTarget(q);if(target>=0){InternalScope scope;const float before=getNormalised(crate::QB0+q);setNormalised(crate::QB0+q,getNormalised(target));if(before!=getNormalised(crate::QB0+q))changed[crate::QB0+q].store(true);}}}
     size_t listCount()const{if(view==1||view==4)return browser.rows.size();if(view==2)return sources.size();if(view==3)return sampleItems.size();if(view==7)return 16;if(view==8)return sources.size()+1;return 0;}
     // Same-page MIDI selection changes no notes, bank or overview. Send only the
     // selected controls/captions; do not rebuild every row and sample caption.
@@ -276,7 +276,7 @@ class CrateDice final:public mpc::Plugin{
                     if(i==crate::NormalizeToggle){int id=crate::PadFx0+selected()*4+3;put(id,getBool(id)?0:1);model.pads[selected()].normalize=getBool(id);dirty=true;message=getBool(id)?"Normalize ON (-3 dB peak)":"Normalize OFF";continue;}
                     if(i==crate::ShowExport){setView(9);message="Choose XPM, MIDI or mixed WAV";continue;}
                     if(i==crate::ExportWav){if(testMode){message="WAV export isolated in host test";continue;}exportAudio();continue;}
-                    if(i>=crate::PadFx0&&i<crate::PadFxEnd){dirty=true;continue;}
+                    if((i>=crate::PadDist0&&i<crate::PadDistEnd)||(i>=crate::PadFx0&&i<crate::PadFxEnd)){dirty=true;continue;}
                     if(i>=crate::SampleRoll0&&i<crate::SampleRollEnd){int pad=i-crate::SampleRoll0;
                         if(model.pads[pad].locked){message="Pad "+std::to_string(pad+1)+" sample locked";continue;}
                         auto report=crate::rollPad(model,catalog,++sequence,pad);dirty|=report.changed>0;bankDirty|=report.changed>0;put(selectParam,pad+1);put(crate::EditorPage,pad/4);poolDirty=true;
@@ -363,6 +363,7 @@ public:
         if(i>=crate::EditorRowLock0&&i<crate::EditorRowLockEnd){set(crate::PatternPad0+(getInt(crate::EditorPage)*4+i-crate::EditorRowLock0)*5+1,value);return;}
         if(i>=crate::Q0&&i<crate::QEnd){put(crate::MainBank,0);int target=qTarget(i-crate::Q0);if(target>=0)setNormalised(target,getNormalised(i));return;}
         if(i==crate::OutputProxy){put(crate::MainBank,3);set(0,value);return;}
+        if(i==crate::PadDistProxy){put(crate::MainBank,0);set(crate::PadDist0+selected(),value);return;}
         if(i==crate::NormalizeProxy){set(crate::PadFx0+selected()*4+3,value);return;}
         if(i>=crate::QB0&&i<crate::QBEnd){put(crate::MainBank,1);int target=qRepeatTarget(i-crate::QB0);if(target>=0)setNormalised(target,getNormalised(i));return;}
         if(i>=crate::PatternQA0&&i<crate::PatternQAEnd){put(crate::EditorBank,1);int target=patternRuleTarget(i-crate::PatternQA0);if(target>=0)setNormalised(target,getNormalised(i));return;}
@@ -374,13 +375,13 @@ public:
         if(i>=crate::DetailLevel&&i<=crate::DetailDecay){const int target=1+selected()*stride+i-crate::DetailLevel;set(target,value);return;}
         if((i>=66&&i<=68)||crate::command(i)){const bool level=value>=.5f;if(commandLevels[i].exchange(level)!=level)events[i].fetch_add(1);return;}
         if(i>=crate::MasterComp&&i<=crate::MasterRoom)put(crate::MainBank,2);if(i==crate::MasterClip)put(crate::MainBank,3);
-        if((i>=crate::PadFx0&&i<crate::PadFxEnd)||i==crate::MainBank||(i>=crate::OwnSeed0&&i<crate::OwnSeedEnd)||(i>=crate::PatternOwner0&&i<crate::PatternOwnerEnd)||(i>=crate::PatternDensity0&&i<crate::PatternDensityEnd)||(i>=crate::EditorData0&&i<crate::EditorDataEnd)||(i>=crate::EditorPage&&i<=crate::EditorRatchet)||(i>0&&i<66)||i==crate::View||i==crate::DetailRole||i==crate::DetailSource||i==crate::SamplePick||i==crate::BrowserCursor||i==crate::NameCharacter||i==crate::NamePosition||i==crate::AllSamples||(i>=crate::PadRepeat0&&i<crate::PadRepeatEnd)||(i>=crate::PatternRule0&&i<=crate::PatternSeed)||i==crate::PatternHumanize||i==crate::PatternAccent||i==crate::PatternMode||i==crate::PatternBar||(i>=crate::PatternLength0&&i<crate::PatternLengthEnd)||(i>=crate::PatternPad0&&i<crate::PatternPadEnd))events[i].fetch_add(1);
+        if((i>=crate::PadDist0&&i<crate::PadDistEnd)||(i>=crate::PadFx0&&i<crate::PadFxEnd)||i==crate::MainBank||(i>=crate::OwnSeed0&&i<crate::OwnSeedEnd)||(i>=crate::PatternOwner0&&i<crate::PatternOwnerEnd)||(i>=crate::PatternDensity0&&i<crate::PatternDensityEnd)||(i>=crate::EditorData0&&i<crate::EditorDataEnd)||(i>=crate::EditorPage&&i<=crate::EditorRatchet)||(i>0&&i<66)||i==crate::View||i==crate::DetailRole||i==crate::DetailSource||i==crate::SamplePick||i==crate::BrowserCursor||i==crate::NameCharacter||i==crate::NamePosition||i==crate::AllSamples||(i>=crate::PadRepeat0&&i<crate::PadRepeatEnd)||(i>=crate::PatternRule0&&i<=crate::PatternSeed)||i==crate::PatternHumanize||i==crate::PatternAccent||i==crate::PatternMode||i==crate::PatternBar||(i>=crate::PatternLength0&&i<crate::PatternLengthEnd)||(i>=crate::PatternPad0&&i<crate::PatternPadEnd))events[i].fetch_add(1);
     }
     void prepare(double sampleRate,int)override{fx->prepare(sampleRate);}
     void reset()override{playbackCursor.store(0);fx->reset();patternRevision.fetch_add(1,std::memory_order_relaxed);inputSelectedPad.store(-1,std::memory_order_relaxed);for(auto&v:voices)v.active=false;repeater.clear();recordGate.reset();previewBeat=0;}
     void saveExtraState(std::vector<uint8_t>& out)override{
         crate::Kit saved;{std::lock_guard<std::mutex> lock(control);saved=cachedKit;if(!pendingRestore.empty()){std::istringstream in(pendingRestore);saved=crate::decodeKit(in);}}
-        for(int i=0;i<16;++i){saved.pads[i].level=get(1+i*stride);saved.pads[i].tune=get(2+i*stride);saved.pads[i].decay=get(3+i*stride);saved.pads[i].locked=getBool(4+i*stride);saved.pads[i].pan=get(crate::PadFx0+i*4);saved.pads[i].filter=get(crate::PadFx0+i*4+1);saved.pads[i].send=get(crate::PadFx0+i*4+2);saved.pads[i].normalize=getBool(crate::PadFx0+i*4+3);saved.pads[i].repeat=getBool(crate::PadRepeat0+i*5);saved.pads[i].repeatRate=getInt(crate::PadRepeat0+i*5+1);saved.pads[i].repeatSwing=get(crate::PadRepeat0+i*5+2);saved.pads[i].repeatAccent=get(crate::PadRepeat0+i*5+3);saved.pads[i].repeatHumanize=get(crate::PadRepeat0+i*5+4);}std::ostringstream stream;crate::encodeKit(saved,stream);auto s=stream.str();out.assign(s.begin(),s.end());
+        for(int i=0;i<16;++i){saved.pads[i].level=get(1+i*stride);saved.pads[i].tune=get(2+i*stride);saved.pads[i].decay=get(3+i*stride);saved.pads[i].locked=getBool(4+i*stride);saved.pads[i].pan=get(crate::PadFx0+i*4);saved.pads[i].filter=get(crate::PadFx0+i*4+1);saved.pads[i].send=get(crate::PadFx0+i*4+2);saved.pads[i].normalize=getBool(crate::PadFx0+i*4+3);saved.pads[i].distortion=get(crate::PadDist0+i);saved.pads[i].repeat=getBool(crate::PadRepeat0+i*5);saved.pads[i].repeatRate=getInt(crate::PadRepeat0+i*5+1);saved.pads[i].repeatSwing=get(crate::PadRepeat0+i*5+2);saved.pads[i].repeatAccent=get(crate::PadRepeat0+i*5+3);saved.pads[i].repeatHumanize=get(crate::PadRepeat0+i*5+4);}std::ostringstream stream;crate::encodeKit(saved,stream);auto s=stream.str();out.assign(s.begin(),s.end());
     }
     void loadExtraState(const uint8_t*data,size_t size)override{
         if(size>262144)return;try{std::string state(reinterpret_cast<const char*>(data),size);std::istringstream in(state);auto verified=crate::decodeKit(in);(void)verified;
@@ -419,7 +420,7 @@ public:
         markRenderThread();Bank*bank;do{bank=published.load(std::memory_order_seq_cst);hazard.store(bank,std::memory_order_seq_cst);}while(bank!=published.load(std::memory_order_seq_cst));
         if(bank&&bank->generation!=audioGeneration){fx->reset();for(auto&v:voices)v.active=false;repeater.clear();audioBank=bank;audioGeneration=bank->generation;}if(!bank){hazard.store(nullptr,std::memory_order_seq_cst);return;}
         crate::VoiceControls voiceControls;std::array<crate::PadFx,16>padFx;
-        for(int p=0;p<16;++p){voiceControls.increment[p]=bank->wav[p].sampleRate/c.sampleRate*std::pow(2.,get(2+p*stride)/12.);voiceControls.gain[p]=std::pow(10.f,get(1+p*stride)/20.f);voiceControls.decay[p]=std::exp(-6.907755f/(get(3+p*stride)*.001f*float(c.sampleRate)));int id=crate::PadFx0+p*4;padFx[p]={get(id),get(id+1),get(id+2),getBool(id+3)};}
+        for(int p=0;p<16;++p){voiceControls.increment[p]=bank->wav[p].sampleRate/c.sampleRate*std::pow(2.,get(2+p*stride)/12.);voiceControls.gain[p]=std::pow(10.f,get(1+p*stride)/20.f);voiceControls.decay[p]=std::exp(-6.907755f/(get(3+p*stride)*.001f*float(c.sampleRate)));int id=crate::PadFx0+p*4;padFx[p]={get(id),get(id+1),get(id+2),getBool(id+3),get(crate::PadDist0+p)};}
         fx->begin(padFx,bank->peaks,mixSettings());
         const int layout=getInt(crate::PadLayout);if(layout!=audioLayout){repeater.clear();audioLayout=layout;}
         std::array<crate::RepeatSettings,16> repeatSettings;for(int i=0;i<16;++i){int r=crate::PadRepeat0+i*5;repeatSettings[i]={getInt(r+1),0,0,0};if(!getBool(r))for(int ch=0;ch<16;++ch)repeater.release(i,ch);}
