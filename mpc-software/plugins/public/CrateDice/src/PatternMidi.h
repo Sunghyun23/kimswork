@@ -7,7 +7,7 @@
 namespace crate {
 template<class Sequence,size_t N>
 inline void writePatternMidi(const Sequence&pattern,const std::array<int,N>&pads,int layout,double bpm,const fs::path&file,int bars=1){
- const int endTick=3840*(bars==4?4:bars==2?2:1);
+ const int endTick=3840*std::clamp(bars,1,12);
  struct Event {int tick;bool on;int note,velocity;};std::vector<Event> events;
  for(int i=0;i<pattern.count;++i){auto&h=pattern.hits[i];int pad=pads[size_t(h.lane)],note=noteForPad(pad,layout);if(pad<0||note<0)continue;int tick=std::clamp(int(std::lround(h.beat*960)),0,endTick-1);events.push_back({tick,true,note,std::clamp(int(std::lround(h.velocity*127)),1,127)});}
  // Short gates end before the next same-note attack, including dense ratchets.

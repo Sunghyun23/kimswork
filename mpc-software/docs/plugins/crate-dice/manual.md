@@ -1,6 +1,6 @@
 # Crate Dice manual
 
-Version 0.6.5 · public preview · manufacturer kim
+Version 0.6.6 · public preview · manufacturer kim
 
 Build playable drum kits from WAV folders on your MPC, generate and edit rhythms, then export a sound kit as XPM a performance as MIDI or the complete processed pattern as WAV. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
 
@@ -71,19 +71,19 @@ PATTERN uses the currently loaded kit. New projects use **16 PAD** mode. Press *
 
 Kick keeps the downbeat with varied syncopation; Snare anchors beats 2 and 4 with quieter ghosts. Other roles use separate timing windows to avoid generated onset collisions. Kick/Snare may overlap supporting instruments. Sample tails and deliberate manual edits can overlap.
 
-Use **PREVIEW** for local playback at the plugin BPM. **FOLLOW HOST** takes priority and follows MPC transport. Playback repeats the current phrase; it does not regenerate each pass. A footer status reports the active-lane count. Global Dice retains manually chosen divisions, density, roll amount and lengths; it replaces unlocked lanes’ generated seeds and manual overrides and may change which unlocked instruments are active.
+Use **PREVIEW** for local playback at the plugin BPM. **FOLLOW HOST** takes priority and follows MPC transport. Playback repeats the applied phrase; it does not regenerate each pass. In 0.6.6, Rule, Division, Density, Roll Amount, Swing, Accent, Humanize, Enabled, Mode and Length prepare the next generation; press ROLL PATTERN to apply them. Manual cell and note-property editing remains immediate. Pending controls do not change exported MIDI/WAV until applied, and both pending and applied settings survive project recall. A footer status reports the active-lane count. Global Dice retains manually chosen divisions, density, roll amount and lengths; it replaces unlocked lanes’ generated seeds and manual overrides and may change which unlocked instruments are active.
 
 ![Actual Crate Dice 0.6.1 PATTERN on MPC XL; retained sequencer layout](/images/crate-dice-pattern-0.6.1.webp)
 
 ### Individual rhythm Dice and locks
 
-The die beside a lane lock regenerates **only that lane’s complete 1/2/4-bar phrase**, replacing its manual step edits. It preserves Enabled (including OFF), Division, Density, Roll Amount, Length, all other lanes and every sample assignment. It does not automatically activate an OFF lane. A small or fixed anchor rule can produce the same visible positions with different velocities.
+The die beside a lane lock regenerates **only that lane’s complete 1/2/3/4-bar phrase**, replacing its manual step edits. It preserves Enabled (including OFF), Division, Density, Roll Amount, Length, all other lanes and every sample assignment. It does not automatically activate an OFF lane. A small or fixed anchor rule can produce the same visible positions with different velocities.
 
 Rhythm locks are independent of MAIN sample locks. They preserve generated seeds, manual steps and captured timing windows during Dice. A locked die is gray and inactive. Global Swing/Accent/Humanize are shared and still affect locked lanes. Manual edits remain available.
 
 ### Lane length and density
 
-Each lane has its own **1 BAR / 2 BARS / 4 BARS** dropdown. Short phrases repeat exactly at their local period through the longest active, loaded, non-Off lane. Disabled or missing lanes do not extend the cycle. **VIEW BAR 1–4** changes the editing window only; editing bar 3 of a one-bar lane edits that lane’s sole bar.
+In 0.6.6, each lane has direct **1 / 2 / 3 / 4** bar buttons. Generation settings wait until **ROLL PATTERN** (or that lane’s die) is pressed. Short phrases repeat exactly at their own period; the cycle closes when all active loaded lanes meet, up to twelve bars for three- and four-bar phrases. Disabled or missing lanes do not extend the cycle. **VIEW BAR** shows four bars at a time; arrows expose later cycle bars. It changes the editing window only; editing bar 3 of a one-bar lane edits that lane’s sole bar.
 
 For all non-Kick/Snare roles, C LANE offers **Division / Density / Roll Amount / Length**. Division supports straight, dotted and triplet grids. Density selects a proportion of available grid points within the lane’s private timing windows; 100% does not mean every unconstrained step. Roll Amount adds short subdivisions at eligible hits; the rule limits complexity. There is **no automatic BPM density compensation**. Set finer divisions and higher density yourself at slower tempos. Kick/Snare use Rule and Length; unused auxiliary controls are hidden.
 

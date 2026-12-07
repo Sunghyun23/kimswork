@@ -1,0 +1,17 @@
+{
+  "crate-dice-0.6.6-mpc.zip": {
+    "sha256": "92c9415ae27be88522db998362ab8dfead5ca5747e83c87b311c910548dda0ad",
+    "bytes": 3512070,
+    "entries": 509
+  },
+  "crate-dice-0.6.6-mpc-armv7.zip": {
+    "sha256": "6df4700b0e690521ddeb0dfa06b271286cfbda49a647621912f2eadd5ebd50ab",
+    "bytes": 3184081,
+    "entries": 515
+  },
+  "crate-dice-0.6.6-mpc-aarch64.zip": {
+    "sha256": "cf8225ae4220737ab9177008dd6a9cf386fc2b3ce288e8fcfa096605ac9a9b33",
+    "bytes": 3223244,
+    "entries": 515
+  }
+}

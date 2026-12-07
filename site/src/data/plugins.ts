@@ -14,9 +14,9 @@ export const plugins: Plugin[] = [
   "tagline": "Your folders. A fresh kit.",
   "summary": "Build kits from your WAV folders, shape each drum with FX and edit patterns. Export processed XPM kits, MIDI rhythms or a full-FX WAV.",
   "description": "Turn personal WAV folders into playable16-pad kits and editable drum patterns. Lock favorite sounds, shape individual drums and the master mix, then export the result into MPC.",
-  "developmentVersion": "0.6.5",
-  "image": "crate-dice-main-0.6.4.webp",
-  "imageAlt": "Actual Crate Dice0.6.4 MAIN screen on MPC XL with Level, Tune, Decay and per-pad Distortion",
+  "developmentVersion": "0.6.6",
+  "image": "crate-dice-main-0.6.6.webp",
+  "imageAlt": "Actual Crate Dice0.6.6 MAIN screen on MPC XL with Level, Tune, Decay and per-pad Distortion",
   "intro": "Start with + FOLDER, choose a sample folder and press USE THIS FOLDER. Roll Kit fills unlocked pads within their drum roles. No sample library is bundled; the screenshots show a personal test library.",
   "mapping": [
     [
@@ -100,7 +100,7 @@ export const plugins: Plugin[] = [
     },
     {
       "title": "Build a rhythm, then shape it.",
-      "text": "Edit four lanes at a time across all sixteen pads. Each lane has its own 1/2/4-bar length and rhythm Dice. Touch steps or use Q-Link for velocity, nudge, chance and ratchets."
+      "text": "Edit four lanes at a time across all sixteen pads. Each lane has its own 1/2/3/4-bar length and rhythm Dice. Touch steps or use Q-Link for velocity, nudge, chance and ratchets."
     },
     {
       "title": "Control the complexity.",
@@ -112,6 +112,10 @@ export const plugins: Plugin[] = [
     }
   ],
   "changes": [
+    {
+      "title": "0.6.6 · Set it. Then roll.",
+      "text": "Generation knobs prepare settings without rebuilding the playing rhythm. Roll Pattern applies them; direct step edits stay immediate. Pattern construction now runs outside audio processing. Direct 1/2/3/4-bar buttons replace the host menu, mixed lengths close at up to twelve bars, and Preview keeps your current knob bank."
+    },
     {
       "title": "0.6.5 · One-shots in your Dice pool.",
       "text": "Loop and BPM tags in filenames/folders keep loops out of kit randomization and MATCH ROLE. ALL WAVS retains manual access. Long crashes and textures stay eligible; existing assignments and locks are preserved. Untagged loops are not detected by audio analysis."
@@ -130,7 +134,7 @@ export const plugins: Plugin[] = [
     },
     {
       "title": "Touch sequencing across sixteen pads.",
-      "text": "Four pages of four lanes, independent 1/2/4-bar phrases, step velocity/nudge/chance/ratchets, bar copy/paste/clear and MIDI export."
+      "text": "Four pages of four lanes, independent 1/2/3/4-bar phrases, step velocity/nudge/chance/ratchets, bar copy/paste/clear and MIDI export."
     },
     {
       "title": "Less clutter. Better feedback.",
@@ -144,9 +148,9 @@ export const plugins: Plugin[] = [
   "manual": "plugins/crate-dice/manual/",
   "screenshots": [
     {
-      "image": "crate-dice-main-0.6.4.webp",
-      "alt": "Actual Crate Dice0.6.4 MAIN screen with per-pad distortion on MPC XL",
-      "caption": "Actual MPC XL0.6.4 MAIN. Independent pad SOFT/HARD/FOLD above A=Level/Tune/Decay/Pad Dist. The personal test samples are not bundled."
+      "image": "crate-dice-main-0.6.6.webp",
+      "alt": "Actual Crate Dice0.6.6 MAIN screen with per-pad distortion on MPC XL",
+      "caption": "Actual MPC XL0.6.6 MAIN. Independent pad SOFT/HARD/FOLD above A=Level/Tune/Decay/Pad Dist. The personal test samples are not bundled."
     },
     {
       "image": "crate-dice-master-0.6.4.webp",
@@ -159,15 +163,15 @@ export const plugins: Plugin[] = [
       "caption": "Actual MPC XL0.6.5: loop files remain available in ALL WAVS for manual selection, while Dice and MATCH ROLE exclude them. Personal samples are not bundled."
     },
     {
-      "image": "crate-dice-pattern-0.6.1.webp",
-      "alt": "Actual Crate Dice0.6.1 PATTERN sequencer on MPC XL",
-      "caption": "Actual MPC XL0.6.1 PATTERN, retained sequencer layout. Four visible lanes across sixteen drums, logical step highlighting and separate rhythm Dice/locks."
+      "image": "crate-dice-pattern-0.6.6.webp",
+      "alt": "Actual Crate Dice0.6.6 PATTERN with direct 1/2/3/4-bar choices on MPC XL",
+      "caption": "Actual MPC XL0.6.6 PATTERN. Direct 1/2/3/4-bar choices; generation settings wait for Roll Pattern. Manual step editing stays immediate."
     }
   ],
   "release": {
-    "version": "0.6.5",
-    "tag": "crate-dice/v0.6.5",
-    "asset": "crate-dice-0.6.5-mpc.zip",
+    "version": "0.6.6",
+    "tag": "crate-dice/v0.6.6",
+    "asset": "crate-dice-0.6.6-mpc.zip",
     "preview": true
   }
 },

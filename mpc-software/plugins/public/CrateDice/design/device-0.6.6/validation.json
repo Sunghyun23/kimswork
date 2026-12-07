@@ -1,0 +1,33 @@
+{
+  "version": "0.6.6",
+  "status": "validated release candidate",
+  "changes": [
+    "pending generation controls, apply with Roll",
+    "worker-only immutable playback snapshots",
+    "direct 1/2/3/4-bar buttons",
+    "LCM cycles up to 12 bars including MIDI EOT"
+  ],
+  "native": "full UBSan suite passed; final pending/transport regression15 checks plus5000 writes and100 Roll cycles passed",
+  "host": "18 pass / 1 known warning / 0 failures",
+  "sdk": "0 errors / 0 warnings",
+  "asan": "unavailable: allocator initialization CHECK also reproduced with empty main()",
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 638,
+    "content_files_preserved": 135,
+    "checks": [
+      "1/2/3/4 choices do not open a browser",
+      "3-bar cycle applies after Roll",
+      "Preview preserves C bank",
+      "Density85 to0 keeps old hat steps until lane Dice",
+      "lane Dice removes zero-density hat only; kick/snare unchanged",
+      "whole Roll generates and displays three-bar cycle",
+      "actual1280x800 MAIN/PATTERN screenshots"
+    ]
+  },
+  "physicalQLink": "not tested",
+  "crashCause": "live rebuild removed as suspected load path; no original device fault trace",
+  "sd": "untouched"
+}

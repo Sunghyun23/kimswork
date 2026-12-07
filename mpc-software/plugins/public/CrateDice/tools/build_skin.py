@@ -169,10 +169,10 @@ def diceButton(key,lock,b):
  return [conditional(inst(name,b),'IndexedEnabling/0/2/'+H(lock)),conditional(inst(disabled,b),'IndexedEnabling/1/2/'+H(lock))]
 def radio(text,index,count,key,b):
  x,y,w,h=map(int,b.split());name='Radio'+str(len(defs));define(name,[g.entry('radio','Button',g.button_data(plate(w,h,'selected'),plate(w,h),index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))]),heading(text,f'0 0 {w} {h}',20),g.entry('radio hit','Button',g.button_data('hit.png','hit.png',index,count),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',H(key))])]);return inst(name,b)
-def boundKnob(title,key,b,small=False):
+def boundKnob(title,key,b,small=False,gate=None):
  global counter
  counter+=1;name='CDKnob'+str(counter);x,y,w,h=map(int,b.split())
- define(name,[g.entry(title,'Knob',g.knob_filmstrip_data('knob-small.png' if small else 'knob.png',127,'Vertical'),f'0 0 {w} {h}','Yes','Show','Always')],[g.action('Mouse Down','Q-Link','Data','')])
+ define(name,[g.entry(title,'Knob',g.knob_filmstrip_data('knob-small.png' if small else 'knob.png',127,'Vertical'),f'0 0 {w} {h}','Yes','Hide' if gate else 'Show','Always',invalidating=[gate] if gate else None)],[] if gate else [g.action('Mouse Down','Q-Link','Data','')])
  return inst(name,b,H(key))
 def dynamicButton(prefix,key,handle,b):
  entry=button('',key,b);typ=next(v for k,v in next(v for k,v in entry if k=='componentData') if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');parts.insert(-1,heading(prefix,'8 0 82 40',17));parts.insert(-1,label('','94 0 194 40',17,handle,left=True));parts.insert(-1,img('caret.png','288 0 20 40'));return entry
@@ -286,9 +286,19 @@ replacements.append(O(('key',H('Repeat')),('value',['Off','On'])))
 tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['941 409 314 113']*4),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
 # Soulfi-inspired step editor: four lanes, 16 native-size touch cells, independent phrase lengths.
 logo=Image.new('RGBA',(56,44));d=ImageDraw.Draw(logo);d.ellipse((13,5,43,35),outline='#c5eaf3',width=2);d.ellipse((2,16,54,29),outline='#82d7e8',width=2);d.ellipse((44,6,50,12),fill='#74f0f5');save(logo,'seq-orbit.png')
-patternUI=[panel('0 0 1280 628','plain'),img('seq-orbit.png','20 5 56 44'),heading('CRATE DICE / PATTERN','88 5 470 45',28),heading('VIEW BAR','618 8 120 36',18),label('','1060 8 202 36',18,H('Cycle Length'))]
-for i in range(4):
- b=f'{748+i*75} 6 66 40';patternUI.extend([panel(b),heading(str(i+1),b,19)]);entry=radio(str(i+1),i,4,'View Bar',b);patternUI.append(conditional(entry,'RangedEnabling/'+str(1 if i==0 else 2 if i==1 else 4)+'/1023/1024/'+H('Cycle Length')))
+patternUI=[panel('0 0 1280 628','plain'),img('seq-orbit.png','20 5 56 44'),heading('CRATE DICE / PATTERN','88 5 470 45',28),heading('VIEW BAR','618 8 120 36',18),label('','1120 8 142 36',16,H('Cycle Length'))]
+# Show four cycle bars at a time, with local page arrows for 3/4-bar polymeters.
+for group in range(3):
+ gate='RangedEnabling/'+str(group*4)+'/'+str(group*4+3)+'/12/'+H('View Bar')
+ for offset in range(4):
+  i=group*4+offset;b=f'{748+offset*75} 6 66 40'
+  entry=radio(str(i+1),i,12,'View Bar',b)
+  entry=conditional(entry,'RangedEnabling/'+str(i+1)+'/1023/1024/'+H('Cycle Length'))
+  patternUI.append(conditional(entry,gate))
+ if group:patternUI.append(conditional(radio('<',group*4-1,12,'View Bar','676 6 56 40'),gate))
+ if group<2:
+  entry=conditional(radio('>',group*4+4,12,'View Bar','1060 6 56 40'),'RangedEnabling/'+str(group*4+5)+'/1023/1024/'+H('Cycle Length'))
+  patternUI.append(conditional(entry,gate))
 for i in range(4):patternUI.append(radio('PADS '+str(i*4+1)+' - '+str(i*4+4),i,4,'Pad Page',f'{20+i*312} 57 304 44'))
 for i in range(16):patternUI.append(heading(str(i+1),f'{324+i*58} 105 54 25',17))
 # Velocity height is data-driven, not a decorative equalizer glyph.
@@ -302,7 +312,7 @@ save(strip,'seq-velocity.png')
 sel=Image.new('RGBA',(54,54));ImageDraw.Draw(sel).rounded_rectangle((1,1,53,52),5,outline='#f1bd67',width=3);save(sel,'seq-selection.png')
 def dynamicCommand(key,handle,b,size=20):
  entry=button('',key,b);typ=next(v for k,v in next(v for k,v in entry if k=='componentData') if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');x,y,w,h=map(int,b.split());parts.insert(-1,label('',f'6 0 {w-12} {h}',size,handle,left=True));return entry
-define('CDLengthMenu',[g.entry('length choices','MenuOverlay',g.menu_overlay_data(),'0 0 1280 800','No','Show','Always')],bg='ff0c1521',hide=True)
+# Explicit local choices avoid the host's unrelated generic browser overlay.
 for row in range(4):
  y=132+row*70;patternUI.append(panel(f'20 {y} 1240 66'))
  # Direct Selected Pad binding works without a note edit, and lights the row title.
@@ -310,10 +320,9 @@ for row in range(4):
   name=f'CDLaneSelect{page}_{row}'
   define(name,[g.entry('selected lane','Button',g.button_data(plate(178,24,'selected'),plate(178,24),page*4+row,16),'0 0 178 24','No','Show','Always',remap=[('Data','Parameter 65')]),label('','6 0 166 24',18,H('Lane Title '+str(row)),left=True),g.entry('select lane hit','Button',g.button_data('hit.png','hit.png',page*4+row,16),'0 0 178 24','No','Show','Always',remap=[('Data','Parameter 65')])])
   patternUI.append(conditional(inst(name,f'24 {y} 178 24'),'IndexedEnabling/'+str(page)+'/4/'+H('Pad Page')))
- # A single touch opens the native choices; overlay owns input and hides guides.
- lengthName='CDLaneLength'+str(row);children=[panel('0 0 174 42'),label('','8 0 144 42',18,H('Lane Length '+str(row)),left=True),img('caret.png','150 0 20 40')]
- children.append(g.entry('length touch','Slider',O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','Local/2/lengthHit'+str(row))),'0 0 174 42','No','Show','Always'))
- define(lengthName,children,[g.action('Mouse Down','Show Overlay',H('Lane Length '+str(row)),'CDLengthMenu')]);patternUI.append(inst(lengthName,f'24 {y+24} 174 42'))
+ # Direct, touch-sized 1/2/4-bar choices; no native MenuOverlay dispatch.
+ for column,length in enumerate([0,1,3,2]):
+  patternUI.append(radio(str([1,2,4,3][length]),length,4,'Lane Length '+str(row),f'{24+column*44} {y+24} 42 42'))
  patternUI.append(g.entry('lane lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'210 {y+9} 48 48','No','Show','Always',remap=[('Data',H('Lane Lock '+str(row)))]))
  for page in range(4):
   for entry in diceButton('Roll Lane '+str(page*4+row+1),'Pattern Pad Lock '+str(page*4+row+1),f'264 {y+13} 40 40'):
@@ -330,7 +339,7 @@ banks=[(['VELOCITY','NUDGE','CHANCE','RATCHET'],['Velocity','Nudge','Chance','Ra
 for bank,(titles,keys) in enumerate(banks):
  children=[]
  for i,(title,key) in enumerate(zip(titles,keys)):
-  x=20+i*312;children.extend([heading(title,f'{x+76} 468 218 26',18),boundKnob(title,65 if key=='Selected Pad' else key,f'{x+12} 487 48 48',True),label('',f'{x+76} 500 218 40',25,'Parameter 65' if key=='Selected Pad' else H(key))])
+  x=20+i*312;children.extend([heading(title,f'{x+76} 468 218 26',18),boundKnob(title,65 if key=='Selected Pad' else key,f'{x+12} 487 48 48',True,'IndexedEnabling/'+str(bank)+'/4/'+H('Edit Bank')),label('',f'{x+76} 500 218 40',25,'Parameter 65' if key=='Selected Pad' else H(key))])
  if bank==2:
   lengthControls=children[-3:];define('CDLaneAux',children[:-3])
   anchor=[heading('KICK / SNARE: EDIT RULE IN B GROOVE','20 475 920 50',22)]
@@ -348,8 +357,8 @@ define('CDPattern',patternUI)
 patternTab=O(('version',3),('tabName','PATTERN'),('fnKeyIndex',1),('fnKeySubIndex',0),('qlinkBoundsData',['20 465 1240 80']*4),('componentName','CDPattern'),('initialSize','0 0 1280 628'),('scale',1.0))
 for key in ['Kick Rule','Snare Rule','Hat Rule','Perc Rule','Pattern Rule Q 1']:replacements.append(O(('key',H(key)),('value',['Off','Sparse','Groove','Busy'])))
 for key in ['Hat Division','Pattern Division']:replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
-for row in range(4):replacements.append(O(('key',H('Lane Length '+str(row))),('value',['1 BAR','2 BARS','4 BARS'])))
-for key,values in [('Ratchet',['1x','2x','3x','4x','6x','8x']),('Selected Length',['1 BAR','2 BARS','4 BARS']),('Pattern Mode',['4 PART','16 PAD']),('Selected Pattern On',['Off','On']),('Follow Host',['Off','On']),('Pattern Preview',['Off','On']),('Velocity',[str(i) for i in range(1,128)]),('Nudge',[str(i)+' ms' for i in range(-50,51)]),('Chance',[str(i)+'%' for i in range(101)]),('Density',[str(i)+'%' for i in range(101)]),('Roll Amount',[str(i)+'%' for i in range(101)])]:replacements.append(O(('key',H(key)),('value',values)))
+for row in range(4):replacements.append(O(('key',H('Lane Length '+str(row))),('value',['1 BAR','2 BARS','4 BARS','3 BARS'])))
+for key,values in [('Ratchet',['1x','2x','3x','4x','6x','8x']),('Selected Length',['1 BAR','2 BARS','4 BARS','3 BARS']),('Pattern Mode',['4 PART','16 PAD']),('Selected Pattern On',['Off','On']),('Follow Host',['Off','On']),('Pattern Preview',['Off','On']),('Velocity',[str(i) for i in range(1,128)]),('Nudge',[str(i)+' ms' for i in range(-50,51)]),('Chance',[str(i)+'%' for i in range(101)]),('Density',[str(i)+'%' for i in range(101)]),('Roll Amount',[str(i)+'%' for i in range(101)])]:replacements.append(O(('key',H(key)),('value',values)))
 tui=O(('pageData',O(('version',1),('componentDefinitions',O(('version',2),('importFiles',[]),('localComponentDefinitions',defs))),('replacementStrings',replacements),('info',O(('version',1),('type','CompleteDescription'))),('tabs',[tab,patternTab]))))
 q={i:-1 for i in range(1,17)}
 for number,key in zip([13,9,5,1],['Level','Tune','Decay','Pad Dist']):q[number]=names[key]

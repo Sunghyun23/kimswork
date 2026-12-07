@@ -1,12 +1,12 @@
 # Crate Dice
 
-**0.6.5 public preview** · manufacturer **kim** · permanent UID **K5br**
+**0.6.6 public preview** · manufacturer **kim** · permanent UID **K5br**
 
 A folder-based 16-pad drum sampler, kit randomizer and touch pattern sequencer for MPC standalone. Bring your own WAV folders; no sample library is bundled.
 
 - Index up to 32 source folders recursively; constrain each drum by role and source.
 - Roll the kit or one sound. Independent sample and rhythm locks protect favorites.
-- Edit all 16 rhythm lanes across four pages, with individual 1/2/4-bar phrases.
+- Edit all 16 rhythm lanes across four pages, with individual 1/2/3/4-bar phrases.
 - Straight/dotted/triplet grids, manual density, short rolls, velocity, nudge, chance and ratchets.
 - Per-pad Normalize, Pan, Filter, Room Send and Distortion; separate master effects.
 - Save reference/portable sound kits. Export processed XPM sounds, MIDI rhythms or a full-FX WAV.
@@ -74,3 +74,7 @@ Physical Q-Link rotation, physical held-pad Repeat, native project recall, physi
 ## License
 
 Project code: MIT (`LICENSE`). Build-time Space Grotesk: SIL OFL 1.1 (`design/typography/OFL.txt`); the pinned official SDK is separately MIT. User samples retain their own licenses. Personal libraries, kits, exports, QA traces and credentials are not bundled.
+
+### New in 0.6.6
+
+Pattern-generation knobs now prepare settings. Press **ROLL PATTERN** to apply them, or use an individual lane die for that lane. Playback and exported MIDI/WAV keep the applied pattern until then. Manual step editing still takes effect immediately. Row-local **1 / 2 / 3 / 4** length buttons replace the native menu. Mixed three- and four-bar lanes meet every twelve bars; View Bar arrows expose later bars. Applied patterns and pending settings are both preserved in MPC project state. Pattern construction now runs only on the worker, outside audio processing. Hardware acceptance is recorded separately in design/device-0.6.6.

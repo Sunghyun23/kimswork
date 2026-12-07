@@ -27,7 +27,7 @@ assert mapping['Q-Link 8']==-1 and mapping['Q-Link 4']==-1
 assert defs['CDExportMenu']['hideQLinkBounds'] is True
 knobs=[value for key,value in defs.items() if key.startswith('CDKnob')]
 assert len(knobs)==30
-assert all('Q-Link' in json.dumps(value) for value in knobs), 'Touch must select its own mapped Q-Link bank'
+assert all(('Q-Link' in json.dumps(value)) or ('Edit Bank' not in json.dumps(value) and 'IndexedEnabling/' in json.dumps(value)) for value in knobs), 'Pattern knobs must gate their own hit widget; main knobs select their mapped Q-Link bank'
 print('Skin assets, 16 independent48px locks, overlays and Q-Link routing passed')
 
 for definition in knobs:
@@ -42,7 +42,7 @@ assert len(q["Screen Mode Q-Links"]["map"])==2
 sequence=defs["CDPattern"]["componentsData"]
 assert len([e for e in sequence if e["componentData"].get("data",{}).get("onImage")=="lock-on.png"])==4
 assert len([name for name in defs if name.startswith("CDStepCell")])==64
-assert defs["CDLengthMenu"]["hideQLinkBounds"] is True
+assert "CDLengthMenu" not in defs, "Length choices must never open the host browser"
 
 assert defs["CDLaneAnchor"]["hideQLinkBounds"] is True
 
@@ -89,3 +89,11 @@ for bank,handle in [(0,'Pad Dist Type'),(2,'Master Dist Type')]:
   assert entry['bounds']['bounds'].split()[2:]==['60','40']
   assert ('Parameter '+str(ids[handle])) in json.dumps(defs[entry['componentData']['type']])
 print('Pad/master SOFT/HARD/FOLD touch groups bind separate type handles; amount Q-Links unchanged')
+
+patternKnobs=[v for v in knobs if not v.get('actions')]
+assert len(patternKnobs)==16
+for value in patternKnobs:
+ hit=value['componentsData'][0]
+ assert hit['bounds']['showWhenDataModelInvalid']=='Hide'
+ assert len(hit['bounds']['additionalInvalidatingHandles'])==1
+print('16 pattern touch knobs gate their own hit surface and never select a hidden Q-Link bank')

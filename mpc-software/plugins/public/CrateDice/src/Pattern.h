@@ -10,8 +10,8 @@ struct PatternSettings {std::array<int,4> rules{{2,2,2,1}};int division=3;float 
 struct PatternHit {double beat=0;int lane=0;float velocity=0;int chance=100;uint16_t key=0;bool edited=false;uint8_t gridBar=255;};
 // gridBar255 marks old/unaddressed hits. Lower10 key bits are the logical
 // pad/local-bar/cell address; upper bits identify a sub-hit, never its timing.
-inline int hitGridBar(const PatternHit&h){return h.gridBar<4?int(h.gridBar):std::clamp(int(h.beat/4),0,3);}
-inline int hitGridStep(const PatternHit&h){return h.gridBar<4?int(h.key%16):std::clamp(int(std::fmod(h.beat,4.)*4+1.e-8),0,15);}
+inline int hitGridBar(const PatternHit&h){return h.gridBar<12?int(h.gridBar):std::clamp(int(h.beat/4),0,11);}
+inline int hitGridStep(const PatternHit&h){return h.gridBar<12?int(h.key%16):std::clamp(int(std::fmod(h.beat,4.)*4+1.e-8),0,15);}
 struct Pattern {std::array<PatternHit,128> hits{};int count=0;};
 inline Pattern makePattern(const PatternSettings&s){
  Pattern p;uint32_t state=s.seed?s.seed:1;auto draw=[&](){state^=state<<13;state^=state>>17;state^=state<<5;return state;};

@@ -50,8 +50,8 @@ inline void appendParams(mpc::Plugin& p){
  for(int i=0;i<128;++i)add(mpc::boolParam(("pattern_mini_"+std::to_string(i)).c_str(),("Pattern Mini "+std::to_string(i)).c_str(),false));
  for(int i=0;i<16;++i)add(mpc::boolParam(("selected_pattern_cell_"+std::to_string(i)).c_str(),("Selected Pattern Cell "+std::to_string(i)).c_str(),false));
 
- for(int i=0;i<16;++i)add(mpc::choiceParam(("pattern_length_"+std::to_string(i)).c_str(),("Pattern Length "+std::to_string(i+1)).c_str(),{"1 Bar","2 Bars","4 Bars"},0));
- add(mpc::choiceParam("pattern_length_proxy","Selected Length",{"1 Bar","2 Bars","4 Bars"},0));add(mpc::choiceParam("pattern_bar","View Bar",{"1","2","3","4"},0));
+ for(int i=0;i<16;++i)add(mpc::choiceParam(("pattern_length_"+std::to_string(i)).c_str(),("Pattern Length "+std::to_string(i+1)).c_str(),{"1 Bar","2 Bars","4 Bars","3 Bars"},0));
+ add(mpc::choiceParam("pattern_length_proxy","Selected Length",{"1 Bar","2 Bars","4 Bars","3 Bars"},0));add(mpc::choiceParam("pattern_bar","View Bar",{"1","2","3","4","5","6","7","8","9","10","11","12"},0));
 
 
  for(int i=0;i<1024;++i)add(mpc::intParam(("editor_data_"+std::to_string(i)).c_str(),("Step Data "+std::to_string(i)).c_str(),0,8388607,0));
@@ -59,7 +59,7 @@ inline void appendParams(mpc::Plugin& p){
  add(mpc::intParam("editor_velocity","Velocity",1,127,96));add(mpc::intParam("editor_nudge","Nudge",-50,50,0));add(mpc::intParam("editor_chance","Chance",0,100,100));add(mpc::choiceParam("editor_ratchet","Ratchet",{"1x","2x","3x","4x","6x","8x"},0));
  for(int i=0;i<4;++i)add(mpc::boolParam(("editor_row_"+std::to_string(i)).c_str(),("Select Lane "+std::to_string(i)).c_str(),false));
  for(int i=0;i<64;++i)add(mpc::boolParam(("editor_tap_"+std::to_string(i)).c_str(),("Edit Cell "+std::to_string(i)).c_str(),false));
- for(int i=0;i<4;++i)add(mpc::choiceParam(("editor_length_"+std::to_string(i)).c_str(),("Lane Length "+std::to_string(i)).c_str(),{"1 Bar","2 Bars","4 Bars"},0));
+ for(int i=0;i<4;++i)add(mpc::choiceParam(("editor_length_"+std::to_string(i)).c_str(),("Lane Length "+std::to_string(i)).c_str(),{"1 Bar","2 Bars","4 Bars","3 Bars"},0));
  for(int i=0;i<4;++i)add(mpc::boolParam(("editor_lock_"+std::to_string(i)).c_str(),("Lane Lock "+std::to_string(i)).c_str(),false));
  for(int i=0;i<64;++i)add(mpc::floatParam(("editor_cell_"+std::to_string(i)).c_str(),("Cell Level "+std::to_string(i)).c_str(),0,1,0));
  for(int i=0;i<4;++i)text("editor_title_"+std::to_string(i),"Lane Title "+std::to_string(i));text("editor_context","Edit Context");text("editor_cycle","Cycle Length");add(mpc::boolParam("editor_copy","Copy Bar",false));add(mpc::boolParam("editor_clear","Clear Bar",false));

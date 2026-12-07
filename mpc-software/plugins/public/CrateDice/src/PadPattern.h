@@ -2,9 +2,11 @@
 #pragma once
 #include "Core.h"
 #include "Pattern.h"
+#include <numeric>
+inline int cratePatternBars(int index){return index==3?3:1<<std::clamp(index,0,2);}
 namespace crate {
 struct PadPatternSetting {bool enabled=false,locked=false;int rule=2,division=3;uint32_t seed=1;int bars=1;int density=60,roll=20;uint16_t ownerMask=0;bool ownSeed=false;};
-struct PerformancePattern {std::array<PatternHit,8192> hits{};int count=0;int bars=1;};
+struct PerformancePattern {std::array<PatternHit,24576> hits{};int count=0;int bars=1;};
 struct OneBarPerformancePattern {std::array<PatternHit,2048> hits{};int count=0;std::array<uint16_t,16> ownerMasks{};};
 inline uint32_t patternDraw(uint32_t&state){if(!state)state=1;state^=state<<13;state^=state>>17;state^=state<<5;return state;}
 inline bool rhythmAnchor(Role role){return role==Role::Kick||role==Role::Snare;}
@@ -58,7 +60,7 @@ inline void makePadPatternInto(PerformancePattern&out,const PatternSettings&glob
  for(int pad=0;pad<16;++pad){auto r=roles[pad];int group=r==Role::Kick?0:r==Role::Snare?1:(r==Role::ClosedHat||r==Role::Hat)?2:r==Role::Perc?3:-1;
   enabled[pad]=(available&(1u<<pad))&&(sixteen?(settings[pad].enabled&&settings[pad].rule>0&&r!=Role::Loop):(group>=0&&!found[size_t(group)]&&global.rules[size_t(group)]>0));
   if(!sixteen&&group>=0&&(available&(1u<<pad)))found[size_t(group)]=true;
-  lengths[pad]=settings[pad].bars==4?4:settings[pad].bars==2?2:1;if(enabled[pad])out.bars=std::max(out.bars,lengths[pad]);
+  lengths[pad]=std::clamp(settings[pad].bars,1,4);if(enabled[pad])out.bars=std::lcm(out.bars,lengths[pad]);
  }
  for(int bar=0;bar<out.bars;++bar){auto local=settings;
   // A lane's local bar determines its seed, so a short phrase repeats exactly.
