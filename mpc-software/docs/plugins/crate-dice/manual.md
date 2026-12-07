@@ -1,6 +1,6 @@
 # Crate Dice manual
 
-Version 0.6.4 · public preview · manufacturer kim
+Version 0.6.5 · public preview · manufacturer kim
 
 Build playable drum kits from WAV folders on your MPC, generate and edit rhythms, then export a sound kit as XPM a performance as MIDI or the complete processed pattern as WAV. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
 
@@ -25,7 +25,9 @@ The bottom row is pads 1–4; the top row is 13–16. Default roles are Kick/Sna
 
 ## Folders and sample classification
 
-**LIBRARY** or **SOURCE FOLDERS** manages up to 32 source roots. Enable, disable, rescan or remove roots; removal never deletes original files. Classification checks filenames, then nearby folder names within the selected root. Recognized roles include kick, snare, clap, snap, open/closed hat, percussion, tom, crash, ride, FX, texture and sub. Short aliases such as `bd` and `sd` must be separate tokens. Ambiguous hats are not guessed as open or closed. Loops are excluded from random kit generation. This is name/path classification, not acoustic analysis.
+**LIBRARY** or **SOURCE FOLDERS** manages up to 32 source roots. Enable, disable, rescan or remove roots; removal never deletes original files. Classification checks filenames, then nearby folder names within the selected root. Recognized roles include kick, snare, clap, snap, open/closed hat, percussion, tom, crash, ride, FX, texture and sub. Short aliases such as `bd` and `sd` must be separate tokens. Ambiguous hats are not guessed as open or closed. Loop-tagged WAVs are excluded from Roll Kit, individual sound Dice, MATCH ROLE and sample arrows. Detection uses folder/file tokens `loop`, `loops`, `drumloop`, `drumloops`, `toploop`, `toploops`, the existing `break`/`breaks` tags, and explicit BPM notation such as `120bpm`, `BPM120` or `120 BPM` (30–400). Loop evidence is checked through the full file path, including the selected source folder's ancestors. Duration is not a filter: long crashes and textures remain usable. Untagged loops may still be treated as one-shots; this is name/path classification, not acoustic analysis.
+
+**CHOOSE → ALL WAVS** includes these files for explicit manual selection. Existing assignments are preserved. Manual assignment or pad-role editing never removes the file's loop exclusion from future Dice.
 
 The selected pad’s **SOURCE** restricts it to one source or **ALL ACTIVE SOURCES**; **ROLE** changes its drum family. **CHOOSE → MATCH ROLE** lists matching candidates; **ALL WAVS** permits manual selection from other indexed files. Lists use PREV/NEXT pages. X or outside touch closes a sidebar. Empty rows and unused Q-Link guides are hidden.
 
@@ -124,7 +126,7 @@ Exporting samples does not grant new redistribution rights. Personal commercial 
 
 ## Verification and limits
 
-0.6.4 passes native/ARM32/ARM64 builds, SDK validation and the automated regression suite. Host simulation reports **18 PASS /1 WARN /0 FAIL**: non-parameter kit-state normalization on re-save; all2,322parameters restore.98,496XPM-FX assertions cover mono/stereo and multiple sample rates. Humanized hits retain logical cell addresses for display/erase; cursor publication uses a single audio-derived bar/step snapshot.
+0.6.5 passes native/ARM32/ARM64 builds, SDK validation and the automated regression suite. Host simulation reports **18 PASS /1 WARN /0 FAIL**: non-parameter kit-state normalization on re-save; all2,322parameters restore.98,496XPM-FX assertions cover mono/stereo and multiple sample rates. Humanized hits retain logical cell addresses for display/erase; cursor publication uses a single audio-derived bar/step snapshot.
 
 Actual MPC XL OS3.10.1.12 checks cover pad/master FX, independent pad amounts, MAIN/PATTERN export dialogs and step alignment. The same14-sound kit was exported dry and with kick Filter/Distortion: all dependencies resolved,13unmodified drum WAVs were byte-identical, and the processed kick matched the shared-DSP calculation within2.38419e−7. Full-FX WAV export was also checked on0.6.1.548installed/original files matched readback;85personalContent files were preserved. No SD access. Earlier individual Dice/lock/pad-selection acceptance remains applicable.
 

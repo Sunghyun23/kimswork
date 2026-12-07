@@ -46,7 +46,7 @@ Install developer dependencies from `mpc-software/requirements-dev.txt`. Follow 
 
 ## Crate Dice
 
-[Crate Dice](https://kimswork.app/plugins/crate-dice/) is a folder-based 16-pad drum sampler and touch pattern sequencer by kim. Version0.6.4 public preview adds independent SOFT/HARD/FOLD pad/master distortion, per-pad normalization/Distortion/Filter/Pan, master FX, full-FX WAV export and processed XPM kits, alongside individual sound/rhythm Dice, locks and touch sequencing. No sample library is bundled. See the [manual](mpc-software/docs/plugins/crate-dice/manual.md) and [verification](mpc-software/plugins/public/CrateDice/validation.json) for actual MPC XL tests and remaining physical-input limits.
+[Crate Dice](https://kimswork.app/plugins/crate-dice/) is a folder-based 16-pad drum sampler and touch pattern sequencer by kim. Version0.6.5 public preview excludes loop/BPM-tagged files from randomization and provides independent SOFT/HARD/FOLD pad/master distortion, per-pad normalization/Distortion/Filter/Pan, master FX, full-FX WAV export and processed XPM kits, alongside individual sound/rhythm Dice, locks and touch sequencing. No sample library is bundled. See the [manual](mpc-software/docs/plugins/crate-dice/manual.md) and [verification](mpc-software/plugins/public/CrateDice/validation.json) for actual MPC XL tests and remaining physical-input limits.
 
 ## Products
 

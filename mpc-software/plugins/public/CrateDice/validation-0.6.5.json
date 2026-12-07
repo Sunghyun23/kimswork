@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-07",
+  "version": "0.6.5",
+  "status": "verified candidate; publication approved",
+  "parameters": 2322,
+  "parameter_changes": false,
+  "dsp_changes": false,
+  "uid": "K5br",
+  "builds": [
+    "native",
+    "arm32",
+    "arm64"
+  ],
+  "sdk": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "host": {
+    "pass": 18,
+    "warnings": 1,
+    "failures": 0,
+    "warning": "Known extra-kit-state normalization on re-save; parameter restore passes."
+  },
+  "tests": {
+    "loop_library": 1564,
+    "full_native_suite": "PASS; native-tests.txt",
+    "skin_routing": "PASS; unchanged Q-Link map"
+  },
+  "policy": {
+    "evidence": "file/folder tokens loop/loops/drumloop/drumloops/toploop/toploops/break/breaks; explicit30-400BPM markers",
+    "duration_cutoff": false,
+    "all_wavs": "Manual loop selection remains available.",
+    "existing_assignments": "Preserved; locks respected.",
+    "manual_role_change": "Immutable catalog loop marker prevents re-entry into Dice pool.",
+    "limits": "Untagged loops are not detected by audio analysis."
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "storage": "internal NVMe",
+    "sd_access": false,
+    "remote_touch": [
+      "New instance reloaded via NONE/Crate Dice without app restart.",
+      "MATCH ROLE kick list starts with one-shots;9pages.",
+      "ALL WAVS list begins with loops;33pages.",
+      "Selected first loop manually and confirmed assignment.",
+      "Individual pad Dice replaces manual loop with a one-shot kick.",
+      "Locked manual loop retained through global Roll Kit while13other pads changed.",
+      "Unlock then individual Dice returns to one-shot; MATCH ROLE still9pages.",
+      "Existing QA kit reloaded, library preserved; HARD kick/FOLD snare confirmed after selection."
+    ],
+    "preserved_content_files": 135,
+    "staged_files_sha256_matched": 611,
+    "clean_runtime_files_sha256_matched": 480
+  },
+  "limitations": [
+    "Physical pad/Q-Link, hardware CPU and latency were not newly tested.",
+    "Existing project recall and exported kit performance not newly tested."
+  ]
+}

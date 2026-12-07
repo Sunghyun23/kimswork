@@ -296,3 +296,5 @@ Groove Dice1.5.1 and Crate Press0.2.4 native lists/selection were verified worki
 2026-12-07 owner explicitly authorizes pushing and publishing Crate Dice0.6.4 public preview plus website/manual and real MAIN/master screenshot updates. Preserve private content exclusion and documented hardware limits. Final publication identifiers belong in CrateDice/release-0.6.4.json.
 
 2026-12-07 Crate Dice0.6.4preview publication complete from24ead4eb6df34bd26bebeb1c8125291e56507366. ZIP482entries/480runtimefiles/zeroaudio, anonymousSHAverified; Pages47746195056success,534localreferences and7livepage/imagehashesmatch. ActualMAIN/master0.6.4screens public. Source/ZIP/siteupdated; NVMe592stagedSHAverified,116Contentpreserved;SDuntouched. Evidence CrateDice/release-0.6.4.json.
+
+2026-12-07 owner authorizes Crate Dice0.6.5 name/path loop exclusion, testing, NVMe install and publication/site updates. No duration cutoff. Immutable catalog loop evidence survives manual role changes; loop files remain manually accessible only via ALL WAVS, and existing kit assignments/locks remain intact. Parameters2322/UID/skin/DSP unchanged; no SD access.

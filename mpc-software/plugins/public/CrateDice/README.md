@@ -1,6 +1,6 @@
 # Crate Dice
 
-**0.6.4 public preview** · manufacturer **kim** · permanent UID **K5br**
+**0.6.5 public preview** · manufacturer **kim** · permanent UID **K5br**
 
 A folder-based 16-pad drum sampler, kit randomizer and touch pattern sequencer for MPC standalone. Bring your own WAV folders; no sample library is bundled.
 
@@ -11,7 +11,13 @@ A folder-based 16-pad drum sampler, kit randomizer and touch pattern sequencer f
 - Per-pad Normalize, Pan, Filter, Room Send and Distortion; separate master effects.
 - Save reference/portable sound kits. Export processed XPM sounds, MIDI rhythms or a full-FX WAV.
 
-## New in 0.6.4
+## New in 0.6.5
+
+Loop-tagged WAVs stay out of Roll Kit, individual Dice, MATCH ROLE and sample stepping. Detection uses folder/file tokens (`loop`, `loops`, `drumloop`, `toploop` and plurals), existing `break`/`breaks` tags and explicit BPM notation such as `120bpm`, `BPM120` or `120 BPM` (30–400). Duration is not used, so long crashes/textures remain eligible. Untagged loops cannot be identified by this name-based rule.
+
+**CHOOSE → ALL WAVS** still allows manual loop selection. Existing assignments/locks and sound settings stay intact. Selecting a loop or changing its pad role does not make it eligible for future Dice.
+
+## Distortion types (0.6.4)
 
 Independent **SOFT / HARD / FOLD** types for every drum and the master. Use MAIN **A SOUND** for the selected drum and **C MASTER FX** for the mix; amounts remain A4/C2. Touch the type buttons above the knobs. SOFT retains the previous sound; HARD clips aggressively; FOLD folds the waveform. New v6 kits save pad types and older kits default to SOFT. Master type belongs to host/project state. XPM prints the pad type; WAV includes pad and master types.
 

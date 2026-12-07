@@ -23,7 +23,7 @@ thread_local bool internalChange=false;
 struct InternalScope{bool old=internalChange;InternalScope(){internalChange=true;}~InternalScope(){internalChange=old;}};
 using Bank=crate::AudioBank;
 using Voice=crate::AudioVoice;
-mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=604;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
+mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=605;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
 std::string caption(std::string s,size_t limit=30){if(s.size()<=limit)return s;return s.substr(0,limit/2-2)+"..."+s.substr(s.size()-(limit-limit/2-1));}
 }
 class CrateDice final:public mpc::Plugin{
@@ -68,11 +68,11 @@ class CrateDice final:public mpc::Plugin{
     void put(int i,float value){InternalScope scope;const auto before=getNormalised(i);set(i,value);if(before!=getNormalised(i)){changed[size_t(i)].store(true);if(patternParameter(i))patternRevision.fetch_add(1,std::memory_order_relaxed);}}
     void pullPadValues(){for(int i=0;i<16;++i){auto&p=model.pads[i];p.level=get(1+i*stride);p.tune=get(2+i*stride);p.decay=get(3+i*stride);p.locked=getBool(4+i*stride);p.pan=get(crate::PadFx0+i*4);p.filter=get(crate::PadFx0+i*4+1);p.send=get(crate::PadFx0+i*4+2);p.normalize=getBool(crate::PadFx0+i*4+3);p.distortion=get(crate::PadDist0+i);p.distortionMode=getInt(crate::PadDistMode0+i);p.repeat=getBool(crate::PadRepeat0+i*5);p.repeatRate=getInt(crate::PadRepeat0+i*5+1);p.repeatSwing=get(crate::PadRepeat0+i*5+2);p.repeatAccent=get(crate::PadRepeat0+i*5+3);p.repeatHumanize=get(crate::PadRepeat0+i*5+4);}}
     void pushPadValues(){for(int i=0;i<16;++i){auto&p=model.pads[i];put(1+i*stride,p.level);put(2+i*stride,p.tune);put(3+i*stride,p.decay);put(4+i*stride,p.locked?1:0);put(crate::PadFx0+i*4,p.pan);put(crate::PadFx0+i*4+1,p.filter);put(crate::PadFx0+i*4+2,p.send);put(crate::PadFx0+i*4+3,p.normalize?1:0);put(crate::PadDist0+i,p.distortion);put(crate::PadDistMode0+i,float(p.distortionMode));put(crate::PadRepeat0+i*5,p.repeat?1:0);put(crate::PadRepeat0+i*5+1,float(p.repeatRate));put(crate::PadRepeat0+i*5+2,p.repeatSwing);put(crate::PadRepeat0+i*5+3,p.repeatAccent);put(crate::PadRepeat0+i*5+4,p.repeatHumanize);}}
-    void refreshPool(){sampleItems.clear();const auto&p=model.pads[selected()];for(size_t i=0;i<catalog.samples.size();++i){const auto&s=catalog.samples[i];if(s.role==crate::Role::Loop)continue;if(((view==3&&getBool(crate::AllSamples))||p.role==crate::Role::Unknown||s.role==p.role)&&(p.source.empty()||s.root==p.source))sampleItems.push_back(i);}}
+    void refreshPool(){sampleItems.clear();const auto&p=model.pads[selected()];for(size_t i=0;i<catalog.samples.size();++i){const auto&s=catalog.samples[i];if(crate::loopSample(s)&&!(view==3&&getBool(crate::AllSamples)))continue;if(((view==3&&getBool(crate::AllSamples))||p.role==crate::Role::Unknown||s.role==p.role)&&(p.source.empty()||s.root==p.source))sampleItems.push_back(i);}}
     void scanSources(){
         message="Scanning source folders...";put(crate::Busy,1);publishUI(false);catalog=crate::scan(sources);
         // A saved/manual pad role is an explicit hint for that file, not an acoustic guess.
-        for(const auto&p:model.pads)if(!p.sample.empty())for(auto&s:catalog.samples)if(s.path==p.sample&&s.role!=crate::Role::Loop)s.role=p.role;
+        for(const auto&p:model.pads)if(!p.sample.empty())for(auto&s:catalog.samples)if(s.path==p.sample&&!crate::loopSample(s))s.role=p.role;
         refreshPool();put(crate::Busy,0);message=std::to_string(catalog.samples.size())+" WAV files indexed";
         if(catalog.truncated)message="Catalog limited to 50,000 files";
         else if(!catalog.errors.empty())message="Indexed with "+std::to_string(catalog.errors.size())+" warnings";

@@ -22,10 +22,20 @@ inline std::string words(std::string s) {
     return " "+s+" ";
 }
 inline bool token(const std::string& s,const std::string& t) {return s.find(" "+t+" ")!=std::string::npos;}
+// Filename/path evidence only: long one-shots must not be rejected by duration.
+inline bool loopPart(const std::string& part) {
+    const auto s=words(fs::path(part).stem().string());
+    for(const auto* t:{"loop","loops","drumloop","drumloops","toploop","toploops","break","breaks"})if(token(s,t))return true;
+    std::istringstream in(s);std::vector<std::string> ts;std::string t;while(in>>t)ts.push_back(t);
+    auto tempo=[](const std::string& v){if(v.empty()||v.size()>3||!std::all_of(v.begin(),v.end(),[](char c){return c>='0'&&c<='9';}))return false;int n=std::stoi(v);return n>=30&&n<=400;};
+    for(size_t i=0;i<ts.size();++i){const auto&v=ts[i];if(v.size()>3&&((v.compare(0,3,"bpm")==0&&tempo(v.substr(3)))||(v.compare(v.size()-3,3,"bpm")==0&&tempo(v.substr(0,v.size()-3)))))return true;if(v=="bpm"&&((i&&tempo(ts[i-1]))||(i+1<ts.size()&&tempo(ts[i+1]))))return true;}
+    return false;
+}
+inline bool loopPath(const fs::path& path){for(const auto&part:path)if(loopPart(part.string()))return true;return false;}
 inline Role classifyPart(const std::string& part) {
     const auto s=words(part);
     auto any=[&](std::initializer_list<const char*> ts){for(auto t:ts) if(token(s,t))return true;return false;};
-    if(any({"loop","loops","break","breaks"}))return Role::Loop;
+    if(loopPart(part))return Role::Loop;
     if(any({"ohh","openhat","openhats"}) || (any({"open"})&&any({"hat","hats","hihat","hihats"})))return Role::OpenHat;
     if(any({"chh","closedhat","closedhats"}) || (any({"closed","close"})&&any({"hat","hats","hihat","hihats"})))return Role::ClosedHat;
     if(any({"kick","kicks","bd","bassdrum"}))return Role::Kick;
@@ -43,7 +53,7 @@ inline Role classifyPart(const std::string& part) {
     return Role::Unknown;
 }
 inline Role classify(const fs::path& relative) {
-    for(const auto& part:relative)if(classifyPart(part.string())==Role::Loop)return Role::Loop;
+    if(loopPath(relative))return Role::Loop;
     auto role=classifyPart(relative.stem().string());
     if(role!=Role::Unknown&&role!=Role::Hat)return role;
     const auto filenameRole=role;
@@ -52,7 +62,8 @@ inline Role classify(const fs::path& relative) {
     }
     return filenameRole;
 }
-struct Sample {fs::path path;Role role;fs::path root;};
+struct Sample {fs::path path;Role role;fs::path root;bool loop=false;};
+inline bool loopSample(const Sample&s){return s.loop||s.role==Role::Loop;}
 struct Source {fs::path path;bool enabled=true;};
 struct Catalog {std::vector<Sample> samples;std::vector<std::string> errors;bool truncated=false;};
 inline Catalog scan(const std::vector<Source>& sources,size_t maxFiles=50000) {
@@ -73,7 +84,7 @@ inline Catalog scan(const std::vector<Source>& sources,size_t maxFiles=50000) {
             if(c.samples.size()>=maxFiles){c.truncated=true;return c;}
             std::ifstream in(file,std::ios::binary);char header[12]{};in.read(header,12);
             if(in.gcount()!=12||std::string(header,4)!="RIFF"||std::string(header+8,4)!="WAVE") {c.errors.push_back("Invalid WAV: "+file.filename().string());continue;}
-            c.samples.push_back({file,classify(root.filename()/file.lexically_relative(root)),root});
+            c.samples.push_back({file,classify(root.filename()/file.lexically_relative(root)),root,loopPath(file)});
         }
     }
     std::sort(c.samples.begin(),c.samples.end(),[](const Sample&a,const Sample&b){return a.path<b.path;});return c;
@@ -91,7 +102,7 @@ inline RollReport roll(Kit& kit,const Catalog& c,uint32_t seed) {
     for(int i=0;i<16;++i) {
         auto& p=kit.pads[i];if(p.locked){++report.locked;continue;}
         std::vector<const Sample*> candidates;
-        for(const auto& s:c.samples)if(s.role==p.role&&s.role!=Role::Unknown&&s.role!=Role::Loop && (p.source.empty()||s.root==p.source) && (p.role!=Role::Perc||!usedPerc.count(s.path)))candidates.push_back(&s);
+        for(const auto& s:c.samples)if(s.role==p.role&&s.role!=Role::Unknown&&!loopSample(s) && (p.source.empty()||s.root==p.source) && (p.role!=Role::Perc||!usedPerc.count(s.path)))candidates.push_back(&s);
         if(candidates.empty()){report.missing.push_back(i);continue;}
         if(candidates.size()>1)candidates.erase(std::remove_if(candidates.begin(),candidates.end(),[&](const Sample*s){return s->path==p.sample;}),candidates.end());
         const auto& next=*candidates[std::uniform_int_distribution<size_t>(0,candidates.size()-1)(rng)];
