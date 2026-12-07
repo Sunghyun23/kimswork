@@ -153,7 +153,7 @@ def button(text,key,b,kind='dark',enabled=None):
  counter+=1;name='CDButton'+str(counter);local='Local/2/cdPress'+str(counter);x,y,w,h=map(int,b.split())
  children=[g.entry('press artwork','Button',g.button_data(plate(w,h,'amber'),plate(w,h,kind),1,1),f'0 0 {w} {h}','No','Show','Always',remap=[('Data',local)]),img(textImage(text,w,h,22,'#08232e' if kind=='amber' else '#edf5ff'),f'0 0 {w} {h}')]
  surface=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','ResetOnGestureEnd/'+local))
- if text in ('LIBRARY','LOAD KIT','SAVE KIT','ROLL KIT','EXPORT XPM'):
+ if text in ('LIBRARY','LOAD KIT','SAVE KIT','ROLL KIT','EXPORT XPM','EXPORT'):
   children[1]=img(textImage(text,w-56,h,23,'#08232e' if kind=='amber' else '#edf5ff'),f'48 0 {w-56} {h}');children.append(img(('dice-on.png' if kind=='amber' else 'dice-off.png') if text=='ROLL KIT' else 'footer-'+text.split()[0].lower()+'.png',f'14 {(h-32)//2} 32 32'))
  children.append(g.entry('press hit','Slider',surface,f'0 0 {w} {h}','No','Show','Always'))
  define(name,children,[g.action('Mouse Down','Toggle Switch',H(key),''),g.action('Mouse Down','Toggle Switch',local,'')])
@@ -196,13 +196,20 @@ for row in range(4):
   main.append(g.entry('pad lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'{x+8} {y+8} 48 48','No','Show','Always',remap=[('Data',H('Lock '+str(pad+1)))]))
   main.extend(diceButton('Roll Sample '+str(pad+1),'Lock '+str(pad+1),f'{x+62} {y+12} 40 40'))
 main.extend([panel('928 110 338 425'),label('','940 119 314 35',24,'Parameter 376'),panel('941 163 314 42'),button('<','Sample Prev','941 163 46 42'),label('','991 163 213 42',18,H('Sample Name')),button('>','Sample Next','1209 163 46 42'),button('CHOOSE','Choose Sample','941 216 149 42'),button('PLAY','Audition','1098 216 68 42','amber'),radio('REPEAT',1,1,'Repeat','1174 216 81 42'),dynamicButton('SOURCE:', 'Pad Sources',H('Pad Source'),'941 272 314 40'),roleButton('941 323 314 40')])
-for i,(title,key) in enumerate([('LEVEL','Pad Level'),('TUNE','Pad Tune'),('DECAY','Pad Decay')]):
- x=942+i*105;main.append(heading(title,f'{x} 374 99 27',19));main.append(boundKnob(title,['Level','Tune','Decay'][i],f'{x+5} 398 88 88'));main.append(panel(f'{x+3} 491 93 30'));main.append(label('',f'{x+3} 491 93 30',20,'WithSuffix['+{'LEVEL':' dB','TUNE':' st','DECAY':' ms'}[title]+']/'+H(key)))
-main.append(panel('14 480 250 55'))
-main.append(boundKnob('PAD REPEAT RATE','Rate','20 484 48 48',True));main.append(heading('PAD REPEAT RATE','76 482 180 23',16));main.append(label('','76 505 180 26',20,H('Repeat Rate')))
-main.append(label('Select a pad, enable REPEAT, then hold that pad','280 485 620 45',20))
+main.append(radio('NORMALIZE',1,1,'Normalized','941 367 314 40'))
+for bank,items in enumerate([
+ [('SAMPLE','Sample / Item'),('LEVEL','Level'),('TUNE','Tune'),('DECAY','Decay')],
+ [('RATE','Rate'),('PAN','Pan'),('FILTER','Filter'),('ROOM SEND','Room Send')],
+ [('COMPRESS','Compress'),('DISTORT','Distortion'),('DUST','Dust'),('ROOM','Room')],
+ [('CLIPPER','Clipper'),('OUTPUT','Output')]]):
+ children=[]
+ for i,(title,key) in enumerate(items):
+  x=941+i*79;children.extend([heading(title,f'{x} 409 77 24',14),boundKnob(title,key,f'{x+14} 436 48 48',True),panel(f'{x} 491 77 30'),heading('BROWSE',f'{x} 491 77 30',14) if key=='Sample / Item' else label('',f'{x} 491 77 30',16,H(key))])
+ define('CDMainBank'+str(bank),children)
+ main.append(conditional(inst('CDMainBank'+str(bank),'0 0 1280 628'),'IndexedEnabling/'+str(bank)+'/4/'+H('Main Bank')))
+for bank,title in enumerate(['A SOUND','B PLAY / FX','C MASTER FX','D OUTPUT']):main.append(radio(title,bank,4,'Main Bank',f'{14+bank*225} 480 219 55'))
 main.append(label('','18 539 1246 25',20,H('Status'),left=True))
-for i,(title,key) in enumerate([('LIBRARY','Library'),('LOAD KIT','Load Kit'),('SAVE KIT','Save Kit'),('ROLL KIT','Roll Kit'),('EXPORT XPM','Export XPM')]):
+for i,(title,key) in enumerate([('LIBRARY','Library'),('LOAD KIT','Load Kit'),('SAVE KIT','Save Kit'),('ROLL KIT','Roll Kit'),('EXPORT','Export Menu')]):
  b=f'{14+i*252} 566 242 55'
  if key=='Roll Kit':main.append(panel(b));main.append(img('dice-off.png','784 577 32 32'));main.append(heading('ROLL KIT','818 566 178 55',23));main.append(button(title,key,b,'amber','Can Roll'))
  else:main.append(button(title,key,b))
@@ -258,13 +265,15 @@ for view,title in [(3,'CHOOSE SAMPLE'),(7,'PAD ROLE'),(8,'PAD SOURCE')]:
   children.append(conditional(entry,'RangedEnabling/'+str(n+1)+'/8/9/'+H('Row Count')))
  children.extend([label('', '14 519 398 30',20,H('Position')),button('< PREV','Previous','14 554 193 42'),button('NEXT >','Next','219 554 193 42'),label('', '14 600 398 24',17,H('Status'),left=True)])
  define('CDSide'+str(view),children,[g.action('Enter Pressed','Toggle Switch',H('Open Item'),'')],hide=True)
+define('CDExportMenu',[panel('0 0 1280 628','plain'),heading('EXPORT','30 24 1220 50',32),button('BACK','Back','1100 24 150 48'),heading('Choose what to save','220 140 840 45',28),button('XPM SOUND KIT','Export XPM','250 220 780 64'),button('MIDI PATTERN','Export MIDI','250 308 780 64'),button('WAV PATTERN + FX','Export WAV','250 396 780 64','amber'),heading('WAV includes one full cycle and its tail','180 485 920 44',23),label('','30 555 1220 45',22,H('Status'))],hide=True)
 root=[]
-for view in (0,3,7,8):root.append(conditional(inst('CDMain','0 0 1280 628'),'IndexedEnabling/'+str(view)+'/9/'+H('View')))
+for view in (0,3,7,8):root.append(conditional(inst('CDMain','0 0 1280 628'),'IndexedEnabling/'+str(view)+'/10/'+H('View')))
 for view in range(1,9):
  name='CDSide'+str(view) if view in (3,7,8) else ('CDForm'+str(view) if view in (5,6) else 'CDList'+str(view))
- root.append(conditional(inst(name,'0 0 1280 628'),'IndexedEnabling/'+str(view)+'/9/'+H('View')))
+ root.append(conditional(inst(name,'0 0 1280 628'),'IndexedEnabling/'+str(view)+'/10/'+H('View')))
+root.append(conditional(inst('CDExportMenu','0 0 1280 628'),'IndexedEnabling/9/10/'+H('View')))
 define('CDRoot',root)
-replacements=[O(('key','Parameter 65'),('value',[str(i) for i in range(1,17)])),O(('key',H('View')),('value',['Main','Folders','Sources','Samples','Load Kit','Save Kit','Export','Roles','Pad Source'])),O(('key',H('Pad Role')),('value',['Unknown','Kick','Snare','Clap','Snap','Closed Hat','Open Hat','Hat','Perc','Tom','Crash','Ride','FX','Texture','Sub','Loop'][:16]))]
+replacements=[O(('key','Parameter 65'),('value',[str(i) for i in range(1,17)])),O(('key',H('View')),('value',['Main','Folders','Sources','Samples','Load Kit','Save Kit','Export','Roles','Pad Source','Export Type'])),O(('key',H('Pad Role')),('value',['Unknown','Kick','Snare','Clap','Snap','Closed Hat','Open Hat','Hat','Perc','Tom','Crash','Ride','FX','Texture','Sub','Loop'][:16]))]
 for n in range(1,17):replacements.append(O(('key',H('Lock '+str(n))),('value',['Off','On'])))
 replacements.append(O(('key',H('With Samples')),('value',['Off','On'])))
 replacements.append(O(('key',H('Show All Samples')),('value',['Off','On'])))
@@ -272,7 +281,7 @@ replacements.append(O(('key',H('Pad Notes')),('value',['C Major','Chromatic'])))
 for key in ['Repeat Rate','Rate']:
  replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
 replacements.append(O(('key',H('Repeat')),('value',['Off','On'])))
-tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['928 150 338 385','14 480 250 55']),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
+tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['941 409 314 113']*4),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
 # Soulfi-inspired step editor: four lanes, 16 native-size touch cells, independent phrase lengths.
 logo=Image.new('RGBA',(56,44));d=ImageDraw.Draw(logo);d.ellipse((13,5,43,35),outline='#c5eaf3',width=2);d.ellipse((2,16,54,29),outline='#82d7e8',width=2);d.ellipse((44,6,50,12),fill='#74f0f5');save(logo,'seq-orbit.png')
 patternUI=[panel('0 0 1280 628','plain'),img('seq-orbit.png','20 5 56 44'),heading('CRATE DICE / PATTERN','88 5 470 45',28),heading('VIEW BAR','618 8 120 36',18),label('','1060 8 202 36',18,H('Cycle Length'))]
@@ -327,9 +336,10 @@ for bank,(titles,keys) in enumerate(banks):
   children=[conditional(inst('CDLaneAux','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Auxiliary Lane')),conditional(inst('CDLaneAnchor','0 0 1280 628'),'IndexedEnabling/0/2/'+H('Auxiliary Lane'))]+lengthControls
  define('CDStepBank'+str(bank),children);patternUI.append(conditional(inst('CDStepBank'+str(bank),'0 0 1280 628'),'IndexedEnabling/'+str(bank)+'/4/'+H('Edit Bank')))
 patternUI.append(label('','20 548 1240 24',17,H('Status'),left=True))
-for title,key,b,kind in [('PREVIEW','Pattern Preview','20 579 166 44','dark'),('FOLLOW HOST','Follow Host','198 579 194 44','dark'),('COPY','Copy Bar','404 579 100 44','dark'),('PASTE','Paste Bar','512 579 100 44','dark'),('CLEAR BAR','Clear Bar','624 579 120 44','dark'),('EXPORT MIDI','Export MIDI','756 579 204 44','dark'),('ROLL PATTERN','Roll Pattern','972 579 286 44','amber')]:
+for title,key,b,kind in [('PREVIEW','Pattern Preview','20 579 166 44','dark'),('FOLLOW HOST','Follow Host','198 579 194 44','dark'),('COPY','Copy Bar','404 579 100 44','dark'),('PASTE','Paste Bar','512 579 100 44','dark'),('CLEAR BAR','Clear Bar','624 579 120 44','dark'),('EXPORT','Export Menu','756 579 204 44','dark'),('ROLL PATTERN','Roll Pattern','972 579 286 44','amber')]:
  if key in ('Pattern Preview','Follow Host'):patternUI.append(radio(title,1,1,key,b))
  else:patternUI.append(button(title,key,b,kind))
+patternUI.append(conditional(inst('CDRoot','0 0 1280 628'),'NonZero/'+H('View')))
 define('CDPattern',patternUI)
 patternTab=O(('version',3),('tabName','PATTERN'),('fnKeyIndex',1),('fnKeySubIndex',0),('qlinkBoundsData',['20 465 1240 80']*4),('componentName','CDPattern'),('initialSize','0 0 1280 628'),('scale',1.0))
 for key in ['Kick Rule','Snare Rule','Hat Rule','Perc Rule','Pattern Rule Q 1']:replacements.append(O(('key',H(key)),('value',['Off','Sparse','Groove','Busy'])))
@@ -339,7 +349,7 @@ for key,values in [('Ratchet',['1x','2x','3x','4x','6x','8x']),('Selected Length
 tui=O(('pageData',O(('version',1),('componentDefinitions',O(('version',2),('importFiles',[]),('localComponentDefinitions',defs))),('replacementStrings',replacements),('info',O(('version',1),('type','CompleteDescription'))),('tabs',[tab,patternTab]))))
 q={i:-1 for i in range(1,17)}
 for number,key in zip([13,9,5,1],['Sample / Item','Level','Tune','Decay']):q[number]=names[key]
-for number,key in zip([14],['Rate']):q[number]=names[key]
+for number,key in zip([14,10,6,2,15,11,7,3,16,12],['Rate','Pan','Filter','Room Send','Compress','Distortion','Dust','Room','Clipper','Output']):q[number]=names[key]
 qlinks=O(('version',4),('info',O(('version',1),('type','CompleteDescription'))),('Screen Mode Q-Links',O(('version',4),('map',[O(('Tab',1),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))]))),('Program Mode Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))
 patternQ={i:-1 for i in range(1,17)}
 for number,key in zip([13,9,5,1,14,10,6,2,15,11,7,3,16,12,8,4],['Velocity','Nudge','Chance','Ratchet','Pattern Rule Q 1','Pattern Swing','Pattern Accent','Pattern Humanize','Pattern Division','Density','Roll Amount','Selected Length','Preview BPM','Pattern Mode','Selected Pattern On','Selected Pad']):patternQ[number]=65 if key=='Selected Pad' else names[key]

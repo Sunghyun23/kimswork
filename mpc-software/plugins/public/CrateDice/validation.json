@@ -1,87 +1,74 @@
 {
   "date": "2026-12-07",
-  "version": "0.5.8",
-  "status": "published0.5.8 public preview; actual-device website screenshots and manual deployed",
-  "previous_release_evidence": "release-0.3.0.json",
+  "version": "0.6.0",
+  "status": "local candidate built, native-tested and installed on NVMe; remote UI input blocked, not loaded/accepted on hardware",
+  "public_release": "0.5.8 unchanged",
   "identity": {
     "vendor": "kim",
     "uid": "K5br",
-    "parameters": 2212,
-    "compatibility": "first2164 IDs/order unchanged;32 individual commands and16 legacy-mode seed overrides appended"
+    "parameters": 2287,
+    "compatibility": "first2212 IDs/order retained;75 appended;v1-v3 kits readable, v4 adds per-pad FX"
   },
   "changes": [
-    "16 individual sample Dice on MAIN; source/role restrictions and percussion deduplication retained",
-    "16 individual rhythm Dice across four PATTERN pages; target edits cleared across its1/2/4bar phrase",
-    "Independent sample/rhythm locks disable the corresponding Dice; engine also rejects locked commands",
-    "Individual rhythm Dice preserves Enabled, Division, Density, Roll Amount, Length, all other lanes and kit",
-    "4PART individual seed override preserves other lanes; global4PART Dice clears unlocked overrides",
-    "Existing full Roll Kit/Roll Pattern and all Q-Link mappings retained"
+    "Selected-pad non-destructive Normalize, target-3dBFS with32x near-silence cap",
+    "Pad Pan, Filter, Room Send; Master Compress, Distortion, Dust, Room, Clipper; existing Master volume exposed as Output",
+    "Main banks A Sound, B Play/FX, C Master FX, D Output; existing16pad grid, Dice and independent locks retained",
+    "Export menu on MAIN and PATTERN: XPM sound, MIDI performance, full-FX WAV",
+    "Shared live/offline sampler+FX; one1/2/4bar cycle plus bounded tail, stereo44.1kHzPCM24, atomic staging and unique names",
+    "XPM prints Normalize and stores Pan; Filter/RoomSend/masterFX are WAV-only",
+    "FX defaults bypass; reverb epoch-stamp reset avoids bulk realtime clear; silent pads and zeroRoom skip DSP"
   ],
   "tests": {
-    "ubsan_core": 50,
-    "ubsan_sampler": 872,
-    "ubsan_workspace": 1318,
+    "core": 52,
+    "sampler": 872,
+    "workspace": 1318,
     "repeat_timing": 112,
-    "repeat_audio_assertions": 316303,
-    "legacy_pattern_checks": 1885958,
-    "midi_export_checks": 5843,
-    "sixteen_pad_checks": 58939,
-    "step_editor_checks": 1283472,
-    "random_rhythm_checks": 11125,
-    "manual_density_checks": 984,
-    "startup_silence_checks": 1412,
-    "startup_negative_control": "Without duplicate suppression the same test fails: host replay silently assigns first kick",
-    "limited_stack": {
-      "before": "32KiB render thread terminated exit138",
-      "after": "32KiB thread passed1200 live-edit +1200 cached blocks,268800 finite sample checks",
-      "nested_pattern_frame_bytes": {
-        "before": 49936,
-        "after": 784
-      },
-      "scope": "native measurements; no hardware stack size inferred"
-    },
-    "idle_ui_regression": "PASS: MIDI26\u2192pad2 with UI idle only, no screen touch/value polling; callbacks on UI thread",
-    "same_page_host_notifications": {
-      "full_refresh": 61,
-      "focused_refresh": 11,
-      "scope": "native focused test; not hardware latency milliseconds"
+    "repeat_audio": 316303,
+    "legacy_pattern": 1885958,
+    "MIDI": 5843,
+    "pattern16": 58939,
+    "step_editor": 1283472,
+    "random_rhythm": 11125,
+    "manual_density": 984,
+    "startup_silence": 1412,
+    "limited_stack": "PASS32KiB:1200live+1200cachedblocks,268800finite samples",
+    "idle_ui": "PASS,11notifications,UI-thread callbacks only",
+    "FX": 235386,
+    "FX_rates": [
+      8000,
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "WAV_export_state": 8,
+    "WAV_live_max_error": 7.45058e-08,
+    "WAV_live_comparison": "one complete120BPM bar, all masterFX enabled, normalized/panned/filtered pad;PCM24 quantization tolerance",
+    "host_simulator": "18PASS/1WARN/0FAIL; known nonparameter-kit re-save normalization warning;2287params restore",
+    "desktop_timing_percent": {
+      "average": 0.24,
+      "worst_block": 3.02,
+      "block_frames": 32,
+      "scope": "desktop orientation only; not MPC CPU or all-effects benchmark"
     },
     "builds": "native/arm32/arm64 pass",
-    "sdk_validator": "0 errors,0 warnings",
-    "skin_contract": "PASS:32 individual commands each bound exactly once;32 disabled hit surfaces; page+lock conditions;40px Dice,48px locks;64touch cells;Q-Link routing unchanged",
-    "host_simulator": "18PASS,1WARN,0FAIL;32frame/30second procedural fixture;2212 params restore; known extra-kit re-save normalization warning"
+    "skin": "30knobs;complete MAIN/PATTERN modal route;14mapped mainQLinks;2unused output slots hidden;32individualDice routes;native-image bounds pass",
+    "sdk_validator": "0errors,0warnings"
   },
   "device": {
     "model": "MPC XL",
     "os": "3.10.1.12",
     "drive": "internal /nvme",
-    "installed_files_sha256_exact": 504,
-    "personal_content_files_preserved": 69,
+    "installed_files_sha256_exact": 533,
+    "personal_content_preserved": 69,
     "sd_access": "none",
-    "reload": "Existing QA Crate Dice track unloaded/reloaded through header; new individual buttons and Pad1 sample/rhythm changed status confirm0.5.8; other Fabric XL track preserved",
-    "physical_qlink": "not physically rotated in this task; mappings/proxies tested",
-    "limit": "Remote touch acceptance completed; physical Q-Link unchanged and not rotated; this task did not repeat startup audio measurement (0.5.7 evidence preserved separately)",
-    "individual_dice": "MAIN Pad1 sample changed wet14 to wet18, other15 assignments unchanged visually; sample lock disabled Dice and held assignment. PATTERN Kick changed steps while Snare stayed; rhythm lock held Kick; Snare independent command and pages5-8/9-12/13-16 correctly target6/11/16; disabled lanes stayedOFF",
-    "screenshots": [
-      "design/device-0.5.8/main.png",
-      "design/device-0.5.8/pattern.png"
-    ]
+    "app_restart": "none",
+    "remote_acceptance": "PENDING: current MAIN/empty Drum001 visible; input reports noWindowsAvailable, owner notified to unlock/activate Remote Screen. No new instance loaded, no hardware FX or WAV export claim.",
+    "images": "build/qa/main-bank-1/2/3.png are OFFLINE runtime compositions, not MPC captures"
   },
   "binary_sha256": {
-    "native/crate-dice.dylib": "1301670978a262aaf2b8623804457fc5884e659fddb9641c55918a383ef5445b",
-    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "d29159ea60e47ee1881a41f19294e65223b6c8cd636ef0befbf10e4f0956502a",
-    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "7c835e8733b5dbd7e47a7be2904f090c9c7be79cf6837ef8b15d5983d94e073b"
-  },
-  "publication": {
-    "authorized": "2026-12-07: owner requested release and latest actual-device website screenshots",
-    "package_files": 441,
-    "clean_runtime_files": 439,
-    "bundled_audio_files": 0,
-    "personal_content_in_package": false,
-    "sha256": "fa7bd044463d149ce2aa6a05e0fd9526ffa8c64374b266805bb07829a7296279",
-    "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.5.8",
-    "anonymous_download_matches": true,
-    "pages_run": 47667917198,
-    "pages_result": "success"
+    "native/crate-dice.dylib": "a5cf7ad8fa71230b5e5cc0805fe0e9085707560b56a48c6c551ea1633bae0db8",
+    "kim - VST - Crate Dice/VST/crate-dice-arm32.so": "9d694827da27c7b5c2d8fd8704fead3b5e5d7b2003a822d1d8f032ea9da904fe",
+    "kim - VST - Crate Dice/VST/crate-dice-arm64.so": "d58ec57066b79e82ae1aaae8aa863a0f22b83c3bf54b6e5ebbc5555130382da6"
   }
 }

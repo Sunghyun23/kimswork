@@ -1,5 +1,7 @@
 # Crate Dice
 
+Current local candidate: **0.6.0**. Public download remains **0.5.8**. This candidate adds non-destructive per-pad normalization, pad Pan/Filter/Room Send, master effects and mixed WAV export. See validation.json for actual acceptance status.
+
 **0.5.8 public preview** · manufacturer **kim** · permanent UID **K5br**
 
 A folder-based 16-pad drum sampler, kit randomizer and touch pattern sequencer for MPC standalone. Bring your own WAV folders; no sample library is bundled.
@@ -34,13 +36,15 @@ Individual sound Dice changes only that sample without auto-audition. Individual
 | Page / bank | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | MAIN A | Sample / browser item | Level | Tune | Decay |
-| MAIN B | Repeat Rate | — | — | — |
+| MAIN B PLAY / FX | Repeat Rate | Pan | Filter | Room Send |
+| MAIN C MASTER FX | Compress | Distortion | Dust | Room |
+| MAIN D OUTPUT | Clipper | Output | — | — |
 | PATTERN A STEP | Velocity | Nudge | Chance | Ratchet |
 | PATTERN B GROOVE | Rule | Swing | Accent | Humanize |
 | PATTERN C LANE, auxiliary | Division | Density | Roll Amount | Length |
 | PATTERN D MORE | BPM | Mode | Enabled | Select Pad |
 
-Kick/Snare use Rule and Length; their auxiliary-only controls are hidden. Browser overlays hide underlying guides. All 2,164 existing parameter IDs/order are preserved; 48 appended parameters bring the total to 2,212.
+Kick/Snare use Rule and Length; their auxiliary-only controls are hidden. Browser overlays hide underlying guides. 0.6.0 preserves all 2,212 existing IDs/order and appends75 parameters, bringing the total to2,287. Existing kit formats1–3 remain readable; kit v4 stores per-pad FX. Display names of the former unused MAIN B proxy slots now reflect Pan, Filter and Room Send; their IDs are unchanged.
 
 C Major input defaults to MIDI `24,26,28,29,31,33,35,36,38,40,41,43,45,47,48,50`; optional Chromatic uses 36–51. These are incoming-note maps, not hardware bank detection. No pad-command mode is required.
 
@@ -72,3 +76,15 @@ Physical Q-Link rotation, held-pad Repeat, native MPC project recall, exported-X
 ## License
 
 Project code: MIT (`LICENSE`). Build-time Space Grotesk: SIL OFL 1.1 (`design/typography/OFL.txt`); the pinned official SDK is separately MIT. User-selected samples retain their own licenses. No commercial WAV, personal kit, QA trace or credential belongs in a public package. Exporting a kit grants no redistribution rights to source samples.
+
+## 0.6.0 candidate: normalization, effects and audio export
+
+The 16-pad grid stays in place. Buttons A SOUND / B PLAY-FX / C MASTER-FX / D OUTPUT below it select the four controls displayed on the right; Q-Link uses those same groups. NORMALIZE toggles only the selected pad. It measures the original sample peak off the audio thread and applies non-destructive playback gain toward−3dBFS, capped at32x to avoid amplifying near-silence. Original WAVs remain unchanged.
+
+Pan uses stereo balance; Filter is a one-knob low-pass (0=bypass, higher=darker). Room Send feeds the shared room, which is controlled by master Room. Master Compress is an envelope-driven one-knob compressor, Distortion is compensated soft saturation, Dust adds sample-rate/bit-depth texture, Room is a stereo damped multi-delay reverberator and Clipper rounds master peaks. Output sets the final level. Zero effect amounts bypass those effects. Controls are smoothed. These are original lightweight algorithms, not models of commercial effect products.
+
+EXPORT opens XPM / MIDI / WAV choices on either tab. WAV renders one full active pattern cycle at the current BPM plus a bounded sample/reverb tail (up to16seconds), with all current pad/master settings, as stereo44.1kHz PCM24. Chance is baked for one cycle; repeated exported cycles will repeat that baked performance. Unique names preserve older exports. The live and offline paths share the sampler/effects implementation; live playback is not restarted or redirected for export.
+
+XPM remains a sound-kit export. Normalize is baked into its WAVs and pan is stored as a native setting. Pad Filter/Room Send and master FX are not embedded in XPM; choose WAV to print the complete sound. Named kits v4 save pad FX/normalization; master FX remain host-project/preset parameters. Dice changes neither the new pad settings nor master effects.
+
+Public0.5.8 downloads/site are unchanged until a separate release request. Candidate source, build, native tests and device-install evidence are recorded separately from remote/physical acceptance.

@@ -20,10 +20,13 @@ main=defs['CDMain']['componentsData'];locks=[x for x in main if x['componentData
 for lock in locks:assert list(map(int,lock['bounds']['bounds'].split()))[2:]==[48,48]
 for name in ('CDSide3','CDSide7','CDSide8','CDList1','CDList2','CDList4','CDForm5','CDForm6'):assert defs[name]['hideQLinkBounds'] is True
 q=json.loads((s/'Q-Links.json').read_text());mapping=q['Screen Mode Q-Links']['map'][0]['Q-Links'];assert [mapping[f'Q-Link {i}'] for i in (13,9,5,1)]==[476,477,478,479]
-assert [mapping[f'Q-Link {i}'] for i in (14,10,6,2)]==[504,-1,-1,-1]
-assert all(v==-1 for k,v in mapping.items() if int(k.split()[-1]) not in (13,9,5,1,14))
+assert [mapping[f'Q-Link {i}'] for i in (14,10,6,2)]==[504,505,506,507]
+meta=json.loads((p/'build/params.json').read_text())['params'];ids={x['name']:x['index'] for x in meta}
+assert [mapping[f'Q-Link {i}'] for i in (15,11,7,3,16,12)]==[ids[n] for n in ('Compress','Distortion','Dust','Room','Clipper','Output')]
+assert mapping['Q-Link 8']==-1 and mapping['Q-Link 4']==-1
+assert defs['CDExportMenu']['hideQLinkBounds'] is True
 knobs=[value for key,value in defs.items() if key.startswith('CDKnob')]
-assert len(knobs)==20
+assert len(knobs)==30
 assert all('Q-Link' in json.dumps(value) for value in knobs), 'Touch must select its own mapped Q-Link bank'
 print('Skin assets, 16 independent48px locks, overlays and Q-Link routing passed')
 
