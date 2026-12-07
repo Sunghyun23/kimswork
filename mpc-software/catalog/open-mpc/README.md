@@ -39,3 +39,5 @@ PR1035review:1.6.1catalog artifacts omitted persistent expansion ownership. Rele
 ## Crate Dice0.6.5
 
 Owner authorizes first listing with the hard-104.m4a demo (not Redline). Use crate-dice.json and explicit crate-dice-*-mpc-armv7.zip assets. `CrateDice/tools/package_open_mpc.py --catalog-tools /path/to/open-mpc/tools` always passes `--user-data Content`, preserving Kits, Exports, Sources.txt and personal dependencies. No sample payload is bundled. The linked demo is an earlier offline HARD-shaping study, not exact current-version or hardware audio. Generic audio is linked from the homepage/README and PR, not an unsupported registry field. See crate-dice-submission-body.md and CrateDice/design/open-mpc-0.6.5.
+
+Crate Dice submission: https://github.com/open-mpc/mpc-vst-plugins/pull/1435 ; head b4092cc982f5ad89f646a44025e5ee4f428ccce3. Build and precheck passed; maintainer review/merge pending, so not yet claimed live in Open MPC. Pages47798402812succeeded; live listen page and exact hard-104M4A bytes verified. The demo and catalog-format packages were added to0.6.5without changing its original SDK archive.

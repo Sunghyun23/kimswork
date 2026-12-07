@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-07",
+  "product": "Crate Dice",
+  "version": "0.6.5",
+  "status": "submitted; CI passed; awaiting maintainer review and merge",
+  "pull_request": {
+    "headRefOid": "b4092cc982f5ad89f646a44025e5ee4f428ccce3",
+    "mergeable": "MERGEABLE",
+    "number": 1435,
+    "state": "OPEN",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-07T10:18:27Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/47798601687/job/146558663585",
+        "name": "build",
+        "startedAt": "2026-12-07T10:17:25Z",
+        "status": "COMPLETED",
+        "workflowName": "Catalog build"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-07T10:17:58Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/47798597044/job/146558549237",
+        "name": "precheck",
+        "startedAt": "2026-12-07T10:17:13Z",
+        "status": "COMPLETED",
+        "workflowName": "Catalog pre-check"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-07T10:18:27Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/47798601687/job/146559266506",
+        "name": "deploy",
+        "startedAt": "2026-12-07T10:18:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Catalog build"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-07T10:18:27Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/47798601687/job/146559264601",
+        "name": "mirror-org",
+        "startedAt": "2026-12-07T10:18:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Catalog build"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-07T10:18:27Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/open-mpc/mpc-vst-plugins/actions/runs/47798601687/job/146559264305",
+        "name": "mirror",
+        "startedAt": "2026-12-07T10:18:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Catalog build"
+      }
+    ],
+    "url": "https://github.com/open-mpc/mpc-vst-plugins/pull/1435"
+  },
+  "upstream_tools_commit": "a85e7654f9cca1c4e05089d8dba082e2bcc506c5",
+  "registry_changes": [
+    "catalog/plugins/crate-dice.json"
+  ],
+  "portable_checks": "Both CPU archives pass with0warnings; release-resolution and452-entry registry checks pass.",
+  "user_data": [
+    "Content"
+  ],
+  "sdk_zip_unchanged": true,
+  "asset_hashes": {
+    "hard-104.m4a": "a4599d3821c4a2d6f64613419a01ea3f9ee476242ed776a6427cb5a2f306cee8",
+    "crate-dice-0.6.5-mpc-aarch64.zip": "1776cb8069fc05108f47ddfb1cd6ecba402f42fe8a51b77dbaea5ee6a92cec4b",
+    "crate-dice-0.6.5-mpc-armv7.zip": "805b9ad5b4ed492786105ca0148335941ad6180662dc812f70bd5191903f2481"
+  },
+  "demo": {
+    "name": "hard-104.m4a",
+    "not": "Redline",
+    "listen": "https://kimswork.app/plugins/crate-dice/#listen",
+    "download": "https://github.com/Sunghyun23/kimswork/releases/download/crate-dice/v0.6.5/hard-104.m4a",
+    "scope": "Earlier offline HARD sound-design study, not hardware/current-preset audio; no source samples or stems published."
+  },
+  "website": {
+    "pages_run": 47798402812,
+    "page_matches_local_build": true,
+    "audio_matches_requested_file": true,
+    "demo_sha256": "a4599d3821c4a2d6f64613419a01ea3f9ee476242ed776a6427cb5a2f306cee8",
+    "demo": "hard-104.m4a",
+    "excluded_demo": "Redline"
+  },
+  "precheck_points": {
+    "screenshot": "Fixed slash-tag heuristic by pinning to82d882bd70ebb4ab77678a39664377ea4f652a0e",
+    "author": "kim is chosen brand; Sunghyun23 is the same author account, explained in PR",
+    "license": "Content/Licenses/CrateDice-MIT.txt byte-matches project LICENSE in both CPU archives; explained nested-name heuristic in PR"
+  },
+  "device_changed": false
+}

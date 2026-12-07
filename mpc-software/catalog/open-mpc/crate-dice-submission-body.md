@@ -1,8 +1,10 @@
 ## What and why
 
-Add **Crate Dice 0.6.5** by kim, a 16-pad WAV-folder sampler and touch pattern sequencer. Original MIT source lives in `mpc-software/plugins/public/CrateDice` at tag `crate-dice/v0.6.5` in the public author-owned monorepo. No samples are bundled. The screenshot is pinned to that tag; it is an actual MPC XL capture of the retained0.6.4 MAIN layout. Personal QA sample names visible in it do not describe bundled content.
+Add **Crate Dice 0.6.5** by kim, a 16-pad WAV-folder sampler and touch pattern sequencer. Original MIT source lives in `mpc-software/plugins/public/CrateDice` at tag `crate-dice/v0.6.5` in the public author-owned monorepo. No samples are bundled. The screenshot is pinned to release source commit `82d882bd70ebb4ab77678a39664377ea4f652a0e`; it is an actual MPC XL capture of the retained0.6.4 MAIN layout. Personal QA sample names visible in it do not describe bundled content.
 
-Both catalog archives are converted from the clean public SDK ZIP with current upstream tools at `a85e7654f9cca1c4e05089d8dba082e2bcc506c5`. They retain the SDK runtime layout and their matching ARM binary. All 478 retained runtime files per archive match the SDK package byte-for-byte (plugin.json is rewritten per architecture). Project/SDK MIT and font OFL notices are included.
+Both catalog archives are converted from the clean public SDK ZIP with current upstream tools at `a85e7654f9cca1c4e05089d8dba082e2bcc506c5`. They retain the SDK runtime layout and their matching ARM binary. All 478 retained runtime files per archive match the SDK package byte-for-byte (plugin.json is rewritten per architecture). Project/SDK MIT and font OFL notices are included inside the plugin folder at `Content/Licenses/CrateDice-MIT.txt`, `Content/Licenses/SDK-MIT.txt` and `Content/Licenses/OFL-SpaceGrotesk.txt`. The first is byte-identical to the project LICENSE. The precheck filename heuristic does not recognize this nested `*-MIT.txt` name; the text does travel in both binaries' install folders.
+
+`kim` is the author's chosen public manufacturer/brand; `Sunghyun23` is the same author's GitHub account, as with the other existing kimswork catalog entries.
 
 **User data:** `--user-data Content` preserves the entire personal Content tree, including Kits, Exports and Sources.txt. No installed-owner-folder or private sample content entered these archives. The standard SDK ZIP remains unchanged.
 
