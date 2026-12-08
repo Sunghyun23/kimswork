@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-08",
+  "version": "0.8.0",
+  "status": "published public preview",
+  "source_commit": "7171383ca11e2d07197e53ae77cc116bd3761ca6",
+  "tag": "crate-dice/v0.8.0",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.8.0",
+  "packages": {
+    "crate-dice-0.8.0-mpc.zip": {
+      "sha256": "182458f29ec018e619d051cfab9e5d86a0cf2ba94972c3eedb22da2da123378d",
+      "bytes": 3729865,
+      "entries": 503
+    },
+    "crate-dice-0.8.0-mpc-aarch64.zip": {
+      "sha256": "ddc1564d66136600c4a633ae99f8b93b8819e794a8a3c09fab38df58465fa345",
+      "bytes": 3419314,
+      "entries": 509
+    },
+    "crate-dice-0.8.0-mpc-armv7.zip": {
+      "sha256": "ec2221eaabcebf5fc6d0045f766835d86830ec0ff8f1093818a39351cb1298ca",
+      "bytes": 3379689,
+      "entries": 509
+    }
+  },
+  "anonymous_downloads": {
+    "crate-dice-0.8.0-mpc.zip": {
+      "bytes": 3729865,
+      "sha256": "182458f29ec018e619d051cfab9e5d86a0cf2ba94972c3eedb22da2da123378d",
+      "anonymous_match": true
+    },
+    "crate-dice-0.8.0-mpc-aarch64.zip": {
+      "bytes": 3419314,
+      "sha256": "ddc1564d66136600c4a633ae99f8b93b8819e794a8a3c09fab38df58465fa345",
+      "anonymous_match": true
+    },
+    "crate-dice-0.8.0-mpc-armv7.zip": {
+      "bytes": 3379689,
+      "sha256": "ec2221eaabcebf5fc6d0045f766835d86830ec0ff8f1093818a39351cb1298ca",
+      "anonymous_match": true
+    }
+  },
+  "matched_installed_public_runtime_files": 501,
+  "catalog_user_data": [
+    "Content"
+  ],
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 691,
+    "content_files_preserved": 194,
+    "sd_accessed": false,
+    "restart": "none; unloaded and reloaded only",
+    "native_backup": "Grooveqa.xpl and newer Lagqa.xpl saved/restored",
+    "verified": [
+      "MAIN loads first",
+      "GROOVE replaces PATTERN",
+      "All16 drum selectors and independent rhythm locks/Dice visible",
+      "Kick/Hat selection updates selected drum",
+      "A/B/C/D control groups switch",
+      "BREAK and END FILL render without underlying knobs or grid",
+      "Export menu opens and native MIDI saved as Pattern-1-9.mid"
+    ],
+    "midi_export": {
+      "native_export": "Pattern-1-9.mid",
+      "format": 0,
+      "ppq": 960,
+      "note_on_count": 15,
+      "end_beats": 4.0,
+      "sha256": "b0feaf6c0bbcf103f82114b49e76c599e018de1d496c5921eb236aa0425ccac9"
+    }
+  },
+  "pages": {
+    "run_id": 48052680023,
+    "result": "success",
+    "source_commit": "7171383ca11e2d07197e53ae77cc116bd3761ca6",
+    "local_links_checked": 534,
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 14391,
+        "sha256": "0badc2923dad8aa87452a2f2edfd93fd46767b4abaf0042c07091adad00ef0f0",
+        "matches_local_build": true
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 24381,
+        "sha256": "c91ae5b65eb8e66564816b15d7a259106bb9af675e766802fc728225b4ae9c07",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/",
+        "bytes": 7185,
+        "sha256": "f1e23e6057568d4a749e57de5f6f91e24ec31d6cf4df5849068ea5b36bcd89be",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-main-0.8.0.webp",
+        "bytes": 106726,
+        "sha256": "c81f9247939684318d9da846ef63e681b9beb0efde2dea0a086dee71ac93a789",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-groove-0.8.0.webp",
+        "bytes": 86656,
+        "sha256": "06f3c455a55f1c3bf69e7dec34e016b8541ceb6d0ae0c928304aecf9505d4249",
+        "matches_local_build": true
+      }
+    ]
+  },
+  "open_mpc": {
+    "previous_pr_1446": "MERGED",
+    "update_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1452",
+    "state_at_publication": "OPEN; maintainer review pending",
+    "summary_ascii_characters": 216,
+    "registry": "466 entries,12collections,59listings,0problems",
+    "portable_resolution": "1entry checked,0problems",
+    "both_arch_packages": "catalog_check --catalog --require-portable: 0warnings"
+  },
+  "ui_poll_benchmark": {
+    "before": {
+      "reads": 245600,
+      "milliseconds": 377.357
+    },
+    "after": {
+      "reads": 245600,
+      "milliseconds": 0.432583
+    },
+    "scope": "Native computer benchmark of unchanged parameter reads, NOT device FPS or audio latency",
+    "speedup": 872.33432659166,
+    "fix": "Pending-notification fast path avoids scanning2456 dirty flags on each unchanged host read; UI-thread callback safety retained"
+  },
+  "private_content_published": false,
+  "verification_limits": [
+    "Physical Q-Link rotation not tested in this revision; static routing and proxy integration passed",
+    "No new hardware CPU or latency certification",
+    "Native plugin-preset recall checked; whole-project recall not newly tested",
+    "Owner reported device progress-line stutter with normal audio; redundant host polling removed. Device FPS improvement not quantitatively measured."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": "0.8.0",
-  "status": "0.8.0 release candidate; owner authorized publication",
+  "status": "published 0.8.0 public preview; installed on MPC XL NVMe",
   "parameters": 2456,
   "permanent_prefix": 2453,
   "identity": {
@@ -55,10 +55,12 @@
     "Owner reported device progress-line stutter with normal audio; redundant host polling removed. Device FPS improvement not quantitatively measured."
   ],
   "publication": {
-    "new_release": false,
-    "public_release": "crate-dice/v0.7.1",
-    "site_updated": false,
-    "authorized": true
+    "new_release": true,
+    "public_release": "crate-dice/v0.8.0",
+    "site_updated": true,
+    "source_commit": "7171383ca11e2d07197e53ae77cc116bd3761ca6",
+    "open_mpc_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1452",
+    "open_mpc_state": "OPEN; maintainer review pending"
   },
   "ui_poll_benchmark": {
     "before": {
