@@ -27,7 +27,32 @@ inline void pcm24(const fs::path& path,const dsp::WavData& wav,float decayMs,boo
     }
     if(bytes&1)out.put(0);out.flush();if(!out)throw std::runtime_error("Export WAV write failed");
 }
-inline dsp::WavData boundedWav(const fs::path& file){std::error_code ec;const auto bytes=fs::file_size(file,ec);if(ec||bytes>16*1024*1024)throw std::runtime_error("Missing or oversized sample: "+file.filename().string());dsp::WavData wav;if(!dsp::loadWav(file.string(),wav)||wav.numChannels()>2||wav.sampleRate<8000||wav.sampleRate>192000||wav.numFrames()>size_t(wav.sampleRate*16))throw std::runtime_error("Unsupported sample: "+file.filename().string());return wav;}
+// Duration is not a format limit: long one-shots remain valid within the byte budget.
+// Preflight channels/decoded size before the SDK parser allocates sample buffers.
+inline dsp::WavData boundedWav(const fs::path& file,size_t memoryBudget=128*1024*1024){
+    const auto name=file.filename().string();std::error_code ec;const auto size=fs::file_size(file,ec);
+    if(ec)throw std::runtime_error("Missing sample: "+name);
+    if(size>16*1024*1024)throw std::runtime_error("Sample exceeds 16 MiB file limit: "+name);
+    std::vector<uint8_t> bytes;if(!mpc::readFile(file.string(),bytes))throw std::runtime_error("Cannot read sample: "+name);
+    auto bad=[&](){return std::runtime_error("Invalid WAV encoding: "+name);};
+    if(bytes.size()<12||std::memcmp(bytes.data(),"RIFF",4)||std::memcmp(bytes.data()+8,"WAVE",4))throw bad();
+    auto u16=[&](size_t p){return uint32_t(bytes[p])|(uint32_t(bytes[p+1])<<8);};
+    auto u32=[&](size_t p){return u16(p)|(u16(p+2)<<16);};
+    uint32_t format=0,channels=0,rate=0,bits=0;size_t audioBytes=0;
+    for(size_t pos=12;pos+8<=bytes.size();){const size_t n=u32(pos+4),body=pos+8,available=bytes.size()-body;
+        if(n>available)throw bad();
+        if(!std::memcmp(bytes.data()+pos,"fmt ",4)&&n>=16){format=u16(body);channels=u16(body+2);rate=u32(body+4);bits=u16(body+14);if(format==0xfffe&&n>=26)format=u16(body+24);}
+        else if(!std::memcmp(bytes.data()+pos,"data",4)){audioBytes=n;break;}
+        pos=body+n+(n&1);
+    }
+    if(channels<1||channels>2)throw std::runtime_error("WAV must be mono or stereo: "+name);
+    if(rate<8000||rate>192000)throw std::runtime_error("WAV rate must be 8-192 kHz: "+name);
+    if(!((format==1&&(bits==8||bits==16||bits==24||bits==32))||(format==3&&bits==32)))throw bad();
+    const size_t frameBytes=(bits/8)*channels,frames=audioBytes/frameBytes;
+    if(!frames||audioBytes%frameBytes)throw bad();
+    if(frames>memoryBudget/(channels*sizeof(float)))throw std::runtime_error("Kit exceeds 128 MiB sample memory: "+name);
+    dsp::WavData wav;if(!dsp::parseWav(bytes,wav))throw bad();return wav;
+}
 inline std::string sampleIdentity(const dsp::WavData& wav,const Pad& pad,int index){
     uint64_t hash=14695981039346656037ull;auto byte=[&](uint8_t b){hash^=b;hash*=1099511628211ull;};
     auto word=[&](uint32_t n){for(int i=0;i<4;++i)byte(uint8_t(n>>(i*8)));};word(uint32_t(wav.sampleRate));word(uint32_t(wav.numFrames()));word(uint32_t(wav.numChannels()));uint32_t bits;std::memcpy(&bits,&pad.decay,4);word(bits);byte(pad.normalize?1:0);byte(uint8_t(pad.distortionMode));for(float value:{pad.filter,pad.distortion,pad.distortion>0?pad.level:0.f}){std::memcpy(&bits,&value,4);word(bits);}
@@ -40,7 +65,7 @@ inline fs::path exportXpm(const Kit& kit,const fs::path& destination,float maste
     try{
         std::array<size_t,16> frames{};std::array<std::string,16> sampleNames{};size_t total=0;int assigned=0;
         for(int i=0;i<16;++i)if(!kit.pads[i].sample.empty()){
-            auto wav=boundedWav(kit.pads[i].sample);total+=wav.numFrames()*size_t(wav.numChannels())*sizeof(float);if(total>128*1024*1024)throw std::runtime_error("Kit exceeds sample budget");
+            auto wav=boundedWav(kit.pads[i].sample,128*1024*1024-total);total+=wav.numFrames()*size_t(wav.numChannels())*sizeof(float);if(total>128*1024*1024)throw std::runtime_error("Kit exceeds sample budget");
             const auto name=sampleIdentity(wav,kit.pads[i],i);pcm24(stage/(name+".wav"),wav,kit.pads[i].decay,kit.pads[i].normalize,kit.pads[i].filter,kit.pads[i].distortion,kit.pads[i].level,kit.pads[i].distortionMode);sampleNames[i]=name;frames[i]=wav.numFrames();++assigned;
         }
         if(!assigned)throw std::runtime_error("Assign samples before exporting");

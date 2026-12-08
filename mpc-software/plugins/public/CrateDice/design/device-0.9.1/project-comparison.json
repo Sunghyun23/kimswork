@@ -1,0 +1,16 @@
+{
+  "project": "ZZPROJECT.xpj",
+  "midi": "Pattern-1-19.mid",
+  "note_ons": 61,
+  "all_timing_pad_velocity_equal": true,
+  "bpm": 100,
+  "bars": 4,
+  "length_ticks": 15360,
+  "assigned_samples": 14,
+  "all_dependencies_present": true,
+  "native_track_type": 0,
+  "installed_files_sha_matched": 714,
+  "original_content_preserved": 203,
+  "sd_accessed": false,
+  "project_sha256": "861be207cc949d00c32b8fa84a63a51beb9415fb13158143332f1b3a34927664"
+}

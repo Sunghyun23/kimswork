@@ -1,6 +1,6 @@
 # Crate Dice manual
 
-Version 0.9.0 · public preview · manufacturer kim
+Version 0.9.1 · public preview · manufacturer kim
 
 Build playable drum kits from WAV folders on your MPC, generate rhythms, then export a sound kit as XPM a performance as MIDI or the complete processed pattern as WAV. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
 
@@ -19,7 +19,7 @@ Before upgrading, back up the existing plugin folder. Merge the new program file
 5. Lock favorite samples. Use the small die beside a lock to change just one sound, or **ROLL KIT** to change all unlocked sounds.
 6. Save a named kit or export XPM. Open **GROOVE** to generate a rhythm.
 
-![Actual Crate Dice 0.9.0 MAIN on MPC XL](/images/crate-dice-main-0.9.0.webp)
+![Actual Crate Dice 0.9.1 MAIN on MPC XL](/images/crate-dice-main-0.9.1.webp)
 
 The bottom row is pads 1–4; the top row is 13–16. Default roles are Kick/Snare/Closed Hat/Open Hat, Clap/Snap/Hat 2/Snare 2, Perc 1–4, and FX/Texture/Sub/Crash. Family colors do not control physical pad LEDs. Waveform bars describe assigned audio; incoming MIDI flashes a pad’s outline. A missing role can legitimately show **No sample**.
 
@@ -31,7 +31,7 @@ The bottom row is pads 1–4; the top row is 13–16. Default roles are Kick/Sna
 
 The selected pad’s **SOURCE** restricts it to one source or **ALL ACTIVE SOURCES**; **ROLE** changes its drum family. **CHOOSE → MATCH ROLE** lists matching candidates; **ALL WAVS** permits manual selection from other indexed files. Lists use PREV/NEXT pages. X or outside touch closes a sidebar. Empty rows and unused Q-Link guides are hidden.
 
-Limits: 50,000 indexed WAVs, recursion depth 24 and 4,096 browser entries. Overlapping roots are deduplicated; symlinks are not followed. Playback supports mono/stereo WAV, 8–192 kHz, at most 16 MiB and 16 seconds per file, with a 128 MiB decoded-kit budget.
+Limits: 50,000 indexed WAVs, recursion depth 24 and 4,096 browser entries. Overlapping roots are deduplicated; symlinks are not followed. Playback supports mono/stereo WAV, 8–192 kHz, at most 16 MiB per file, with a 128 MiB decoded-kit budget. Long one-shots are not rejected solely by duration. The decoded size is checked before loading audio buffers.
 
 ## Sound Dice and sample locks
 
@@ -71,7 +71,7 @@ Open **GROOVE**, the second bottom tab. All sixteen drums are visible in MPC pad
 
 New projects use **16 PAD** mode. **ROLL PATTERN** keeps the primary loaded Kick and Snare active, selects an available hat/ride timekeeper, then chooses zero to two supporting accents. Locked ON/OFF states remain intact. Missing samples and Rule Off do not sound. Kick keeps the downbeat with varied syncopation; Snare anchors beats2and4 with quieter ghosts. Other roles use separate timing windows to limit generated onset collisions. Natural sample tails can still overlap.
 
-![Actual Crate Dice 0.9.0 GROOVE on MPC XL](/images/crate-dice-groove-0.9.0.webp)
+![Actual Crate Dice 0.9.1 GROOVE on MPC XL](/images/crate-dice-groove-0.9.1.webp)
 
 ### Edit directly; roll for a new idea
 
@@ -146,7 +146,7 @@ The MPC header PRESET contains only **Startup Kit**. Use the plugin’s LOAD/SAV
 
 **EXPORT → XPM SOUND KIT** saves a native program with WAV dependencies beside it, in a new uniquely named directory. Decay, Normalize, Filter and pad Distortion are printed into PCM24 audio; Level, Pan, Tune and choke stay native settings. Only the first16instruments are populated. The printed distortion captures the current pad drive at full velocity. Later native velocity/tuning act after the baked effects and can differ from the live nonlinear chain. Printed PCM24 is limited to full scale. Repeat/pattern events, Room Send, reverb and all master FX are excluded. XPM import into Crate Dice is not supported.
 
-**EXPORT MIDI** writes a standard type-0 file at 960 PPQ into `Content/Exports`, covering the active cycle (the longest active phrase, up to four bars). It repeats shorter lanes, uses current pad notes, velocities and timing, bakes a cycle’s probability decisions, and writes paired note-offs and an end-of-track event. Import it into an MPC sequence using Crate Dice or the corresponding exported kit. Note mapping must match the destination. Generated notes are exported to a file; the plugin cannot send live generated MIDI into MPC tracks. Export names are unique.
+**EXPORT → MIDI PATTERN → SAVE MIDI PATTERN** writes a standard type-0 file at960PPQ into the selected output folder (default `Content/Exports`), covering the active cycle (the longest active phrase, up to four bars). It repeats shorter lanes, uses current pad notes, velocities and timing, bakes a cycle’s probability decisions, and writes paired note-offs and an end-of-track event. Import it into an MPC sequence using Crate Dice or the corresponding exported kit. Note mapping must match the destination. Generated notes are exported to a file; the plugin cannot send live generated MIDI into MPC tracks. Export names are unique.
 
 **EXPORT → WAV PATTERN + FX** prints one complete active cycle of up to four bars at the current BPM, with pad FX, master Compress/Distortion/Dust/Room/Clipper and Output. The stereo44.1kHz PCM24 file includes a bounded sample/reverb tail (up to16seconds). Chance decisions are baked for that cycle. Live and offline rendering share the same sampler and FX. Existing export files are preserved through unique names.
 
@@ -176,3 +176,49 @@ Named kit v6 saves all16pad types; older kits default toSOFT. Master type saves 
 ### Individual rhythm Dice in 0.9.0
 
 Each drum’s GROOVE die changes its onset pattern while keeping the sample, Rule, Division, Density, Roll Amount and Length settings. It compares onset timings and tries up to sixteen seeds. Snare keeps the 2/4 backbeat and varies a quiet ghost note; auxiliary drums receive seeded gaps or bounded in-cell variation. Other drums stay unchanged. OFF remains OFF, locks block Dice, and a fully masked or otherwise fixed lane reports that no alternative was found. These commands are separate from MAIN sample Dice.
+
+## Export an editable MPC project
+
+Use **EXPORT → MPC PROJECT - KIT + PATTERN**, enter a name, optionally choose
+**OUTPUT FOLDER**, then **SAVE MPC PROJECT**. A new folder contains the XPJ
+and its matching _[ProjectData] directory. In the MPC Browser, open the XPJ
+once to load a native Drum track with its assigned samples and current generated
+notes, velocity, BPM and cycle length. Keep both items together when moving it.
+The destination folder also contains the XPM and a native-pad-mapped MIDI file.
+
+This is a separate editable MPC project. The original Crate Dice generator is
+not required by that exported project. Pattern probabilities are frozen to the
+exported cycle. Pad Decay/Normalize/Filter/Distortion are printed as for XPM;
+Level/Pan/Tune/choke remain native. Master FX, Room sends and BREAK tail-cut
+automation are not recreated. Use WAV PATTERN + FX for the complete processed
+sound. Existing exports are never overwritten and failed exports leave no
+partially published project directory.
+
+The early legacy XML/SXQ prototype failed actual MPC3 import and was replaced
+with the native MPC3 format. A procedural132BPM/3bar project has opened as a
+native Drum track with notes inGRID. The final real-kit export also opened and
+played on MPC XL: 100BPM, 4bars, 14samples and61notes, with all note timings,
+pads and velocities matching the source MIDI. The original user project was
+restored after QA. See the verification record for model-specific coverage.
+
+## Choose a name and destination for MIDI or WAV
+
+1. Press **EXPORT** on MAIN or GROOVE.
+2. Choose **MIDI PATTERN** or **WAV PATTERN + FX**. This opens a save form; it does not write a file yet.
+3. Enter **FILE NAME** with the on-screen keyboard. The extension is added automatically.
+4. Press **OUTPUT FOLDER**, open a drive and folder, and press **USE THIS FOLDER**. **UP FOLDER** moves to the parent; **BACK** cancels the folder change.
+5. Press **SAVE MIDI PATTERN** or **SAVE WAV + FX**. Successful saving returns to MAIN and shows the saved filename.
+
+The chosen folder is shared by this instance's exports. If no folder has been chosen, exports use `VST2 Plugins/kim - VST - Crate Dice/Content/Exports/` on the drive containing the plugin. Folder selection is a session setting; choose it again after reloading. Existing files are never overwritten: a matching name receives a numeric suffix. Keep the resulting XPJ and its matching _[ProjectData] directory together when moving a native project.
+
+MIDI contains editable notes, velocities, BPM and current cycle length. It does not contain samples or effects. Import it into a sequence with the matching kit. WAV PATTERN + FX renders stereo44.1kHz/24-bit audio including pad/master FX, BREAK muting and a bounded effect tail up to16seconds. It contains the sound, rather than editable drum events. The project form's **SAVE WAV PATTERN + FX** shortcut opens this same name/folder form.
+
+New instances start with **FOLLOW HOST on** and Preview off, so generated playback follows MPC transport. Explicit Follow settings saved in existing projects/presets remain intact.
+
+![Actual WAV filename and folder form](/images/crate-dice-wav-save-0.9.1.webp)
+
+![Actual MIDI filename and folder form](/images/crate-dice-midi-save-0.9.1.webp)
+
+### Final 0.9.1 device verification
+
+Actual MPC XL OS3.10.1.12: native exported project opens and plays, with61notes and14sample dependencies matching the MIDI source. Filename/output-folder forms save WAV and MIDI into the chosen folder; canceling folder selection preserves the form and name. Final readback matches762installed files and252priorContent files. Owner preset restored. New instances start FollowHostON/PreviewOFF; saved explicitOff remains respected. NoSD access. Full UBSan/native/bothARM/SDK checks pass; metadata-only host18PASS/1known no-sampleWARN/0FAIL. This does not certify physicalQLink, worst-caseCPU, or every original-host-project recall.

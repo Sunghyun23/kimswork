@@ -14,6 +14,6 @@ for arch in ('armv7','aarch64'):
  with zipfile.ZipFile(path) as z:
   meta=json.loads(z.read(next(n for n in z.namelist() if n.endswith('/mpc-plugin.json'))))
   if meta.get('user_data')!=['Content']:raise SystemExit('Catalog package must preserve all personal Content.')
-  if any(n.lower().endswith(('.wav','.aif','.aiff','.m4a','.mp3','.flac','.gdbank','.cdkit')) for n in z.namelist()):raise SystemExit('Refusing sample or personal kit payload in public package.')
+  if any(n.lower().endswith(('.wav','.aif','.aiff','.m4a','.mp3','.flac','.gdbank','.cdkit','.mid','.xpj','.xpm','.xpl')) for n in z.namelist()):raise SystemExit('Refusing sample or personal kit payload in public package.')
  subprocess.run(['python3',str(tools/'catalog_check.py'),str(path),'--catalog','--require-portable','--expect-id','crate-dice','--expect-repo','Sunghyun23/kimswork'],check=True)
 print(out)

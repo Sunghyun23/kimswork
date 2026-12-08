@@ -2,7 +2,7 @@
 #define CRATE_DICE_PATTERN_TEST
 #include "../src/CrateDice.cpp"
 #include <iostream>
-static_assert(crate::FillLength==2444&&crate::GrooveRule==2453&&crate::LaneVariation0==2456&&crate::Count==2472,"Stable released IDs");
+static_assert(crate::FillLength==2444&&crate::GrooveRule==2453&&crate::LaneVariation0==2456&&crate::Count==2475,"Stable released IDs");
 int main(){auto root=crate::fs::temp_directory_path()/("crate-live-"+std::to_string(std::random_device{}()));int checks=0;
  try{crate::fs::create_directories(root);auto sample=root/"pulse.wav";{std::ofstream f(sample,std::ios::binary);auto word=[&](uint32_t v,int n){for(int i=0;i<n;++i)f.put(char(v>>(i*8)));};f<<"RIFF";word(36+2048,4);f<<"WAVEfmt ";word(16,4);word(1,2);word(1,2);word(44100,4);word(88200,4);word(2,2);word(16,2);f<<"data";word(2048,4);for(int i=0;i<1024;++i)word(6000,2);}
  auto kit=crate::emptyKit();for(int i:{0,1,2,8})kit.pads[i].sample=sample;kit.pads[2].role=crate::Role::ClosedHat;crate::saveKit(kit,root/"Kit.cdkit");setenv("MPC_PLUGIN_FOLDER",root.c_str(),1);setenv("CRATE_DICE_KIT",(root/"Kit.cdkit").c_str(),1);setenv("CRATE_DICE_TEST_MODE","1",1);unsetenv("CRATE_DICE_METADATA");

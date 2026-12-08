@@ -1,294 +1,119 @@
 {
-  "version": "0.9.0",
-  "status": "published public preview; see release-0.9.0.json",
-  "parameters": 2472,
+  "version": "0.9.1",
+  "status": "device-verified release candidate",
+  "parameters": 2475,
+  "stable_parameter_prefix": 2472,
   "identity": {
     "vendor": "kim",
     "uid": "K5br"
   },
-  "native": "fullUBSan suite passed;237live/Dice isolation/seed/lock/recall assertions;5000knob/concurrentaudio;58navigation assertions;32KiBrenderstress",
   "builds": [
     "native",
     "arm32",
     "arm64"
   ],
-  "host": "18PASS/1knownWARN/0FAIL",
+  "native": "Full UBSan regression passed:1337workspace,1415startup,237live/Dice,5000concurrent sweeps,58navigation,20WAV,14project and5long-sample checks",
+  "host": "Metadata-mode worker-disabled host18PASS/1known silent-no-sampleWARN/0FAIL; worker-enabled generic sweep limitations recorded below",
   "sdk": "0errors/0warnings",
   "device": {
     "model": "MPC XL",
     "os": "3.10.1.12",
     "drive": "nvme",
-    "files_sha_matched": 695,
-    "content_files_preserved": 198,
-    "sd_accessed": false,
-    "restart": "none; unload/reload",
-    "native_backup": "Diceqa.xpl",
-    "live_midi_comparison": {
-      "before": "Pattern-1-10.mid",
-      "after": "Pattern-1-11.mid",
-      "operation": "ClosedHat Density100to0; no Dice pressed",
-      "all_other_note_times_velocities_and_offs_identical": true,
-      "notes": [
-        {
-          "midi_note": 24,
-          "before_note_ons": 16,
-          "after_note_ons": 16,
-          "events_unchanged": true
-        },
-        {
-          "midi_note": 26,
-          "before_note_ons": 12,
-          "after_note_ons": 12,
-          "events_unchanged": true
-        },
-        {
-          "midi_note": 28,
-          "before_note_ons": 16,
-          "after_note_ons": 0,
-          "events_unchanged": false
-        },
-        {
-          "midi_note": 33,
-          "before_note_ons": 8,
-          "after_note_ons": 8,
-          "events_unchanged": true
-        },
-        {
-          "midi_note": 40,
-          "before_note_ons": 4,
-          "after_note_ons": 4,
-          "events_unchanged": true
-        }
-      ],
-      "end_beats_before": 16.0,
-      "end_beats_after": 16.0,
-      "sha256_before": "d96243086e62d8e499bf0316162ea3dbd6ca7d629e69d518b0bd905e67c5d261",
-      "sha256_after": "a87ca47ed0d2eab0483288661a4883310432242d9d21f5efabc745de28c2aa5b",
-      "comparison": "Per-note events and same-tick event multisets; serialization order of simultaneous different-note events is immaterial"
+    "native_fixture": "132BPM/3bars,2procedural samples,3notes; XPJ opens as nativeDrum, notes visible inGRID; no CrateDice instance required",
+    "actual_project": {
+      "project": "ZZPROJECT.xpj",
+      "midi": "Pattern-1-19.mid",
+      "note_ons": 61,
+      "all_timing_pad_velocity_equal": true,
+      "bpm": 100,
+      "bars": 4,
+      "length_ticks": 15360,
+      "assigned_samples": 14,
+      "all_dependencies_present": true,
+      "native_track_type": 0,
+      "installed_files_sha_matched": 714,
+      "original_content_preserved": 203,
+      "sd_accessed": false,
+      "project_sha256": "861be207cc949d00c32b8fa84a63a51beb9415fb13158143332f1b3a34927664",
+      "opened_on_device": true,
+      "playback_cursor_and_output_meters_verified": true,
+      "screenshot": "design/device-0.9.1/native-project.png"
     },
-    "original_state_restored": true,
-    "actual_screenshots": [
-      "main.png",
-      "groove.png",
-      "groove-dice-restored.png"
-    ],
-    "individual_dice_midi": {
-      "checks": [
-        {
-          "before": "Pattern-1-14.mid",
-          "after": "Pattern-1-15.mid",
-          "midi_note": 26,
-          "onset_ticks_before": [
-            960,
-            2880,
-            4800,
-            6720,
-            8640,
-            10560,
-            12480,
-            14400
-          ],
-          "onset_ticks_after": [
-            960,
-            1440,
-            2880,
-            4800,
-            5280,
-            6720,
-            8640,
-            9120,
-            10560,
-            12480,
-            12960,
-            14400
-          ],
-          "target_timing_changed": true,
-          "all_other_lane_events_identical": true
-        },
-        {
-          "before": "Pattern-1-15.mid",
-          "after": "Pattern-1-16.mid",
-          "midi_note": 26,
-          "onset_ticks_before": [
-            960,
-            1440,
-            2880,
-            4800,
-            5280,
-            6720,
-            8640,
-            9120,
-            10560,
-            12480,
-            12960,
-            14400
-          ],
-          "onset_ticks_after": [
-            960,
-            2880,
-            3360,
-            4800,
-            6720,
-            7200,
-            8640,
-            10560,
-            11040,
-            12480,
-            14400,
-            14880
-          ],
-          "target_timing_changed": true,
-          "all_other_lane_events_identical": true
-        },
-        {
-          "before": "Pattern-1-16.mid",
-          "after": "Pattern-1-17.mid",
-          "midi_note": 24,
-          "onset_ticks_before": [
-            0,
-            1440,
-            1704,
-            2400,
-            3840,
-            5280,
-            5544,
-            6240,
-            7680,
-            9120,
-            9384,
-            10080,
-            11520,
-            12960,
-            13224,
-            13920
-          ],
-          "onset_ticks_after": [
-            0,
-            1440,
-            3144,
-            3840,
-            5280,
-            6984,
-            7680,
-            9120,
-            10824,
-            11520,
-            12960,
-            14664
-          ],
-          "target_timing_changed": true,
-          "all_other_lane_events_identical": true
-        },
-        {
-          "before": "Pattern-1-17.mid",
-          "after": "Pattern-1-18.mid",
-          "midi_note": 28,
-          "onset_ticks_before": [
-            5,
-            485,
-            965,
-            1445,
-            1925,
-            2405,
-            2885,
-            3365,
-            3845,
-            4325,
-            4805,
-            4920,
-            5285,
-            5765,
-            5880,
-            6245,
-            6725,
-            7205,
-            7685,
-            8165,
-            8645,
-            8760,
-            9125,
-            9605,
-            10085,
-            10565,
-            11045,
-            11525,
-            12005,
-            12485,
-            12965,
-            13445,
-            13925,
-            14405,
-            14885,
-            15000
-          ],
-          "onset_ticks_after": [
-            5,
-            485,
-            965,
-            1080,
-            1445,
-            1925,
-            2040,
-            2885,
-            3365,
-            3845,
-            4325,
-            5285,
-            5765,
-            5880,
-            6245,
-            6360,
-            6725,
-            7205,
-            7685,
-            7800,
-            8165,
-            8645,
-            9125,
-            9605,
-            10085,
-            10200,
-            10565,
-            11525,
-            12005,
-            12120,
-            12485,
-            13445,
-            13560,
-            13925,
-            14405,
-            14885,
-            15000
-          ],
-          "target_timing_changed": true,
-          "all_other_lane_events_identical": true
-        }
-      ],
-      "files_sha_matched": 695,
-      "old_content_preserved": 198,
-      "readback_files": 700,
-      "sd_accessed": false
-    }
+    "owner_backup": "User/MPC Documents/Projects/Qaexport.xpj",
+    "original_project_restored": true,
+    "sd_accessed": false,
+    "restoration_verified": "Qaexport: sequence4,105BPM,16bars,selectedTrack8 Track01-1,8tracks; stopped"
   },
-  "policy": {
-    "live_edit_ms": 50,
-    "randomization": "manual edits keep seeds; globalDice explicitly rerolls unlocked groove",
-    "locks": "protect Dice; manual edits apply",
-    "legacy_recall": "audible applied snapshot restored; former pending controls synchronized",
-    "publication_authorized": true,
-    "previous_prepublication_stop_superseded": true
+  "format": {
+    "container": "nativeMPC3 ACVS+gzip JSON",
+    "schema": "neutral empty QA project, no samples/notes/plugin/effect state; generated128drum instruments",
+    "legacy_prototype": "Rejected after actual MPC3 import Internal Error; not used by final writer"
   },
+  "limitations": [
+    "MasterFX and Room sends not recreated; use full-FX WAV export",
+    "Printed pad distortion captures full-velocity timbre, as existing XPM export",
+    "BREAK onset omissions preserved; native tail-cut automation not recreated",
+    "Repeat performance/random-generator controls are not native note events",
+    "Other MPC models, whole-project resave and worst-case CPU not certified"
+  ],
   "publication": {
-    "authorized_now": true,
+    "authorized_for_this_version": true,
     "public_version": "0.9.0",
-    "push": true,
-    "release": true,
-    "pages": true,
-    "open_mpc": true
+    "pushed": false,
+    "released": false,
+    "site_deployed": false
   },
-  "limits": [
-    "Physical Q-Link rotation not performed; touch control and exact mapping verified",
-    "Worst-case hardwareCPU and quantitative device latency/FPS not certified",
-    "Whole-project recall not newly checked; native User preset restore checked"
-  ]
+  "long_sample_fix": {
+    "cause": "Valid 48.928-second stereo PCM24 WAV rejected by obsolete 16-second duration cap",
+    "change": "Remove duration-only rejection; preflight channels/rate/encoding/decoded memory before allocation; retain 16 MiB source and 128 MiB decoded-kit caps",
+    "regression": "Full UBSan suite and 49-second load/XPM/native-project/budget rejection tests passed",
+    "build": "native,arm32,arm64 passed SDK validation",
+    "host": "Worker-disabled metadata final18PASS/1WARN/0FAIL. Worker-enabled generic random sweeps fail snapshot expectations for UI KitName and applied-vs-draft seeds; full worker workspace/live/state regression passes.",
+    "installed": "NVMe update completed; MPC app restarted with explicit owner consent; new Crate Dice loaded on Plugin001 of QA track2",
+    "device_export_acceptance": "49second procedural load/XPM/project regression passed; actual49second owner sample export not separately certified",
+    "saved_owner_plugin_state": "Saveqa.xpl saved through native preset save before restart",
+    "publication": "Included in0.9.1 release candidate"
+  },
+  "startup_and_wav_save": {
+    "follow_default": "On for new instance and Startup Kit; PreviewOff; explicit savedOff preserved",
+    "parameters": "2475; stable2472prefix, ExportProject/ProjectForm/ExportFormat appended",
+    "forms": "WAV and MIDI require filename plus optional OUTPUT FOLDER before SAVE; cancel returns to same form; empty names rejected; unique names avoid overwrite",
+    "targeted_tests": "20WAV fullFX/form/state checks; waveform error6.70552e-08; named destination workspace tests passed",
+    "device": {
+      "installed_files_sha_matched": 762,
+      "readback_files": 764,
+      "original_content_preserved": 252,
+      "sd_accessed": false,
+      "exports": {
+        "WAVQA.wav": {
+          "bytes": 1177244,
+          "sha256": "c23db42ab197ea7b296aebf8d7885e737a16b4ca0dce51ae8ae8fbbab04e5dab",
+          "selected_folder": "Content/QA",
+          "channels": 2,
+          "sample_rate": 44100,
+          "bits": 24,
+          "seconds": 4.448979591836735,
+          "nonzero": true
+        },
+        "MIDIQA.mid": {
+          "bytes": 164,
+          "sha256": "d63ee062ad33b6008dfb73d15d623fdc4730d4bbd65d20ce56be029eb0f136ec",
+          "selected_folder": "Content/QA",
+          "format": 0,
+          "ppq": 960
+        }
+      },
+      "owner_state_restored": "Exportqa.xpl through native MPC preset load",
+      "actual_ui": [
+        "filename keyboard",
+        "output folder navigation",
+        "cancel returns to same form",
+        "WAV save success",
+        "MIDI save success",
+        "fresh Follow Host ON; Preview OFF"
+      ]
+    },
+    "skin": "494image references resolved; generator now preflights parameter metadata before deleting outputs and validates all referenced PNGs. Corrected complete skin installed and visually checked after restart."
+  },
+  "public_runtime_files_match_installed": 510
 }

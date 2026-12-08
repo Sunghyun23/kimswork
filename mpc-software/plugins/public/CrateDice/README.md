@@ -1,6 +1,6 @@
 # Crate Dice
 
-**0.9.0 public preview** · manufacturer **kim** · permanent UID **K5br**
+**0.9.1 public preview** · manufacturer **kim** · permanent UID **K5br**
 
 A folder-based 16-pad drum sampler, kit randomizer and automatic rhythm generator for MPC standalone. Bring your own WAV folders; no sample library is bundled.
 
@@ -9,7 +9,7 @@ A folder-based 16-pad drum sampler, kit randomizer and automatic rhythm generato
 - Select all 16 drums in one GROOVE overview, with individual 1/2/3/4-bar phrases.
 - Straight/dotted/triplet divisions, manual density, short rolls, swing, accent and humanize.
 - Per-pad Normalize, Pan, Filter, Room Send and Distortion; separate master effects.
-- Save reference/portable sound kits. Export processed XPM sounds, MIDI rhythms or a full-FX WAV.
+- Save reference/portable sound kits. Export a native MPC project, processed XPM sounds, MIDI rhythms or a full-FX WAV.
 
 ## New in 0.6.5
 
@@ -126,3 +126,32 @@ BREAK settings rebuild its gaps with the same seed, without enabling a disabled 
 All0.8.0 pending-only instructions above are historical and superseded for this candidate. Device installation, validation and remaining limits are recorded in validation.json. The user authorized publication on2026-12-08.
 
 0.9.0 also repairs weak individual pattern-Dice variation. It compares actual onset timing with the previous phrase and tries up to16seeds. Individual Snare Dice keeps2/4and adds a quiet ghost; auxiliary Dice introduces a seeded gap or bounded in-cell variation even on fully occupied grids. Samples and generator knobs stay unchanged; all other lanes stay intact. OFF remains OFF and locks block Dice. Old patterns default to no new contour;16saved flags append after2456existingIDs(total2472). Publication authorized on2026-12-08.
+
+### New in 0.9.1: named exports and native MPC projects
+
+EXPORT → MPC PROJECT - KIT + PATTERN → enter a name → SAVE MPC PROJECT.
+Writes a native MPC 3 XPJ and its matching _[ProjectData] folder, with an editable
+Drum track, all assigned WAV dependencies, current generated notes/velocity,
+BPM and complete cycle length. The same export also contains XPM and MIDI.
+Open the XPJ in the MPC Browser; keep its data folder beside it. No Crate Dice
+instance is required by the exported project. This is a separate new project,
+not an insertion into the currently open user project.
+
+Pad Decay/Normalize/Filter/Distortion are printed as for existing XPM export;
+Level/Pan/Tune/choke remain native. Master FX, room sends, Repeat performance
+and BREAK tail-cut automation are not recreated as native effects. Use WAV
+PATTERN + FX to preserve the complete processed sound. A generated probability
+outcome is fixed for the exported cycle. Random generator controls themselves
+remain part of the plugin preset/project, not the native drum sequence.
+
+New names never overwrite existing exports. Missing dependencies/empty patterns
+fail without publishing partial folders. The first2472 parameter IDs remain
+stable; three nonautomatable export/form parameters append (2475total).
+
+### 0.9.1 startup and long one-shots
+
+New instances enable **FOLLOW HOST**, with Preview off. Existing project/preset values are preserved. The MPC project name form also offers **SAVE WAV PATTERN + FX**, alongside the editable-project save action. This renders the current cycle through all pad/master FX and bounded tails to a unique stereo PCM24 WAV in the chosen output folder. A WAV is audio, not editable native drum events. Long one-shots no longer fail solely because they exceed16seconds; 16MiB source and128MiB decoded-kit budgets remain enforced before sample-buffer allocation.
+
+WAV and MIDI open a file-name keyboard before writing. Use **OUTPUT FOLDER** → navigate → **USE THIS FOLDER**, then the format-specific **SAVE** button. Folder selection is shared for the current session only; the default is Content/Exports. Cancel returns to the same form without losing the name. Existing files receive unique suffixes.
+
+Final0.9.1 verification: native/bothARM/SDK and full UBSan suite pass. Metadata-only host18PASS/1known no-sampleWARN/0FAIL; generic worker-enabled random snapshot limits remain recorded in validation.json. Actual MPC XL OS3.10.1.12 native project open/play, exact61note/sample checks, named WAV/MIDI writes to Content/QA and folder-cancel behavior pass. All762 staged files and252priorContent files match final764file readback. Owner Exportqa.xpl restored. No SD access. See design/device-0.9.1.

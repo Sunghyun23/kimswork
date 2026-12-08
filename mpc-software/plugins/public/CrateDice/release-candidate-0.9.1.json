@@ -1,0 +1,61 @@
+{
+  "version": "0.9.1",
+  "status": "validated; ready for authorized publication",
+  "date": "2026-12-09",
+  "packages": {
+    "crate-dice-0.9.1-mpc.zip": {
+      "sha256": "72c8c107a9d042acbe2bad26cd158b4bf9216c33eb505428906fc65db4d96693",
+      "bytes": 3939526,
+      "entries": 518
+    },
+    "crate-dice-0.9.1-mpc-aarch64.zip": {
+      "sha256": "0aeaafa8568b5c60df7beeba04fdb7f6a8d41fe304c8f3b1e0a1d0279bf6ee00",
+      "bytes": 3604607,
+      "entries": 524
+    },
+    "crate-dice-0.9.1-mpc-armv7.zip": {
+      "sha256": "3e0b109a5063a43ddb845a9179854881acb4f0eca25004a882cd3cc55c31a7ee",
+      "bytes": 3563385,
+      "entries": 524
+    }
+  },
+  "device": {
+    "installed_files_sha_matched": 762,
+    "readback_files": 764,
+    "original_content_preserved": 252,
+    "sd_accessed": false,
+    "exports": {
+      "WAVQA.wav": {
+        "bytes": 1177244,
+        "sha256": "c23db42ab197ea7b296aebf8d7885e737a16b4ca0dce51ae8ae8fbbab04e5dab",
+        "selected_folder": "Content/QA",
+        "channels": 2,
+        "sample_rate": 44100,
+        "bits": 24,
+        "seconds": 4.448979591836735,
+        "nonzero": true
+      },
+      "MIDIQA.mid": {
+        "bytes": 164,
+        "sha256": "d63ee062ad33b6008dfb73d15d623fdc4730d4bbd65d20ce56be029eb0f136ec",
+        "selected_folder": "Content/QA",
+        "format": 0,
+        "ppq": 960
+      }
+    },
+    "owner_state_restored": "Exportqa.xpl through native MPC preset load",
+    "actual_ui": [
+      "filename keyboard",
+      "output folder navigation",
+      "cancel returns to same form",
+      "WAV save success",
+      "MIDI save success",
+      "fresh Follow Host ON; Preview OFF"
+    ]
+  },
+  "catalog_user_data": [
+    "Content"
+  ],
+  "private_content_published": false,
+  "public_runtime_match_installed": 510
+}

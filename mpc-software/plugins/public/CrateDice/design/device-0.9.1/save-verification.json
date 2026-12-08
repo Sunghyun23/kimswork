@@ -1,0 +1,34 @@
+{
+  "installed_files_sha_matched": 762,
+  "readback_files": 764,
+  "original_content_preserved": 252,
+  "sd_accessed": false,
+  "exports": {
+    "WAVQA.wav": {
+      "bytes": 1177244,
+      "sha256": "c23db42ab197ea7b296aebf8d7885e737a16b4ca0dce51ae8ae8fbbab04e5dab",
+      "selected_folder": "Content/QA",
+      "channels": 2,
+      "sample_rate": 44100,
+      "bits": 24,
+      "seconds": 4.448979591836735,
+      "nonzero": true
+    },
+    "MIDIQA.mid": {
+      "bytes": 164,
+      "sha256": "d63ee062ad33b6008dfb73d15d623fdc4730d4bbd65d20ce56be029eb0f136ec",
+      "selected_folder": "Content/QA",
+      "format": 0,
+      "ppq": 960
+    }
+  },
+  "owner_state_restored": "Exportqa.xpl through native MPC preset load",
+  "actual_ui": [
+    "filename keyboard",
+    "output folder navigation",
+    "cancel returns to same form",
+    "WAV save success",
+    "MIDI save success",
+    "fresh Follow Host ON; Preview OFF"
+  ]
+}

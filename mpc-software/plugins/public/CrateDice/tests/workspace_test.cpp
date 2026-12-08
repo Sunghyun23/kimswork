@@ -7,6 +7,7 @@ int main(){auto root=crate::fs::temp_directory_path()/("crate-workspace-"+std::t
  try{int checks=0;auto check=[&](bool yes,const char*s){if(!yes)throw std::runtime_error(s);++checks;};
  for(auto name:{"kick_01","kick_02","snare_01","snare_02","closed_hat_01","open_hat_01","hat_01","clap_01","snap_01","perc_01","perc_02","perc_03","perc_04","fx_01","texture_01","sub_01","crash_01"})makeWav(root/"Source"/(std::string(name)+".wav"));
  crate::fs::create_directories(root/"Plugin/Content/QA");std::ofstream(root/"Plugin/Content/QA/MidiSelection.enabled");
+ crate::fs::create_directories(root/"Plugin/Content/Project");crate::fs::copy_file(crate::fs::path(__FILE__).parent_path().parent_path()/"Content/Project/blank.json",root/"Plugin/Content/Project/blank.json");
  CrateDice p;auto save=[&](){p.beginHostSave();auto bytes=p.internalSaveState();p.endHostSave();return bytes;};auto wait=[&](auto test,const char*s){for(int i=0;i<250;++i){if(test())return;std::this_thread::sleep_for(std::chrono::milliseconds(8));}throw std::runtime_error(std::string(s)+" | "+p.displayText(crate::Status)+" | "+p.displayText(crate::Path0)+" | "+p.displayText(crate::Row0)+" | "+p.displayText(crate::Row0+1));};auto press=[&](int id){p.set(id,p.getBool(id)?0:1);std::this_thread::sleep_for(std::chrono::milliseconds(32));p.beginHostSave();p.endHostSave();};
  press(crate::Roots);wait([&]{return p.getInt(crate::View)==1;},"folder view");press(crate::OpenRow0);wait([&]{return p.displayText(crate::Path0).find(root.string().substr(0,20))!=std::string::npos;},"enter root");
  // At this point folders are Plugin, Source; select Source (second row).
@@ -59,7 +60,24 @@ int main(){auto root=crate::fs::temp_directory_path()/("crate-workspace-"+std::t
   for(int i=0;i<1024;++i)check(p.getInt(crate::EditorData0+i)==0,"pad selection never writes a step");
   wait([&]{std::ifstream f(root/"Plugin/Content/QA/MidiSelection.txt");std::string text((std::istreambuf_iterator<char>(f)),{});return text.find("last_note=50 channel=0 mapped_pad=16 mailbox_pad=16 selected_pad=16 page=4")!=std::string::npos;},"MIDI capture records raw input and final selection");check(true,"optional worker-only MIDI capture");
   p.set(65,6);wait([&]{return p.getInt(crate::EditorPage)==1;},"touch select pad six");press(crate::EditorRowSelect0+2);check(p.getInt(65)==7,"row title selects without note creation");
-  p.set(crate::PatternPreview,1);mpc::ProcessContext c;c.outputs=out;c.numOutputs=2;c.numFrames=32;c.sampleRate=44100;p.process(c);std::this_thread::sleep_for(std::chrono::milliseconds(40));check(p.getInt(65)==7,"generated hits do not change editor selection");p.set(crate::PatternPreview,0);
+  p.set(crate::PatternFollow,0);p.set(crate::PatternPreview,1);mpc::ProcessContext c;c.outputs=out;c.numOutputs=2;c.numFrames=32;c.sampleRate=44100;p.process(c);std::this_thread::sleep_for(std::chrono::milliseconds(40));check(p.getInt(65)==7,"generated hits do not change editor selection");p.set(crate::PatternPreview,0);
+ }
+ // New appended command must reach the worker form dispatcher, not only the host.
+ press(crate::ExportProject);wait([&]{return p.getInt(crate::View)==6&&p.getBool(crate::ProjectForm);},"project export form opens");check(true,"appended project command dispatched");
+ press(crate::ExportNow);wait([&]{return p.getInt(crate::View)==0;},"project exported from worker");check(p.displayText(crate::Status).find("Project saved:")!=std::string::npos,"project saved status");
+ press(crate::ExportOpen);wait([&]{return p.getInt(crate::View)==6&&!p.getBool(crate::ProjectForm);},"legacy XPM form remains distinct");press(crate::Close);
+ // Both pattern formats require an explicit name/folder confirmation.
+ for(int format:{2,3}){
+  press(format==2?crate::ExportWav:crate::PatternExport);check(p.getInt(crate::View)==6&&p.getInt(crate::ExportFormat)==format,"pattern export opens correct form");
+  const std::string name=format==2?"WAVQA":"MIDIQA",extension=format==2?".wav":".mid";
+  press(crate::Destination);press(crate::Close);check(p.getInt(crate::View)==6,"cancel folder returns to save form");
+  press(crate::NameClear);press(crate::ExportNow);check(p.getInt(crate::View)==6&&p.displayText(crate::Status).find("Enter a file")!=std::string::npos,"empty name stays in form");for(char c:name)press(crate::Key0+int(std::string(crate::keyboard).find(c)));
+  check(!crate::fs::exists(root/(name+extension)),"opening form never saves automatically");
+  press(crate::Destination);press(crate::OpenRow0);press(crate::UseFolder);
+  check(p.getInt(crate::View)==6&&p.getInt(crate::ExportFormat)==format,"folder chooser returns to same format");
+  press(crate::ExportNow);wait([&]{return crate::fs::exists(root/(name+extension));},"named pattern saved in selected folder");
+  check(p.getInt(crate::View)==0,"successful pattern save returns MAIN");
+  check(!crate::fs::exists(root/"Plugin/Content/Exports"/(name+extension)),"custom folder overrides default export folder");
  }
  // Pattern Dice is independent of kit Dice; locked pad rhythm seeds survive.
  p.set(crate::PatternMode,1);for(int pad=0;pad<16;++pad){int id=crate::PatternPad0+pad*5;p.set(id,pad==0||pad==1||pad==15?1:0);p.set(id+3,99);}p.set(crate::PatternPad0+1,1);

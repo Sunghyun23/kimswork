@@ -43,3 +43,9 @@ subprocess.run([str(out/"startup_silence_test")],check=True)
 for test in ("end_fill_test","break_test","three_bar_test","pending_pattern_test","loop_library_test","fx_test","distortion_modes_test","xpm_fx_test","wav_export_test","step_alignment_test","cursor_test","navigation_test"):
     subprocess.run(["clang++","-std=c++17","-O2","-Wall","-Wextra","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests"/(test+".cpp")),"-o",str(out/test)],check=True)
     subprocess.run([str(out/test)],check=True)
+
+subprocess.run(["clang++","-std=c++17","-O1","-Wall","-Wextra","-Werror","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests/project_test.cpp"),"-o",str(out/"project_test")],check=True)
+subprocess.run(["python3",str(p/"tests/project_files_test.py")],check=True)
+
+subprocess.run(["clang++","-std=c++17","-O1","-g","-Wall","-Wextra","-Werror","-fsanitize=undefined","-I"+str(sdk/"framework"),str(p/"tests/long_sample_test.cpp"),"-o",str(out/"long_sample_test")],check=True)
+subprocess.run([str(out/"long_sample_test"),str(p/"Content/Project/blank.json")],check=True)

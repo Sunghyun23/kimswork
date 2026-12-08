@@ -8,9 +8,10 @@ SDK=Path(sys.argv[2]).resolve() if len(sys.argv)>2 else P.parents[2]/'third_part
 sys.path.insert(0,str(SDK/'tools'));import gen_ui as g
 O=g.obj
 out=P/'skins';out.mkdir(exist_ok=True)
+meta=json.loads((P/'build/params.json').read_text())['params'];names={x['name']:x['index'] for x in meta}
+if 'Export Format' not in names:raise SystemExit('Build current native metadata before generating skins; existing skins preserved.')
 for generated in out.glob('*.png'):
  if not generated.name.startswith('._'):generated.unlink(missing_ok=True)
-meta=json.loads((P/'build/params.json').read_text())['params'];names={x['name']:x['index'] for x in meta}
 # SDK getParamName is presentation text; permanent index65 remains pad selection.
 H=lambda n:'Parameter '+str(names[n] if isinstance(n,str) else n)
 fontFile=P/'design/typography/SpaceGrotesk.ttf'
@@ -243,15 +244,26 @@ for view,title in [(1,'CHOOSE FOLDER'),(2,'SOURCE FOLDERS'),(4,'LOAD KIT')]:
  define('CDList'+str(view),children,hide=True)
 # Save/export form: 39 independent command keys, allowing repeated letters.
 keys='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -_'
-for view,title in [(5,'SAVE KIT'),(6,'EXPORT XPM')]:
- children=[panel('0 0 1280 628','plain'),heading(title,'24 10 760 48',32),button('BACK','Back','1136 15 128 44'),panel('28 78 1224 59'),label('', '42 80 1196 55',29,H('Kit Name'),left=True),heading('KIT NAME','28 143 200 30',20)]
+for view,title in [(5,'SAVE KIT'),(6,'EXPORT')]:
+ children=[panel('0 0 1280 628','plain'),button('BACK','Back','1136 15 128 44'),panel('28 78 1224 59'),label('', '42 80 1196 55',29,H('Kit Name'),left=True)]
+ if view==5:children.extend([heading(title,'24 10 760 48',32),heading('KIT NAME','28 143 200 30',20)])
+ else:
+  for kind,title in enumerate(['EXPORT XPM','EXPORT MPC PROJECT','SAVE WAV PATTERN + FX','SAVE MIDI PATTERN']):
+   children.append(conditional(heading(title,'24 10 1060 48',32),'IndexedEnabling/'+str(kind)+'/4/'+H('Export Format')))
+  children.append(heading('FILE NAME','28 143 280 30',20))
  for i,char in enumerate(keys):
   x=28+(i%10)*122;y=181+(i//10)*63;children.append(button('SPACE' if char==' ' else char,'Key '+str(i),f'{x} {y} 112 54'))
  children.extend([button('BACKSPACE','Backspace','28 440 280 43'),button('CLEAR','Clear Name','320 440 220 43'),label('', '28 494 1220 30',20,H('Status'),left=True)])
  if view==5:
   children.extend([radio('REFERENCE WAVS',0,2,'With Samples','28 535 270 43'),radio('INCLUDE WAVS',1,2,'With Samples','310 535 270 43'),button('SAVE AS NEW','Save As','670 565 272 51'),button('SAVE KIT','Save','956 565 296 51','amber')])
  else:
-  children.extend([button('OUTPUT FOLDER','Output Folder','28 535 300 43'),heading('WAVs: Decay / Normalize / Filter / Dist','340 535 880 38',21),button('EXPORT XPM + WAV','Export','720 571 532 45','amber')])
+  children.append(button('OUTPUT FOLDER','Output Folder','28 535 300 43'))
+  descriptions=['PAD FX INCLUDED / MASTER FX: USE WAV EXPORT','EDITABLE DRUMS / MASTER FX: USE WAV EXPORT','ALL PAD + MASTER FX / STEREO WAV','EDITABLE NOTES / NO AUDIO OR FX']
+  for kind,description in enumerate(descriptions):
+   children.append(conditional(heading(description,'340 535 880 38',20),'IndexedEnabling/'+str(kind)+'/4/'+H('Export Format')))
+  children.append(conditional(button('SAVE WAV PATTERN + FX','Export WAV','28 571 660 45'),'IndexedEnabling/1/4/'+H('Export Format')))
+  for kind,title in enumerate(['SAVE XPM + WAV','SAVE MPC PROJECT','SAVE WAV + FX','SAVE MIDI PATTERN']):
+   children.append(conditional(button(title,'Export','720 571 532 45','amber'),'IndexedEnabling/'+str(kind)+'/4/'+H('Export Format')))
  define('CDForm'+str(view),children,hide=True)
 # Native dropdown lists retain MAIN underneath a426px left sidebar.
 for view,title in [(3,'CHOOSE SAMPLE'),(7,'PAD ROLE'),(8,'PAD SOURCE')]:
@@ -267,7 +279,7 @@ for view,title in [(3,'CHOOSE SAMPLE'),(7,'PAD ROLE'),(8,'PAD SOURCE')]:
   children.append(conditional(entry,'RangedEnabling/'+str(n+1)+'/8/9/'+H('Row Count')))
  children.extend([label('', '14 519 398 30',20,H('Position')),button('< PREV','Previous','14 554 193 42'),button('NEXT >','Next','219 554 193 42'),label('', '14 600 398 24',17,H('Status'),left=True)])
  define('CDSide'+str(view),children,[g.action('Enter Pressed','Toggle Switch',H('Open Item'),'')],hide=True)
-define('CDExportMenu',[panel('0 0 1280 628','plain'),heading('EXPORT','30 24 1220 50',32),button('BACK','Back','1100 24 150 48'),heading('Choose what to save','220 140 840 45',28),button('XPM SOUND KIT','Export XPM','250 220 780 64'),button('MIDI PATTERN','Export MIDI','250 308 780 64'),button('WAV PATTERN + FX','Export WAV','250 396 780 64','amber'),heading('WAV includes one full cycle and its tail','180 485 920 44',23),label('','30 555 1220 45',22,H('Status'))],hide=True)
+define('CDExportMenu',[panel('0 0 1280 628','plain'),heading('EXPORT','30 24 1220 50',32),button('BACK','Back','1100 24 150 48'),heading('Choose what to save','220 110 840 45',28),button('MPC PROJECT - KIT + PATTERN','MPC Project','250 175 780 62','amber'),button('XPM SOUND KIT','Export XPM','250 253 780 62'),button('MIDI PATTERN','Export MIDI','250 331 780 62'),button('WAV PATTERN + FX','Export WAV','250 409 780 62'),heading('PROJECT: editable drums. WAV: complete master FX.','100 493 1080 42',22),label('','30 555 1220 45',22,H('Status'))],hide=True)
 root=[]
 for view in (0,3,7,8):root.append(conditional(inst('CDMain','0 0 1280 628'),'IndexedEnabling/'+str(view)+'/10/'+H('View')))
 for view in range(1,9):
@@ -355,5 +367,10 @@ qlinks=O(('version',4),('info',O(('version',1),('type','CompleteDescription'))),
 patternQ={i:-1 for i in range(1,17)}
 for number,key in zip([13,9,5,1,14,10,6,2,15,11,7,3,16,12,8,4],['Groove Rule','Pattern Division','Density','Selected Length','Pattern Swing','Pattern Accent','Pattern Humanize','Roll Amount','Preview BPM','Selected Pad','Selected Pattern On','Pattern Mode','Break Phrase','Break Gap Steps','Break Gaps','Break Placement']):patternQ[number]=65 if key=='Selected Pad' else names[key]
 page=next(v for k,v in qlinks if k=='Screen Mode Q-Links');maps=next(v for k,v in page if k=='map');maps.append(O(('Tab',2),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in patternQ.items()]))))
+def check_images(value):
+ if isinstance(value,str) and value.endswith('.png') and not (out/value).is_file():raise RuntimeError('Missing runtime image: '+value)
+ if isinstance(value,(list,tuple)):
+  for child in value:check_images(child)
+check_images(tui)
 (out/'TUI.json').write_text(g.dump_json(tui)+'\n');(out/'Q-Links.json').write_text(g.dump_json(qlinks)+'\n')
 print('Crate Dice MAIN, paged browsers, forms and native-size assets:',out)
