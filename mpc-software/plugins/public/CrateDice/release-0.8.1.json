@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-08",
+  "version": "0.8.1",
+  "status": "published public preview",
+  "source_commit": "6145bf5fc7520ee0aa23ad4bf3300b270617a592",
+  "tag": "crate-dice/v0.8.1",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.8.1",
+  "packages": {
+    "crate-dice-0.8.1-mpc.zip": {
+      "sha256": "7bf768b499050b46d61bba65f4bf0444bd42fbc58c9c10d6695740a18d530670",
+      "bytes": 3729937,
+      "entries": 503
+    },
+    "crate-dice-0.8.1-mpc-aarch64.zip": {
+      "sha256": "b50ca40c5f070a2a9c7ee81c2b16b01d911ac72dab3730d69e6852f7a451b80a",
+      "bytes": 3419350,
+      "entries": 509
+    },
+    "crate-dice-0.8.1-mpc-armv7.zip": {
+      "sha256": "e6dda8bdb240d58d69eed374e8429b6fb36dbe710c813d1ba7b13b9ec5422a25",
+      "bytes": 3379615,
+      "entries": 509
+    }
+  },
+  "anonymous_downloads": {
+    "crate-dice-0.8.1-mpc.zip": {
+      "sha256": "7bf768b499050b46d61bba65f4bf0444bd42fbc58c9c10d6695740a18d530670",
+      "bytes": 3729937,
+      "anonymous_match": true
+    },
+    "crate-dice-0.8.1-mpc-aarch64.zip": {
+      "sha256": "b50ca40c5f070a2a9c7ee81c2b16b01d911ac72dab3730d69e6852f7a451b80a",
+      "bytes": 3419350,
+      "anonymous_match": true
+    },
+    "crate-dice-0.8.1-mpc-armv7.zip": {
+      "sha256": "e6dda8bdb240d58d69eed374e8429b6fb36dbe710c813d1ba7b13b9ec5422a25",
+      "bytes": 3379615,
+      "anonymous_match": true
+    }
+  },
+  "matched_installed_public_runtime_files": 501,
+  "catalog_user_data": [
+    "Content"
+  ],
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 691,
+    "content_preserved": 194,
+    "sd_accessed": false,
+    "restart": "none; unload/reload",
+    "native_backup": "Wrapqa.xpl",
+    "visual_checks": [
+      "New instance and native preset load open MAIN",
+      "Wrapqa.xpl restored with original samples and pending controls",
+      "Four-bar Preview loop ran across multiple cycles while BREAK remained open",
+      "PreviewOFF/FollowON restored; BREAK left open"
+    ]
+  },
+  "native_tests": [
+    "Failure reproduced before fix: loop-start MIDI unexpectedly closed current editor",
+    "58 MIDI/loop/stop/reset/navigation assertions pass",
+    "151 pending/apply/recall assertions,5000knob/100Roll/concurrent audio pass",
+    "Skin dimensions,16generator QLink mapping/hidden overlay checks pass"
+  ],
+  "host": "18PASS/1known state-normalizationWARN/0FAIL",
+  "sdk": "0errors/0warnings",
+  "pages": {
+    "run_id": 48059674694,
+    "result": "success",
+    "source_commit": "6145bf5fc7520ee0aa23ad4bf3300b270617a592",
+    "local_links_checked": 536,
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 15101,
+        "sha256": "3d416aa1b99f672915d97d88f25c951fc1c6dee810404ce5a6cc3e51e046e8e9",
+        "matches_local_build": true
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 24737,
+        "sha256": "f6aafe976770923573b3a9374c79eafcc9f7eff73a23a48c3354eddb5e7f75cf",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/",
+        "bytes": 7185,
+        "sha256": "8723f793c3ecba6e167e44bda0bf1f1337cdea0e2ae6856477fa3e197176b60c",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-main-0.8.1.webp",
+        "bytes": 106968,
+        "sha256": "c7e233b71b94a62fdfa7d1414a3436f571240da24e6238d52295869abd1858bb",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-break-0.8.1.webp",
+        "bytes": 50780,
+        "sha256": "7690dd4a28a06a1414f86f043b68a619a197a552f40a02099039644e50959441",
+        "matches_local_build": true
+      }
+    ]
+  },
+  "open_mpc": {
+    "prior_pr_1452": "MERGED",
+    "update_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1453",
+    "state_at_publication": "OPEN; maintainer review pending",
+    "registry": "467entries,12collections,59listings,0problems",
+    "portable_resolution": "1entry,0problems",
+    "both_cpu_zips": "catalog_check --catalog --require-portable:0warnings"
+  },
+  "private_content_published": false,
+  "sd_accessed": false,
+  "verification_limits": [
+    "Loop-start MIDI path checked with native regression simulation; actual device verified Preview-loop page persistence, not physical MIDI loop injection",
+    "Physical QLink/worstCPU/whole-project recall not newly certified",
+    "No quantitative deviceFPS measurement"
+  ]
+}

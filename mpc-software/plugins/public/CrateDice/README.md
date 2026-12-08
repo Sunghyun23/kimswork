@@ -115,4 +115,4 @@ See validation.json and design/device-0.8.0 for automated and actual MPC verific
 
 ### New in 0.8.1 navigation correction
 
-Incoming MIDI selects and plays a drum without closing BREAK or END FILL. Repeated host-sequence notes at a loop boundary no longer force the GROOVE overview. Only explicit navigation changes these editing views; loading a new instance/preset still starts at MAIN. 
+Incoming MIDI selects and plays a drum without closing BREAK or END FILL. Repeated host-sequence notes at a loop boundary no longer force the GROOVE overview. Only explicit navigation changes these editing views; loading a new instance/preset still starts at MAIN.

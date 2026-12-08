@@ -1,0 +1,8 @@
+MPC OS compatibility: 3.x only (not 2.x: TUI:data:Button version 2 (2.15.1 uses 1); TUI:data:Image version 2 has field(s) 2.15.1 does not use: animated)
+/Users/sunghyunkim/source/mpc-plugins/kimswork/mpc-software/plugins/public/CrateDice/build/open-mpc-dist/crate-dice-0.8.1-mpc-armv7.zip (509 files, 3.4 MB)
+MPC OS compatibility: 3.x only (not 2.x: Gen2 runs MPC OS 3.x only)
+/Users/sunghyunkim/source/mpc-plugins/kimswork/mpc-software/plugins/public/CrateDice/build/open-mpc-dist/crate-dice-0.8.1-mpc-aarch64.zip (509 files, 3.4 MB)
+made armv7+aarch64 zips for 0.8.1 in /Users/sunghyunkim/source/mpc-plugins/kimswork/mpc-software/plugins/public/CrateDice/build/open-mpc-dist
+OK: crate-dice 0.8.1 (0 warnings)
+OK: crate-dice 0.8.1 (0 warnings)
+/Users/sunghyunkim/source/mpc-plugins/kimswork/mpc-software/plugins/public/CrateDice/build/open-mpc-dist

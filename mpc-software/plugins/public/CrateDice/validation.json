@@ -1,6 +1,6 @@
 {
   "version": "0.8.1",
-  "status": "navigation fix installed and visual playback checked; publication authorized",
+  "status": "published 0.8.1 public preview; installed and visual playback checked",
   "parameters": 2456,
   "identity": {
     "vendor": "kim",
@@ -42,6 +42,11 @@
   ],
   "publication": {
     "authorized": true,
-    "released": false
+    "released": true,
+    "tag": "crate-dice/v0.8.1",
+    "source_commit": "6145bf5fc7520ee0aa23ad4bf3300b270617a592",
+    "site_updated": true,
+    "open_mpc_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1453",
+    "open_mpc_state": "OPEN; maintainer review pending"
   }
 }
