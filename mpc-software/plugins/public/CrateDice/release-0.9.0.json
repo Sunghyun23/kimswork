@@ -1,0 +1,363 @@
+{
+  "date": "2026-12-08",
+  "version": "0.9.0",
+  "status": "published public preview",
+  "source_commit": "94b7b9f891a90aaca3a6fcb3061452622089ae58",
+  "tag": "crate-dice/v0.9.0",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.9.0",
+  "packages": {
+    "crate-dice-0.9.0-mpc.zip": {
+      "sha256": "0b168e3d8892c32edaeb14f953f42b6e670878e926d9c96e6b0b6ecc0f73b53a",
+      "bytes": 3738376,
+      "entries": 503
+    },
+    "crate-dice-0.9.0-mpc-aarch64.zip": {
+      "sha256": "405ec9b59b1a373da2b2bffa83e859f989533b426bc899aaca8ed71382ebc945",
+      "bytes": 3424454,
+      "entries": 509
+    },
+    "crate-dice-0.9.0-mpc-armv7.zip": {
+      "sha256": "dcbdcde175eee6459530125d41f712ef478322cf36f12592700945d8f4b3e059",
+      "bytes": 3384060,
+      "entries": 509
+    }
+  },
+  "anonymous_downloads": {
+    "crate-dice-0.9.0-mpc.zip": {
+      "sha256": "0b168e3d8892c32edaeb14f953f42b6e670878e926d9c96e6b0b6ecc0f73b53a",
+      "bytes": 3738376,
+      "anonymous_match": true
+    },
+    "crate-dice-0.9.0-mpc-aarch64.zip": {
+      "sha256": "405ec9b59b1a373da2b2bffa83e859f989533b426bc899aaca8ed71382ebc945",
+      "bytes": 3424454,
+      "anonymous_match": true
+    },
+    "crate-dice-0.9.0-mpc-armv7.zip": {
+      "sha256": "dcbdcde175eee6459530125d41f712ef478322cf36f12592700945d8f4b3e059",
+      "bytes": 3384060,
+      "anonymous_match": true
+    }
+  },
+  "parameters": 2472,
+  "stable_parameter_prefix": 2456,
+  "matched_installed_public_runtime_files": 501,
+  "catalog_user_data": [
+    "Content"
+  ],
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 695,
+    "content_files_preserved": 198,
+    "sd_accessed": false,
+    "restart": "none; unload/reload",
+    "native_backup": "Diceqa.xpl",
+    "live_midi_comparison": {
+      "before": "Pattern-1-10.mid",
+      "after": "Pattern-1-11.mid",
+      "operation": "ClosedHat Density100to0; no Dice pressed",
+      "all_other_note_times_velocities_and_offs_identical": true,
+      "notes": [
+        {
+          "midi_note": 24,
+          "before_note_ons": 16,
+          "after_note_ons": 16,
+          "events_unchanged": true
+        },
+        {
+          "midi_note": 26,
+          "before_note_ons": 12,
+          "after_note_ons": 12,
+          "events_unchanged": true
+        },
+        {
+          "midi_note": 28,
+          "before_note_ons": 16,
+          "after_note_ons": 0,
+          "events_unchanged": false
+        },
+        {
+          "midi_note": 33,
+          "before_note_ons": 8,
+          "after_note_ons": 8,
+          "events_unchanged": true
+        },
+        {
+          "midi_note": 40,
+          "before_note_ons": 4,
+          "after_note_ons": 4,
+          "events_unchanged": true
+        }
+      ],
+      "end_beats_before": 16.0,
+      "end_beats_after": 16.0,
+      "sha256_before": "d96243086e62d8e499bf0316162ea3dbd6ca7d629e69d518b0bd905e67c5d261",
+      "sha256_after": "a87ca47ed0d2eab0483288661a4883310432242d9d21f5efabc745de28c2aa5b",
+      "comparison": "Per-note events and same-tick event multisets; serialization order of simultaneous different-note events is immaterial"
+    },
+    "original_state_restored": true,
+    "actual_screenshots": [
+      "main.png",
+      "groove.png",
+      "groove-dice-restored.png"
+    ],
+    "individual_dice_midi": {
+      "checks": [
+        {
+          "before": "Pattern-1-14.mid",
+          "after": "Pattern-1-15.mid",
+          "midi_note": 26,
+          "onset_ticks_before": [
+            960,
+            2880,
+            4800,
+            6720,
+            8640,
+            10560,
+            12480,
+            14400
+          ],
+          "onset_ticks_after": [
+            960,
+            1440,
+            2880,
+            4800,
+            5280,
+            6720,
+            8640,
+            9120,
+            10560,
+            12480,
+            12960,
+            14400
+          ],
+          "target_timing_changed": true,
+          "all_other_lane_events_identical": true
+        },
+        {
+          "before": "Pattern-1-15.mid",
+          "after": "Pattern-1-16.mid",
+          "midi_note": 26,
+          "onset_ticks_before": [
+            960,
+            1440,
+            2880,
+            4800,
+            5280,
+            6720,
+            8640,
+            9120,
+            10560,
+            12480,
+            12960,
+            14400
+          ],
+          "onset_ticks_after": [
+            960,
+            2880,
+            3360,
+            4800,
+            6720,
+            7200,
+            8640,
+            10560,
+            11040,
+            12480,
+            14400,
+            14880
+          ],
+          "target_timing_changed": true,
+          "all_other_lane_events_identical": true
+        },
+        {
+          "before": "Pattern-1-16.mid",
+          "after": "Pattern-1-17.mid",
+          "midi_note": 24,
+          "onset_ticks_before": [
+            0,
+            1440,
+            1704,
+            2400,
+            3840,
+            5280,
+            5544,
+            6240,
+            7680,
+            9120,
+            9384,
+            10080,
+            11520,
+            12960,
+            13224,
+            13920
+          ],
+          "onset_ticks_after": [
+            0,
+            1440,
+            3144,
+            3840,
+            5280,
+            6984,
+            7680,
+            9120,
+            10824,
+            11520,
+            12960,
+            14664
+          ],
+          "target_timing_changed": true,
+          "all_other_lane_events_identical": true
+        },
+        {
+          "before": "Pattern-1-17.mid",
+          "after": "Pattern-1-18.mid",
+          "midi_note": 28,
+          "onset_ticks_before": [
+            5,
+            485,
+            965,
+            1445,
+            1925,
+            2405,
+            2885,
+            3365,
+            3845,
+            4325,
+            4805,
+            4920,
+            5285,
+            5765,
+            5880,
+            6245,
+            6725,
+            7205,
+            7685,
+            8165,
+            8645,
+            8760,
+            9125,
+            9605,
+            10085,
+            10565,
+            11045,
+            11525,
+            12005,
+            12485,
+            12965,
+            13445,
+            13925,
+            14405,
+            14885,
+            15000
+          ],
+          "onset_ticks_after": [
+            5,
+            485,
+            965,
+            1080,
+            1445,
+            1925,
+            2040,
+            2885,
+            3365,
+            3845,
+            4325,
+            5285,
+            5765,
+            5880,
+            6245,
+            6360,
+            6725,
+            7205,
+            7685,
+            7800,
+            8165,
+            8645,
+            9125,
+            9605,
+            10085,
+            10200,
+            10565,
+            11525,
+            12005,
+            12120,
+            12485,
+            13445,
+            13560,
+            13925,
+            14405,
+            14885,
+            15000
+          ],
+          "target_timing_changed": true,
+          "all_other_lane_events_identical": true
+        }
+      ],
+      "files_sha_matched": 695,
+      "old_content_preserved": 198,
+      "readback_files": 700,
+      "sd_accessed": false
+    }
+  },
+  "native": "fullUBSan suite passed;237live/Dice isolation/seed/lock/recall assertions;5000knob/concurrentaudio;58navigation assertions;32KiBrenderstress",
+  "host": "18PASS/1knownWARN/0FAIL",
+  "sdk": "0errors/0warnings",
+  "pages": {
+    "run_id": 48074623301,
+    "result": "success",
+    "source_commit": "94b7b9f891a90aaca3a6fcb3061452622089ae58",
+    "local_links_checked": 536,
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 15721,
+        "sha256": "44055402ec25c2031f23ed134ebf0ae3d43e6a1abc653b67ed1c0e21fdbd35c5",
+        "matches_local_build": true
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 26893,
+        "sha256": "25d137eacce9ebc37341b20007e13a40b043cca3c7eb2f6b4536c59dd4a66704",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/",
+        "bytes": 7185,
+        "sha256": "5a3e5f335c58d01a4292b077030a54a87dde5f053168ffa8760caedf86c3bc62",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-main-0.9.0.webp",
+        "bytes": 106930,
+        "sha256": "456c9a4e0fc6b9ca96f8c289ec5b783b8faecd98e0890967c15f3a2b20daaba8",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-groove-0.9.0.webp",
+        "bytes": 88250,
+        "sha256": "91681f49af393e008c0c701e45c7ebc4483223d4ba8366d65115fe7d767d86e8",
+        "matches_local_build": true
+      }
+    ]
+  },
+  "open_mpc": {
+    "update_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1453",
+    "head_commit": "acfb899fc37eaac66a7135af7857a39c00006b3f",
+    "state": "OPEN; maintainer review/merge pending",
+    "precheck": "success",
+    "build": "success",
+    "registry": "467entries,12collections,59listings,0problems",
+    "portable_resolution": "1entry,0problems",
+    "both_cpu_zips": "0warnings",
+    "ci_run": 48075000959
+  },
+  "private_content_published": false,
+  "sd_accessed": false,
+  "verification_limits": [
+    "Physical Q-Link rotation not performed; touch control and exact mapping verified",
+    "Worst-case hardwareCPU and quantitative device latency/FPS not certified",
+    "Whole-project recall not newly checked; native User preset restore checked"
+  ]
+}

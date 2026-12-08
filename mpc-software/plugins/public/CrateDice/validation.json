@@ -1,6 +1,6 @@
 {
   "version": "0.9.0",
-  "status": "validated 0.9.0 public preview; publication authorized 2026-12-08",
+  "status": "published public preview; see release-0.9.0.json",
   "parameters": 2472,
   "identity": {
     "vendor": "kim",
@@ -280,11 +280,11 @@
   },
   "publication": {
     "authorized_now": true,
-    "public_version": "0.8.1",
-    "push": false,
-    "release": false,
-    "pages": false,
-    "open_mpc": false
+    "public_version": "0.9.0",
+    "push": true,
+    "release": true,
+    "pages": true,
+    "open_mpc": true
   },
   "limits": [
     "Physical Q-Link rotation not performed; touch control and exact mapping verified",

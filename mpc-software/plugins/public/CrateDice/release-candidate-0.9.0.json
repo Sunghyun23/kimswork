@@ -1,6 +1,6 @@
 {
   "version": "0.9.0",
-  "status": "publication authorized and in progress",
+  "status": "published public preview",
   "packages": {
     "crate-dice-0.9.0-mpc.zip": {
       "sha256": "0b168e3d8892c32edaeb14f953f42b6e670878e926d9c96e6b0b6ecc0f73b53a",
@@ -25,18 +25,18 @@
   "catalog_user_data": [
     "Content"
   ],
-  "public_version_unchanged": "0.8.1",
   "local_website_source_updated": true,
   "local_website_build": "passed",
   "open_mpc_draft": "/Users/sunghyunkim/source/mpc-plugins/kimswork/mpc-software/plugins/public/CrateDice/build/prepublication-0.9.0/open-mpc-entry.json",
   "release_notes": "/Users/sunghyunkim/source/mpc-plugins/kimswork/mpc-software/plugins/public/CrateDice/build/prepublication-0.9.0/release-notes.md",
-  "published": false,
-  "pushed": false,
-  "site_deployed": false,
-  "open_mpc_submitted": false,
+  "published": true,
+  "pushed": true,
+  "site_deployed": true,
+  "open_mpc_submitted": true,
   "parameters": 2472,
   "device_staged_files_matching": 695,
   "device_content_preserved": 198,
   "individual_dice_midi_checks": 4,
-  "publication_authorized": true
+  "publication_authorized": true,
+  "publication_record": "release-0.9.0.json"
 }
