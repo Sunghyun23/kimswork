@@ -1,6 +1,6 @@
 {
   "version": "0.9.1",
-  "status": "device-verified release candidate",
+  "status": "published public preview; actual device install and export QA completed",
   "parameters": 2475,
   "stable_parameter_prefix": 2472,
   "identity": {
@@ -58,10 +58,12 @@
   ],
   "publication": {
     "authorized_for_this_version": true,
-    "public_version": "0.9.0",
-    "pushed": false,
-    "released": false,
-    "site_deployed": false
+    "public_version": "0.9.1",
+    "pushed": true,
+    "released": true,
+    "site_deployed": true,
+    "open_mpc": "PR1453 updated; maintainer review pending",
+    "record": "release-0.9.1.json"
   },
   "long_sample_fix": {
     "cause": "Valid 48.928-second stereo PCM24 WAV rejected by obsolete 16-second duration cap",

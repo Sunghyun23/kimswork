@@ -1,0 +1,163 @@
+{
+  "version": "0.9.1",
+  "status": "published public preview",
+  "date": "2026-12-09",
+  "packages": {
+    "crate-dice-0.9.1-mpc.zip": {
+      "sha256": "72c8c107a9d042acbe2bad26cd158b4bf9216c33eb505428906fc65db4d96693",
+      "bytes": 3939526,
+      "entries": 518
+    },
+    "crate-dice-0.9.1-mpc-aarch64.zip": {
+      "sha256": "0aeaafa8568b5c60df7beeba04fdb7f6a8d41fe304c8f3b1e0a1d0279bf6ee00",
+      "bytes": 3604607,
+      "entries": 524
+    },
+    "crate-dice-0.9.1-mpc-armv7.zip": {
+      "sha256": "3e0b109a5063a43ddb845a9179854881acb4f0eca25004a882cd3cc55c31a7ee",
+      "bytes": 3563385,
+      "entries": 524
+    }
+  },
+  "device": {
+    "installed_files_sha_matched": 762,
+    "readback_files": 764,
+    "original_content_preserved": 252,
+    "sd_accessed": false,
+    "exports": {
+      "WAVQA.wav": {
+        "bytes": 1177244,
+        "sha256": "c23db42ab197ea7b296aebf8d7885e737a16b4ca0dce51ae8ae8fbbab04e5dab",
+        "selected_folder": "Content/QA",
+        "channels": 2,
+        "sample_rate": 44100,
+        "bits": 24,
+        "seconds": 4.448979591836735,
+        "nonzero": true
+      },
+      "MIDIQA.mid": {
+        "bytes": 164,
+        "sha256": "d63ee062ad33b6008dfb73d15d623fdc4730d4bbd65d20ce56be029eb0f136ec",
+        "selected_folder": "Content/QA",
+        "format": 0,
+        "ppq": 960
+      }
+    },
+    "owner_state_restored": "Exportqa.xpl through native MPC preset load",
+    "actual_ui": [
+      "filename keyboard",
+      "output folder navigation",
+      "cancel returns to same form",
+      "WAV save success",
+      "MIDI save success",
+      "fresh Follow Host ON; Preview OFF"
+    ]
+  },
+  "catalog_user_data": [
+    "Content"
+  ],
+  "private_content_published": false,
+  "public_runtime_match_installed": 510,
+  "source_commit": "99a063aebe8a19f33b07b5c7ca947b949c901bdd",
+  "tag": "crate-dice/v0.9.1",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.9.1",
+  "parameters": 2475,
+  "stable_parameter_prefix": 2472,
+  "anonymous_downloads": {
+    "crate-dice-0.9.1-mpc.zip": {
+      "sha256": "72c8c107a9d042acbe2bad26cd158b4bf9216c33eb505428906fc65db4d96693",
+      "bytes": 3939526,
+      "anonymous_match": true
+    },
+    "crate-dice-0.9.1-mpc-aarch64.zip": {
+      "sha256": "0aeaafa8568b5c60df7beeba04fdb7f6a8d41fe304c8f3b1e0a1d0279bf6ee00",
+      "bytes": 3604607,
+      "anonymous_match": true
+    },
+    "crate-dice-0.9.1-mpc-armv7.zip": {
+      "sha256": "3e0b109a5063a43ddb845a9179854881acb4f0eca25004a882cd3cc55c31a7ee",
+      "bytes": 3563385,
+      "anonymous_match": true
+    }
+  },
+  "pages": {
+    "run_id": 48097908195,
+    "result": "success",
+    "local_links_checked": 544,
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 17102,
+        "sha256": "b9586021de73bd9775f7e715101db369641acc084661d65377c2d464b7a605ae",
+        "matches_local_build": true
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 31459,
+        "sha256": "157b1afb1e00fd35e303b6ae8418a189e6bc676ea828350011bbece7df7000e6",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/",
+        "bytes": 7183,
+        "sha256": "2b6f1624607aeccb52c8e733407a6db5faf9dd95b55a657391f802bc70d95589",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-main-0.9.1.webp",
+        "bytes": 99282,
+        "sha256": "2628b6fbff22464f59224018c15918528e76d8b40c468195328b63f096e85d33",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-groove-0.9.1.webp",
+        "bytes": 76820,
+        "sha256": "fd4ab9bd9e58d2b207375392c35f6207ac2c60982c216dc7060b27b3a99231f7",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-wav-save-0.9.1.webp",
+        "bytes": 40560,
+        "sha256": "19cff006ef556b1a0c92a2971cc300044fcd005ff01c9e6fce5c5e8970008a3d",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-midi-save-0.9.1.webp",
+        "bytes": 39618,
+        "sha256": "fe53b4f44662d38773840ad4458208d62baf494ac5d4dd52e8112a58d819286b",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-export-project-0.9.1.webp",
+        "bytes": 42184,
+        "sha256": "21c5d753ba4c544ec4bd8a561e8133a6400ac9a03cb19e184c4a112681d4a40a",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-native-project-0.9.1.webp",
+        "bytes": 42902,
+        "sha256": "c7f959859d3ca62c11a5a5dac0e0583a7f72584a51311a794e2c78d458b4e6dd",
+        "matches_local_build": true
+      }
+    ]
+  },
+  "open_mpc": {
+    "update_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1453",
+    "head_commit": "e63beb804ada0c0c7ea7e962ee17a0cf4d0a8d89",
+    "state": "OPEN; maintainer review pending",
+    "precheck": "success",
+    "build": "success",
+    "registry": "467entries,12collections,59listings,0problems",
+    "both_cpu_zips": "0warnings",
+    "ci_run": 48098196270,
+    "precheck_run": 48098181644
+  },
+  "native": "FullUBSan suite passed;1337workspace/1415startup/20WAV/14project/5longsample/237liveDice/5000concurrent edits/58navigation/32KiBstress",
+  "host": "Metadata-only18PASS/1known no-sampleWARN/0FAIL; generic worker snapshot limits documented in validation.json",
+  "sdk": "0errors/0warnings",
+  "verification_limits": [
+    "PhysicalQLink/heldRepeat/worst-casehardwareCPU not newly certified",
+    "Native export does not recreate masterFX/Room sends/BREAKtailcut; useWAV",
+    "Actual49second owner sample export not separately checked; procedural49second regression passed"
+  ]
+}
