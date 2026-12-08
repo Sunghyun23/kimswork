@@ -1,6 +1,6 @@
 # Crate Dice
 
-**0.6.6 public preview** · manufacturer **kim** · permanent UID **K5br**
+**0.7.0 public preview** · manufacturer **kim** · permanent UID **K5br**
 
 A folder-based 16-pad drum sampler, kit randomizer and touch pattern sequencer for MPC standalone. Bring your own WAV folders; no sample library is bundled.
 
@@ -65,7 +65,7 @@ Exports use unique names and preserve earlier files. XPM import into Crate Dice 
 
 ## Verification and limits
 
-Native/ARM32/ARM64 builds and SDK validation pass. Host simulator: **18 PASS / 1 WARN / 0 FAIL**, with a known extra-kit-state normalization warning; all 2,322 parameters restore. Full regression suite includes 98,496 printed-XPM-FX and 313,016 FX assertions.
+Native/ARM32/ARM64 builds and SDK validation pass. Host simulator: **18 PASS / 1 WARN / 0 FAIL**, with a known extra-kit-state normalization warning; all 2,444 parameters restore. Full regression suite includes 98,496 printed-XPM-FX and 313,016 FX assertions.
 
 Actual MPC XL OS 3.10.1.12 checks cover independent pad/master type selection, old-kit loading, new-kit save/recall, audition, pattern preview and XPM/WAV exports. HARD kick and FOLD snare printed PCM matched shared DSP within4.34e−7, with12other drums byte-identical. Three same-pattern master WAVs were nonzero and different. All480clean runtime files and592staged installation files matched readback;116existing Content files were preserved. No SD access. See [0.6.4 verification](design/device-0.6.4/README.md).
 
@@ -79,7 +79,7 @@ Project code: MIT (`LICENSE`). Build-time Space Grotesk: SIL OFL 1.1 (`design/ty
 
 Pattern-generation knobs now prepare settings. Press **ROLL PATTERN** to apply them, or use an individual lane die for that lane. Playback and exported MIDI/WAV keep the applied pattern until then. Manual step editing still takes effect immediately. Row-local **1 / 2 / 3 / 4** length buttons replace the native menu. Mixed three- and four-bar lanes meet every twelve bars; View Bar arrows expose later bars. Applied patterns and pending settings are both preserved in MPC project state. Pattern construction now runs only on the worker, outside audio processing. Hardware acceptance is recorded separately in design/device-0.6.6.
 
-### Local 0.7.0 global BREAK lane candidate
+### New in 0.7.0: global BREAK lane
 
 **PATTERN → BREAK** selects one global mute row outside the sixteen drum lanes. Light a step to silence all drums during that sixteenth-note cell; tap again to remove it. Adjacent steps create a longer gap. The clock keeps running and existing room tails survive.
 
@@ -87,4 +87,4 @@ The row has its own1/2/3/4-bar phrase, Enabled switch, Dice and lock. Its Dice r
 
 Choose Phrase Length, Gap Size, Max Gaps and Placement using touch buttons, then the row Dice applies/generates them. Randomization protects first beats and uses at most one gap per bar. Manual cells and contextual COPY/PASTE/CLEAR BAR edit BREAK immediately. Existing drum Q-Links remain unchanged on drum pages; their editing controls are inactive while the dedicated touch BREAK row is selected.
 
-MIDI export omits the muted attacks; WAV includes the same pad fades and room/master tails. Sound-kit/XPM export remains unchanged. No separate BREAK tab or performance-hold button is included. The five rejected automatic-settings/hold controls are retained inactive; Active/Seed are reused for compatibility; new IDs append. Actual hardware evidence belongs in design/device-0.7.0; public0.6.6 remains the released version.
+MIDI export omits the muted attacks; WAV includes the same pad fades and room/master tails. Sound-kit/XPM export remains unchanged. No separate BREAK tab or performance-hold button is included. The five rejected automatic-settings/hold controls are retained inactive; Active/Seed are reused for compatibility; new IDs append. Actual hardware evidence belongs in design/device-0.7.0; see the version-specific release and verification records.

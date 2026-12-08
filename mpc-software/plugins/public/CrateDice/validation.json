@@ -1,6 +1,6 @@
 {
   "version": "0.7.0",
-  "status": "local global BREAK lane candidate; installed, not publicly released",
+  "status": "0.7.0 release candidate; installed and verified; publication authorized",
   "parameters": 2444,
   "compatibility": "first2322public and2329prototype indices unchanged; old projects reset new BREAK state safely",
   "design": "two bottom tabs only; PATTERN has four drum pages plus one global BREAK row",
@@ -40,8 +40,8 @@
     "native whole-project recall not tested; native plugin-preset recall was checked"
   ],
   "publication": {
-    "release": "still0.6.6",
-    "new_release_or_web_changes": false
+    "release": "0.7.0 being prepared",
+    "record": "release-0.7.0.json"
   },
   "private_recordings": "kept only on owner computer and ignored build paths"
 }

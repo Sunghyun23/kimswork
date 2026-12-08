@@ -1,6 +1,6 @@
 # Crate Dice manual
 
-Version 0.6.6 · public preview · manufacturer kim
+Version 0.7.0 · public preview · manufacturer kim
 
 Build playable drum kits from WAV folders on your MPC, generate and edit rhythms, then export a sound kit as XPM a performance as MIDI or the complete processed pattern as WAV. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
 
@@ -19,7 +19,7 @@ Before upgrading, back up the existing plugin folder. Merge the new program file
 5. Lock favorite samples. Use the small die beside a lock to change just one sound, or **ROLL KIT** to change all unlocked sounds.
 6. Save a named kit or export XPM. Open **PATTERN** to generate and edit a rhythm.
 
-![Actual Crate Dice 0.6.4 MAIN on MPC XL](/images/crate-dice-main-0.6.4.webp)
+![Actual Crate Dice 0.6.6 MAIN on MPC XL; unchanged main layout](/images/crate-dice-main-0.6.6.webp)
 
 The bottom row is pads 1–4; the top row is 13–16. Default roles are Kick/Snare/Closed Hat/Open Hat, Clap/Snap/Hat 2/Snare 2, Perc 1–4, and FX/Texture/Sub/Crash. Family colors do not control physical pad LEDs. Waveform bars describe assigned audio; incoming MIDI flashes a pad’s outline. A missing role can legitimately show **No sample**.
 
@@ -73,13 +73,27 @@ Kick keeps the downbeat with varied syncopation; Snare anchors beats 2 and 4 wit
 
 Use **PREVIEW** for local playback at the plugin BPM. **FOLLOW HOST** takes priority and follows MPC transport. Playback repeats the applied phrase; it does not regenerate each pass. In 0.6.6, Rule, Division, Density, Roll Amount, Swing, Accent, Humanize, Enabled, Mode and Length prepare the next generation; press ROLL PATTERN to apply them. Manual cell and note-property editing remains immediate. Pending controls do not change exported MIDI/WAV until applied, and both pending and applied settings survive project recall. A footer status reports the active-lane count. Global Dice retains manually chosen divisions, density, roll amount and lengths; it replaces unlocked lanes’ generated seeds and manual overrides and may change which unlocked instruments are active.
 
-![Actual Crate Dice 0.6.1 PATTERN on MPC XL; retained sequencer layout](/images/crate-dice-pattern-0.6.1.webp)
+![Actual Crate Dice 0.6.6 PATTERN on MPC XL; unchanged drum editing layout](/images/crate-dice-pattern-0.6.6.webp)
 
 ### Individual rhythm Dice and locks
 
 The die beside a lane lock regenerates **only that lane’s complete 1/2/3/4-bar phrase**, replacing its manual step edits. It preserves Enabled (including OFF), Division, Density, Roll Amount, Length, all other lanes and every sample assignment. It does not automatically activate an OFF lane. A small or fixed anchor rule can produce the same visible positions with different velocities.
 
 Rhythm locks are independent of MAIN sample locks. They preserve generated seeds, manual steps and captured timing windows during Dice. A locked die is gray and inactive. Global Swing/Accent/Humanize are shared and still affect locked lanes. Manual edits remain available.
+
+### Global BREAK row (0.7.0)
+
+Open **PATTERN → BREAK**, the fifth selector after the four drum pages. This is one common mute lane, separate from all sixteen drums. Touch a step to light it: all drums are silent during that sixteenth-note cell. Touch again to remove it; adjacent cells make a longer gap. The clock keeps running. Two-millisecond fades soften the edges, and existing Room/master tails remain audible.
+
+![Actual Crate Dice 0.7.0 global BREAK row on MPC XL](/images/crate-dice-break-0.7.0.webp)
+
+**Enabled** bypasses the mute lane without erasing its cells. Set **Phrase Length** to 1/2/3/4 bars, **Gap Size** to 1–4 steps, **Max Gaps** to 1–4, and **Placement** to Phrase End or Random; then press the die beside the BREAK lock. These generation choices wait for Dice. Random avoids first beats and places at most one gap per bar. The BREAK die changes no drum samples or drum seeds.
+
+**ROLL PATTERN** also regenerates enabled, unlocked BREAK. Locking BREAK protects its cells and applied phrase length. Direct step edits, and contextual **COPY / PASTE / CLEAR BAR**, apply immediately. Use VIEW BAR to edit its phrase. A disabled or empty BREAK does not extend the drum cycle; otherwise different lengths meet at a common cycle up to twelve bars.
+
+This page uses touch controls; existing drum Q-Link assignments remain on the drum pages and their guides are hidden here. Return through PADS 1–4, 5–8, 9–12 or 13–16 to edit drums.
+
+MIDI export omits attacks inside BREAK cells. WAV renders the same mute envelope and effect tails. Sound-kit and XPM exports are unchanged: BREAK is pattern information, not a change to the saved drum sounds.
 
 ### Lane length and density
 
@@ -118,15 +132,17 @@ The MPC header PRESET contains only **Startup Kit**. Use the plugin’s LOAD/SAV
 
 **EXPORT → XPM SOUND KIT** saves a native program with WAV dependencies beside it, in a new uniquely named directory. Decay, Normalize, Filter and pad Distortion are printed into PCM24 audio; Level, Pan, Tune and choke stay native settings. Only the first16instruments are populated. The printed distortion captures the current pad drive at full velocity. Later native velocity/tuning act after the baked effects and can differ from the live nonlinear chain. Printed PCM24 is limited to full scale. Repeat/pattern events, Room Send, reverb and all master FX are excluded. XPM import into Crate Dice is not supported.
 
-**EXPORT MIDI** writes a standard type-0 file at 960 PPQ into `Content/Exports`, covering the active cycle (1/2/4 bars). It repeats shorter lanes, uses current pad notes, velocities and timing, bakes a cycle’s probability decisions, and writes paired note-offs and an end-of-track event. Import it into an MPC sequence using Crate Dice or the corresponding exported kit. Note mapping must match the destination. Generated notes are exported to a file; the plugin cannot send live generated MIDI into MPC tracks. Export names are unique.
+**EXPORT MIDI** writes a standard type-0 file at 960 PPQ into `Content/Exports`, covering the active cycle (a common cycle up to twelve bars). It repeats shorter lanes, uses current pad notes, velocities and timing, bakes a cycle’s probability decisions, and writes paired note-offs and an end-of-track event. Import it into an MPC sequence using Crate Dice or the corresponding exported kit. Note mapping must match the destination. Generated notes are exported to a file; the plugin cannot send live generated MIDI into MPC tracks. Export names are unique.
 
-**EXPORT → WAV PATTERN + FX** prints one complete active1/2/4-bar cycle at the current BPM, with pad FX, master Compress/Distortion/Dust/Room/Clipper and Output. The stereo44.1kHz PCM24 file includes a bounded sample/reverb tail (up to16seconds). Chance decisions are baked for that cycle. Live and offline rendering share the same sampler and FX. Existing export files are preserved through unique names.
+**EXPORT → WAV PATTERN + FX** prints one complete active cycle of up to twelve bars at the current BPM, with pad FX, master Compress/Distortion/Dust/Room/Clipper and Output. The stereo44.1kHz PCM24 file includes a bounded sample/reverb tail (up to16seconds). Chance decisions are baked for that cycle. Live and offline rendering share the same sampler and FX. Existing export files are preserved through unique names.
 
 Exporting samples does not grant new redistribution rights. Personal commercial kits remain subject to their source license.
 
 ## Verification and limits
 
-0.6.5 passes native/ARM32/ARM64 builds, SDK validation and the automated regression suite. Host simulation reports **18 PASS /1 WARN /0 FAIL**: non-parameter kit-state normalization on re-save; all2,322parameters restore.98,496XPM-FX assertions cover mono/stereo and multiple sample rates. Humanized hits retain logical cell addresses for display/erase; cursor publication uses a single audio-derived bar/step snapshot.
+0.7.0 global BREAK was checked on MPC XL OS3.10.1.12: touch-step editing, bypass, lock, independent Dice, old native plugin-preset recall and mixed phrase lengths. Actual USB audio measured a 0.298-second mute every 2.4 seconds at 100 BPM with two lit steps; bypass restored the original drums. The final NVMe installation matched all685staged files and retained135existing Content files. SD was not accessed. Native tests include2,335,895BREAK assertions, concurrent knob/Roll stress and live-versus-WAV agreement within6.71e-8. Whole-project recall, physical Q-Link rotation and worst-case hardware CPU remain uncertified.
+
+0.7.0 passes native/ARM32/ARM64 builds, SDK validation and the automated regression suite. Host simulation reports **18 PASS /1 WARN /0 FAIL**: non-parameter kit-state normalization on re-save; all2,444parameters restore.98,496XPM-FX assertions cover mono/stereo and multiple sample rates. Humanized hits retain logical cell addresses for display/erase; cursor publication uses a single audio-derived bar/step snapshot.
 
 Actual MPC XL OS3.10.1.12 checks cover pad/master FX, independent pad amounts, MAIN/PATTERN export dialogs and step alignment. The same14-sound kit was exported dry and with kick Filter/Distortion: all dependencies resolved,13unmodified drum WAVs were byte-identical, and the processed kick matched the shared-DSP calculation within2.38419e−7. Full-FX WAV export was also checked on0.6.1.548installed/original files matched readback;85personalContent files were preserved. No SD access. Earlier individual Dice/lock/pad-selection acceptance remains applicable.
 

@@ -14,7 +14,7 @@ export const plugins: Plugin[] = [
   "tagline": "Your folders. A fresh kit.",
   "summary": "Build kits from your WAV folders, shape each drum with FX and edit patterns. Export processed XPM kits, MIDI rhythms or a full-FX WAV.",
   "description": "Turn personal WAV folders into playable16-pad kits and editable drum patterns. Lock favorite sounds, shape individual drums and the master mix, then export the result into MPC.",
-  "developmentVersion": "0.6.6",
+  "developmentVersion": "0.7.0",
   "image": "crate-dice-main-0.6.6.webp",
   "imageAlt": "Actual Crate Dice0.6.6 MAIN screen on MPC XL with Level, Tune, Decay and per-pad Distortion",
   "intro": "Start with + FOLDER, choose a sample folder and press USE THIS FOLDER. Roll Kit fills unlocked pads within their drum roles. No sample library is bundled; the screenshots show a personal test library.",
@@ -86,6 +86,7 @@ export const plugins: Plugin[] = [
   ],
   "verifiedDevice": "MPC XL / OS3.10.1.12: actual touch controls, pad/master FX, processed XPM and full-FX WAV export checked. Both ARM builds validated. Physical Q-Link rotation, project recall and worst-case hardware CPU are not certified.",
   "features": [
+    {"title": "Make space for the next hit.", "text": "Add short rhythmic silences in a global BREAK row. Touch its steps or generate restrained gaps; lock the result without changing your sixteen drum lanes."},
     {
       "title": "Choose your folders.",
       "text": "Index several WAV folders recursively, manage active sources and restrict each pad by drum role or source. No sample library is bundled."
@@ -112,6 +113,7 @@ export const plugins: Plugin[] = [
     }
   ],
   "changes": [
+    {"title": "0.7.0 · Leave room for the drop.", "text": "PATTERN → BREAK adds one global mute row outside the sixteen drums. Touch steps for rhythmic silence, generate gaps with its own Dice, or lock them while rolling the pattern. MIDI and full-FX WAV follow the same applied breaks; room tails and the clock continue."},
     {
       "title": "0.6.6 · Set it. Then roll.",
       "text": "Generation knobs prepare settings without rebuilding the playing rhythm. Roll Pattern applies them; direct step edits stay immediate. Pattern construction now runs outside audio processing. Direct 1/2/3/4-bar buttons replace the host menu, mixed lengths close at up to twelve bars, and Preview keeps your current knob bank."
@@ -147,6 +149,7 @@ export const plugins: Plugin[] = [
   ],
   "manual": "plugins/crate-dice/manual/",
   "screenshots": [
+    {"image": "crate-dice-break-0.7.0.webp", "alt": "Actual Crate Dice 0.7.0 global BREAK sequencer on MPC XL", "caption": "Actual MPC XL 0.7.0: a separate global BREAK row, with its own 1/2/3/4-bar phrase, Dice and lock. Lit steps mute all drums; no sample library is bundled."},
     {
       "image": "crate-dice-main-0.6.6.webp",
       "alt": "Actual Crate Dice0.6.6 MAIN screen with per-pad distortion on MPC XL",
@@ -169,9 +172,9 @@ export const plugins: Plugin[] = [
     }
   ],
   "release": {
-    "version": "0.6.6",
-    "tag": "crate-dice/v0.6.6",
-    "asset": "crate-dice-0.6.6-mpc.zip",
+    "version": "0.7.0",
+    "tag": "crate-dice/v0.7.0",
+    "asset": "crate-dice-0.7.0-mpc.zip",
     "preview": true
   }
 },
