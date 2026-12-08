@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-08",
+  "version": "0.7.1",
+  "status": "published public preview",
+  "source_commit": "441aeec850d428f0658bde0635e45b526407e5c6",
+  "tag": "crate-dice/v0.7.1",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.7.1",
+  "packages": {
+    "crate-dice-0.7.1-mpc.zip": {
+      "sha256": "57247c36408832ca57f73b0d9469b89bd7fada76d22d1533f96d3494b36c2510",
+      "bytes": 3762758,
+      "entries": 576
+    },
+    "crate-dice-0.7.1-mpc-aarch64.zip": {
+      "sha256": "39c5a6c355dcedbec1135c63cb5ae85ef3947c5a58db486a1cd9f49b4d47ffc1",
+      "bytes": 3460488,
+      "entries": 582
+    },
+    "crate-dice-0.7.1-mpc-armv7.zip": {
+      "sha256": "101ca149c8b2afbe59782180bb76f0ffbba5971d3b6db39efc070d4b9cf7f666",
+      "bytes": 3421652,
+      "entries": 582
+    }
+  },
+  "anonymous_downloads_match": true,
+  "matched_installed_runtime_files": 574,
+  "catalog_user_data": [
+    "Content"
+  ],
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 761,
+    "original_content_preserved": 135,
+    "sd_accessed": false,
+    "restart": "not needed; unload/reload verified",
+    "native_preset_backup": "Endfillqa.xpl saved and restored",
+    "checks": [
+      "MAIN opens after new instance",
+      "END FILL touch page and six navigation selectors visible",
+      "generation choices remain pending until Dice",
+      "one-beat own Dice changes applied state",
+      "lock disables Dice; MIDI stays byte-identical",
+      "unlock applies pending two-beat Medium fill",
+      "4actualMIDIexports: unchanged before final2beats; all kick notes unchanged",
+      "actual stereoPCM24WAVexport nonzero",
+      "original owner kit restored; final one-beat Sparse Mixed fill applied",
+      "final shorter status caption fully visible; no drum Q-Link guides on Fill page"
+    ],
+    "personal_examples": "3portablekits plus3native-exportMIDI files in Content/Examples/END FILL Demos",
+    "screenshots": "design/device-0.7.1/end-fill.png"
+  },
+  "pages": {
+    "run_id": 48024240764,
+    "result": "success",
+    "source_commit": "441aeec850d428f0658bde0635e45b526407e5c6",
+    "local_links_checked": 544,
+    "responsive_route_width_checks": 24,
+    "widths": [
+      320,
+      360,
+      390,
+      540,
+      690,
+      768,
+      1024,
+      1440
+    ],
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 16054,
+        "sha256": "6a488fcc4a730c129f91f492520c5986878d264f2c808293b9ab88ab7c26664d",
+        "matches_local_build": true
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 28413,
+        "sha256": "1f79945d72f0fc58b94d5389e85db3c0852337afec72af67d36ca071938c3968",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/",
+        "bytes": 7233,
+        "sha256": "e0f80c74dd51936d1d47932b5cb95f8fe13d3486962d5f615e29901eabcda90b",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-end-fill-0.7.1.webp",
+        "bytes": 57404,
+        "sha256": "d99d5a1e8cf1fbac27ce5913bfeb42927d3502ebe606d54d8f6504b1c60559bb",
+        "matches_local_build": true
+      }
+    ]
+  },
+  "open_mpc": {
+    "existing_update_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1446",
+    "state_at_publication": "OPEN; maintainer review pending",
+    "per_cpu_packages": "both catalog_check --catalog --require-portable:0warnings",
+    "release_resolution": "1entry checked,0problems",
+    "new_pr_needed": false
+  },
+  "private_content_published": false,
+  "personal_demos_in_public_zip": false,
+  "sd_accessed": false,
+  "verification_limits": [
+    "physical Q-Link rotation and worst-case hardware CPU uncertified",
+    "native whole-project recall untested; native plugin-preset recall checked",
+    "other MPC models not device-tested"
+  ]
+}
