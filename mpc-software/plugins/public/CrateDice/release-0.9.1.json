@@ -150,7 +150,8 @@
     "registry": "467entries,12collections,59listings,0problems",
     "both_cpu_zips": "0warnings",
     "ci_run": 48098196270,
-    "precheck_run": 48098181644
+    "precheck_run": 48098181644,
+    "portable_resolution": "1entry,0problems"
   },
   "native": "FullUBSan suite passed;1337workspace/1415startup/20WAV/14project/5longsample/237liveDice/5000concurrent edits/58navigation/32KiBstress",
   "host": "Metadata-only18PASS/1known no-sampleWARN/0FAIL; generic worker snapshot limits documented in validation.json",
