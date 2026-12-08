@@ -149,12 +149,12 @@ export const plugins: Plugin[] = [
   ],
   "manual": "plugins/crate-dice/manual/",
   "screenshots": [
-    {"image": "crate-dice-break-0.7.0.webp", "alt": "Actual Crate Dice 0.7.0 global BREAK sequencer on MPC XL", "caption": "Actual MPC XL 0.7.0: a separate global BREAK row, with its own 1/2/3/4-bar phrase, Dice and lock. Lit steps mute all drums; no sample library is bundled."},
     {
       "image": "crate-dice-main-0.6.6.webp",
       "alt": "Actual Crate Dice0.6.6 MAIN screen with per-pad distortion on MPC XL",
       "caption": "Actual MPC XL0.6.6 MAIN. Independent pad SOFT/HARD/FOLD above A=Level/Tune/Decay/Pad Dist. The personal test samples are not bundled."
     },
+    {"image": "crate-dice-break-0.7.0.webp", "alt": "Actual Crate Dice 0.7.0 global BREAK sequencer on MPC XL", "caption": "Actual MPC XL 0.7.0: a separate global BREAK row, with its own 1/2/3/4-bar phrase, Dice and lock. Lit steps mute all drums; no sample library is bundled."},
     {
       "image": "crate-dice-master-0.6.4.webp",
       "alt": "Actual Crate Dice0.6.4 master distortion type controls on MPC XL",
