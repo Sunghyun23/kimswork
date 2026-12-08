@@ -5,7 +5,7 @@
 #include <numeric>
 inline int cratePatternBars(int index){return index==3?3:1<<std::clamp(index,0,2);}
 namespace crate {
-struct PadPatternSetting {bool enabled=false,locked=false;int rule=2,division=3;uint32_t seed=1;int bars=1;int density=60,roll=20;uint16_t ownerMask=0;bool ownSeed=false;};
+struct PadPatternSetting {bool enabled=false,locked=false;int rule=2,division=3;uint32_t seed=1;int bars=1;int density=60,roll=20;uint16_t ownerMask=0;bool ownSeed=false;bool diceVariation=false;};
 struct PerformancePattern {std::array<PatternHit,24576> hits{};int count=0;int bars=1;};
 struct OneBarPerformancePattern {std::array<PatternHit,2048> hits{};int count=0;std::array<uint16_t,16> ownerMasks{};};
 inline uint32_t patternDraw(uint32_t&state){if(!state)state=1;state^=state<<13;state^=state>>17;state^=state<<5;return state;}
@@ -19,14 +19,14 @@ inline void makeOneBarPadPatternInto(OneBarPerformancePattern&out,const PatternS
  std::array<int,16>aux{},owner{},slots{};std::array<uint16_t,16>grid{};owner.fill(-1);out.ownerMasks.fill(0);int auxCount=0;uint32_t poolSeed=0x763aa259u;
  for(int pad=0;pad<16;++pad)if(active(pad)&&!rhythmAnchor(roles[pad])){aux[auxCount++]=pad;poolSeed^=uint32_t(pad+1)*7919u+uint32_t(roles[pad])*101u;for(double beat=0;beat<4.-1e-8;beat+=repeatBeats(settings[pad].division))grid[pad]|=uint16_t(1u<<std::clamp(int(beat*4+1e-8),0,15));}
  for(int i=0;i<16;++i)slots[i]=i;for(int i=15;i>0;--i)std::swap(slots[i],slots[patternDraw(poolSeed)%uint32_t(i+1)]);
- for(int i=0;i<auxCount;++i){int pad=aux[i];if(settings[pad].locked&&settings[pad].ownerMask)for(int cell=0;cell<16;++cell)if((settings[pad].ownerMask&(1u<<cell))&&owner[cell]<0)owner[cell]=pad;}
+ for(int i=0;i<auxCount;++i){int pad=aux[i];if(settings[pad].ownerMask)for(int cell=0;cell<16;++cell)if((settings[pad].ownerMask&(1u<<cell))&&owner[cell]<0)owner[cell]=pad;}
  auto scarcity=[&](int pad){int n=0;for(int cell=0;cell<16;++cell)if(grid[pad]&(1u<<cell))++n;return n;};
  std::sort(aux.begin(),aux.begin()+auxCount,[&](int a,int b){return scarcity(a)==scarcity(b)?a<b:scarcity(a)<scarcity(b);});
- for(int i=0;i<auxCount;++i){int pad=aux[i];if(settings[pad].locked&&settings[pad].ownerMask)continue;for(int cell:slots)if(owner[cell]<0&&(grid[pad]&(1u<<cell))){owner[cell]=pad;break;}}
- int next=0;for(int cell:slots)if(owner[cell]<0)for(int attempt=0;attempt<auxCount;++attempt){int pad=aux[(next+attempt)%auxCount];if(!(settings[pad].locked&&settings[pad].ownerMask)&&(grid[pad]&(1u<<cell))){owner[cell]=pad;next=(next+attempt+1)%auxCount;break;}}
+ for(int i=0;i<auxCount;++i){int pad=aux[i];if(settings[pad].ownerMask)continue;for(int cell:slots)if(owner[cell]<0&&(grid[pad]&(1u<<cell))){owner[cell]=pad;break;}}
+ int next=0;for(int cell:slots)if(owner[cell]<0)for(int attempt=0;attempt<auxCount;++attempt){int pad=aux[(next+attempt)%auxCount];if(!(settings[pad].ownerMask)&&(grid[pad]&(1u<<cell))){owner[cell]=pad;next=(next+attempt+1)%auxCount;break;}}
  for(int cell=0;cell<16;++cell)if(owner[cell]>=0)out.ownerMasks[owner[cell]]|=uint16_t(1u<<cell);
  auto append=[&](double beat,int pad,float velocity,int cell,int sub=0){if(out.count<int(out.hits.size())){PatternHit h{std::clamp(beat,0.,3.999999),pad,std::clamp(velocity,.05f,1.f)};h.gridBar=0;h.key=uint16_t(pad*64+cell+(sub<<10));out.hits[out.count++]=h;}};
- for(int pad=0;pad<16;++pad){if(!active(pad))continue;const auto&s=settings[pad];auto role=roles[pad];uint32_t random=s.seed*2654435761u+uint32_t(pad*7919+17);int rule=std::clamp(s.rule,1,3);float human=std::clamp(global.humanize,0.f,100.f)*.01f,accent=std::clamp(global.accent,0.f,100.f)*.01f;
+ for(int pad=0;pad<16;++pad){if(!active(pad))continue;const int first=out.count;const auto&s=settings[pad];auto role=roles[pad];uint32_t random=s.seed*2654435761u+uint32_t(pad*7919+17);int rule=std::clamp(s.rule,1,3);float human=std::clamp(global.humanize,0.f,100.f)*.01f,accent=std::clamp(global.accent,0.f,100.f)*.01f;
   auto shapedVelocity=[&](float v,float flat){return std::clamp(flat+(v-flat)*accent+(int(patternDraw(random)%101)-50)*.001f*human,.05f,1.f);};
   if(role==Role::Kick){
    append(0,pad,shapedVelocity((105+patternDraw(random)%11)/127.f,.8f),0);
@@ -47,6 +47,17 @@ inline void makeOneBarPadPatternInto(OneBarPerformancePattern&out,const PatternS
     double span=burst>1?(upper-lower)*double(burst-1)/burst:0;double jitter=(int(patternDraw(random)%2001)-1000)*.00002*human;double start=std::clamp(nominal+(cell%2?std::clamp(global.swing,0.f,65.f)*.00165:0)+jitter,lower,upper-span);
     for(int hit=0;hit<burst;++hit){float v=(hat?(cell%4==0?85:55):(role==Role::FX||role==Role::Texture?48:65))+float(int(patternDraw(random)%31)-15);if(hit)v*=hit%2?.58f:.76f;append(start+(burst>1?span*hit/(burst-1):0),pad,shapedVelocity(v/127.f,hat?.6f:.47f),cell,hit);}
    }
+  }
+  // Individual Dice adds an explicit phrase contour, instead of pretending that
+  // a new velocity seed can change a fully occupied grid or fixed 2/4 backbeat.
+  // Defaults false, so existing saved rhythms retain their original generation.
+  if(s.diceVariation&&role==Role::Snare){
+   std::array<int,8> candidates{{3,7,10,14,15,2,6,11}};for(int i=7;i>0;--i)std::swap(candidates[i],candidates[patternDraw(random)%uint32_t(i+1)]);
+   for(int cell:candidates){bool occupied=false;for(int i=first;i<out.count;++i)occupied|=hitGridStep(out.hits[i])==cell;if(occupied)continue;double swing=cell%2?std::clamp(global.swing,0.f,65.f)*.00165:0;append(cell*.25+swing,pad,(25+patternDraw(random)%11)/127.f,cell);break;}
+  }else if(s.diceVariation&&!rhythmAnchor(role)&&s.density>0){
+   std::array<int,16> cells{};int cellCount=0;for(int i=first;i<out.count;++i){int cell=hitGridStep(out.hits[i]);if(std::find(cells.begin(),cells.begin()+cellCount,cell)==cells.begin()+cellCount)cells[cellCount++]=cell;}
+   if(cellCount==1&&out.count>first){if(out.count-first>1){int remove=first+int(patternDraw(random)%uint32_t(out.count-first));for(int i=remove;i+1<out.count;++i)out.hits[i]=out.hits[i+1];--out.count;}else out.hits[first].beat=cells[0]*.25+.005+double(patternDraw(random)%4)*.06;}
+   else if(cellCount>1){std::sort(cells.begin(),cells.begin()+cellCount);int total=0;for(int i=0;i<cellCount;++i)total+=cells[i]%4?3:1;int pick=int(s.seed%uint32_t(total)),chosen=cells[0];for(int i=0;i<cellCount;++i){int weight=cells[i]%4?3:1;if(pick<weight){chosen=cells[i];break;}pick-=weight;}int kept=first;for(int i=first;i<out.count;++i)if(hitGridStep(out.hits[i])!=chosen)out.hits[kept++]=out.hits[i];out.count=kept;}
   }
  }
  std::sort(out.hits.begin(),out.hits.begin()+out.count,[](const auto&a,const auto&b){return a.beat<b.beat;});

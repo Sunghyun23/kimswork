@@ -1,6 +1,6 @@
 # Crate Dice
 
-**0.8.1 public preview** · manufacturer **kim** · permanent UID **K5br**
+**0.9.0 public preview** · manufacturer **kim** · permanent UID **K5br**
 
 A folder-based 16-pad drum sampler, kit randomizer and automatic rhythm generator for MPC standalone. Bring your own WAV folders; no sample library is bundled.
 
@@ -36,7 +36,7 @@ Back up your existing folder before upgrading. Merge program files while preserv
 1. Use **+ FOLDER → USE THIS FOLDER** to index your own WAV folder.
 2. Press **ROLL KIT** to fill unlocked pads. Select a pad and use **PLAY**, arrows or **CHOOSE**.
 3. Lock favorite sounds; individual Dice changes one pad only.
-4. Open **GROOVE**, select a drum, adjust its generator settings and press **ROLL PATTERN** or its individual die.
+4. Open **GROOVE**, select a drum, adjust its generator settings to hear live edits. Use **ROLL PATTERN** for a new unlocked groove or an individual die for just that drum.
 5. Save a named sound kit, an MPC project for the complete pattern, or export XPM/MIDI/WAV.
 
 ## MAIN Q-Link banks
@@ -52,7 +52,7 @@ A4 affects the selected drum; C2 affects the complete mix. Normalize targets −
 
 Default C Major MIDI notes are `24,26,28,29,31,33,35,36,38,40,41,43,45,47,48,50`; optional Chromatic uses 36–51. The plugin receives MIDI notes, not physical pad identifiers. Incoming notes select and flash their pad. Normal hits are one-shots; held Repeat stops scheduling new hits on release.
 
-GROOVE banks: **A RHYTHM** Rule / Division / Density / Length; **B FEEL** Swing / Accent / Humanize / Roll Amount; **C PLAY** Preview BPM / Select Pad / Enabled / Mode; **D BREAK** Phrase / Gap Steps / Max Gaps / Placement. Division, Density and Roll Amount apply to auxiliary sounds, not Kick/Snare. The rule proxy targets the selected drum (or its role group in legacy4PART mode). Settings remain pending until the relevant Dice operation. Sample Dice and rhythm Dice are separate.
+GROOVE banks: **A RHYTHM** Rule / Division / Density / Length; **B FEEL** Swing / Accent / Humanize / Roll Amount; **C PLAY** Preview BPM / Select Pad / Enabled / Mode; **D BREAK** Phrase / Gap Steps / Max Gaps / Placement. Division, Density and Roll Amount apply to auxiliary sounds, not Kick/Snare. The rule proxy targets the selected drum (or its role group in legacy4PART mode). Settings apply live. Sample Dice and rhythm Dice are separate.
 
 ## Export and recall
 
@@ -116,3 +116,13 @@ See validation.json and design/device-0.8.0 for automated and actual MPC verific
 ### New in 0.8.1 navigation correction
 
 Incoming MIDI selects and plays a drum without closing BREAK or END FILL. Repeated host-sequence notes at a loop boundary no longer force the GROOVE overview. Only explicit navigation changes these editing views; loading a new instance/preset still starts at MAIN.
+
+### New in0.9.0: live rhythm edits
+
+Generator settings now apply without Dice within a coalesced50msworker update window. Changing a selected drum keeps other seeds and their timing ownership; the longest-cycle boundary can still extend or truncate repeated phrases when Length changes. Shared Swing/Accent/Humanize intentionally affect the full groove. Locks protect randomization, while deliberate manual edits still work.
+
+BREAK settings rebuild its gaps with the same seed, without enabling a disabled BREAK. END FILL settings update with the same seed. ROLL PATTERN explicitly rerolls the whole unlocked groove, while individual Dice rerolls its lane/function only. No model construction or I/O occurs on the audio thread. Exports flush queued live edits. Saving/recall preserves the resulting audio; older pending-only projects synchronize controls to their saved applied snapshot.
+
+All0.8.0 pending-only instructions above are historical and superseded for this candidate. Device installation, validation and remaining limits are recorded in validation.json. The user authorized publication on2026-12-08.
+
+0.9.0 also repairs weak individual pattern-Dice variation. It compares actual onset timing with the previous phrase and tries up to16seeds. Individual Snare Dice keeps2/4and adds a quiet ghost; auxiliary Dice introduces a seeded gap or bounded in-cell variation even on fully occupied grids. Samples and generator knobs stay unchanged; all other lanes stay intact. OFF remains OFF and locks block Dice. Old patterns default to no new contour;16saved flags append after2456existingIDs(total2472). Publication authorized on2026-12-08.

@@ -14,9 +14,9 @@ export const plugins: Plugin[] = [
   "tagline": "Your folders. A fresh kit.",
   "summary": "Build kits from your WAV folders and generate drum grooves. Shape each drum with FX, then export processed XPM kits, MIDI or a full-FX WAV.",
   "description": "Turn personal WAV folders into playable 16-pad kits and generated grooves. Lock favorite sounds and rhythms, shape each drum and the mix, then export into MPC.",
-  "developmentVersion": "0.8.1",
-  "image": "crate-dice-main-0.8.1.webp",
-  "imageAlt": "Actual Crate Dice 0.8.1 MAIN on MPC XL",
+  "developmentVersion": "0.9.0",
+  "image": "crate-dice-main-0.9.0.webp",
+  "imageAlt": "Actual Crate Dice 0.9.0 MAIN on MPC XL",
   "intro": "Start with + FOLDER, choose a sample folder and press USE THIS FOLDER. Roll Kit fills unlocked pads within their drum roles. No sample library is bundled; the screenshots show a personal test library.",
   "mapping": [
     [
@@ -108,7 +108,7 @@ export const plugins: Plugin[] = [
     },
     {
       "title": "A groove, without the grid.",
-      "text": "Select any of sixteen drums in one overview. Set Rule, Division, Density, Length and feel with four Q-Link groups; press Roll Pattern to apply. Each rhythm has its own Dice and lock."
+      "text": "Select any of sixteen drums in one overview. Rule, Division, Density and Length apply directly while keeping other drum seeds and timing windows. Roll Pattern explicitly creates a fresh unlocked groove; individual Dice remains lane-specific."
     },
     {
       "title": "Control the complexity.",
@@ -120,6 +120,10 @@ export const plugins: Plugin[] = [
     }
   ],
   "changes": [
+    {
+      "title": "0.9.0 \u00b7 Edit directly. Roll for a new idea.",
+      "text": "Generator settings apply live without Roll. Individual edits preserve other drums and all seeds; BREAK and END FILL use their existing seeds. Rapid edits are coalesced on the worker at up to20updates/second. Locks protect randomization, not deliberate edits. Previous projects recall their audible snapshot with matching controls. Individual rhythm Dice now changes actual note placement, including fixed snares and full hat grids, while keeping samples, generator controls and other drums."
+    },
     {
       "title": "0.8.1 \u00b7 Keep your editing place.",
       "text": "Incoming MIDI notes still play and select a drum, but no longer close BREAK or END FILL. A sequence restarting at its first note keeps the current editing view. Explicit navigation changes views; new instance/preset loading still starts at MAIN."
@@ -168,14 +172,14 @@ export const plugins: Plugin[] = [
   "manual": "plugins/crate-dice/manual/",
   "screenshots": [
     {
-      "image": "crate-dice-main-0.8.1.webp",
-      "alt": "Actual Crate Dice 0.8.1 MAIN on MPC XL",
-      "caption": "Actual MPC XL 0.8.1: sound selection, independent sample locks, per-pad processing and master FX. Personal samples are not bundled."
+      "image": "crate-dice-main-0.9.0.webp",
+      "alt": "Actual Crate Dice 0.9.0 MAIN on MPC XL",
+      "caption": "Actual MPC XL 0.9.0: original kit and processing restored after live-edit QA. Personal samples are not included."
     },
     {
-      "image": "crate-dice-groove-0.8.0.webp",
-      "alt": "Actual Crate Dice 0.8.0 GROOVE on MPC XL",
-      "caption": "Actual MPC XL 0.8.0: all sixteen drums in one generator overview, separate rhythm locks/Dice and four Q-Link control groups. No step editor."
+      "image": "crate-dice-groove-0.9.0.webp",
+      "alt": "Actual Crate Dice 0.9.0 live GROOVE controls on MPC XL",
+      "caption": "Actual MPC XL 0.9.0: controls apply live. Changing one drum preserves other seeds and timing windows; Dice is reserved for randomization."
     },
     {
       "image": "crate-dice-break-0.8.1.webp",
@@ -184,9 +188,9 @@ export const plugins: Plugin[] = [
     }
   ],
   "release": {
-    "version": "0.8.1",
-    "tag": "crate-dice/v0.8.1",
-    "asset": "crate-dice-0.8.1-mpc.zip",
+    "version": "0.9.0",
+    "tag": "crate-dice/v0.9.0",
+    "asset": "crate-dice-0.9.0-mpc.zip",
     "preview": true
   }
 },

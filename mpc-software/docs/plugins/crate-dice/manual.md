@@ -1,6 +1,6 @@
 # Crate Dice manual
 
-Version 0.8.1 · public preview · manufacturer kim
+Version 0.9.0 · public preview · manufacturer kim
 
 Build playable drum kits from WAV folders on your MPC, generate rhythms, then export a sound kit as XPM a performance as MIDI or the complete processed pattern as WAV. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
 
@@ -19,7 +19,7 @@ Before upgrading, back up the existing plugin folder. Merge the new program file
 5. Lock favorite samples. Use the small die beside a lock to change just one sound, or **ROLL KIT** to change all unlocked sounds.
 6. Save a named kit or export XPM. Open **GROOVE** to generate a rhythm.
 
-![Actual Crate Dice 0.8.1 MAIN on MPC XL](/images/crate-dice-main-0.8.1.webp)
+![Actual Crate Dice 0.9.0 MAIN on MPC XL](/images/crate-dice-main-0.9.0.webp)
 
 The bottom row is pads 1–4; the top row is 13–16. Default roles are Kick/Snare/Closed Hat/Open Hat, Clap/Snap/Hat 2/Snare 2, Perc 1–4, and FX/Texture/Sub/Crash. Family colors do not control physical pad LEDs. Waveform bars describe assigned audio; incoming MIDI flashes a pad’s outline. A missing role can legitimately show **No sample**.
 
@@ -71,11 +71,15 @@ Open **GROOVE**, the second bottom tab. All sixteen drums are visible in MPC pad
 
 New projects use **16 PAD** mode. **ROLL PATTERN** keeps the primary loaded Kick and Snare active, selects an available hat/ride timekeeper, then chooses zero to two supporting accents. Locked ON/OFF states remain intact. Missing samples and Rule Off do not sound. Kick keeps the downbeat with varied syncopation; Snare anchors beats2and4 with quieter ghosts. Other roles use separate timing windows to limit generated onset collisions. Natural sample tails can still overlap.
 
-![Actual Crate Dice 0.8.0 GROOVE on MPC XL](/images/crate-dice-groove-0.8.0.webp)
+![Actual Crate Dice 0.9.0 GROOVE on MPC XL](/images/crate-dice-groove-0.9.0.webp)
 
-### Set controls, then roll
+### Edit directly; roll for a new idea
 
-Generation controls prepare the next rhythm. They do not rebuild playback while you turn a knob. Press **ROLL PATTERN** to apply all unlocked changes or use an individual rhythm die. Both pending controls and the applied rhythm are preserved in MPC project/preset state. MIDI/WAV export uses the applied rhythm.
+Rule, Division, Density, Roll Amount, Enabled and Length now apply directly to the selected drum. No Dice press is needed. A change keeps every seed and other auxiliary drums' timing windows intact. Changing Length can change the longest shared cycle, repeating or truncating other phrases without rerolling their local rhythm.
+
+Rapid edits are coalesced into worker updates about every50ms (at most20updates/second). Audio reads an immutable completed plan; it never builds patterns. The last knob value is retained, and exports/saves flush queued edits. Shared Swing/Accent/Humanize intentionally affect the whole groove.
+
+**ROLL PATTERN** explicitly randomizes the unlocked groove. Individual Dice randomizes its own lane/function. Locks protect Dice; deliberate edits still apply while locked. Opening a new instance remains silent and starts at MAIN.
 
 | GROOVE bank | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
@@ -104,7 +108,7 @@ Legacy **4 PART** mode uses the first loaded Kick, Snare, Hat and Perc for its f
 
 ### Global BREAK
 
-Select **GROOVE → BREAK**. BREAK creates short silences shared by all drums, outside their sixteen individual rhythms. Set Phrase Length1/2/3/4bars, Gap Size1–4sixteenth steps, Max Gaps1–4and Placement **Phrase End / Random**, then press **ROLL BREAK ONLY**. Choices wait for Dice. Random generation avoids downbeats and places at most one gap per chosen bar. The individual die changes no drum samples or drum seeds.
+Select **GROOVE → BREAK**. BREAK creates short silences shared by all drums, outside their sixteen individual rhythms. Set Phrase Length1/2/3/4bars, Gap Size1–4sixteenth steps, Max Gaps1–4and Placement **Phrase End / Random**, then press **ROLL BREAK ONLY**. Choices apply immediately using the existing seed. Random generation avoids downbeats and places at most one gap per chosen bar. The individual die changes no drum samples or drum seeds.
 
 **Enabled** bypasses BREAK without deleting its saved mask. **ROLL PATTERN** also regenerates enabled, unlocked BREAK. Its lock protects the applied phrase and silence mask. The clock continues, short fades soften the edges and existing Room/master tails remain audible. This choice page hides unrelated drum Q-Link guides; return with **GROOVE**. D BREAK controls remain available from the overview.
 
@@ -112,11 +116,11 @@ MIDI omits attacks in BREAK gaps. WAV renders the same mute envelope with effect
 
 ### END FILL
 
-Select **GROOVE → END FILL**. Choose **OFF / Last½Beat / Last1Beat / Last2Beats**, **Sparse / Medium / Busy** and **Snare / Hats+Perc / Mixed**. Default is OFF. The choices stay pending until Dice.
+Select **GROOVE → END FILL**. Choose **OFF / Last½Beat / Last1Beat / Last2Beats**, **Sparse / Medium / Busy** and **Snare / Hats+Perc / Mixed**. Default is OFF. Choices apply immediately using the existing fill seed.
 
-**ROLL FILL ONLY** applies only the fill choices and a new seed, preserving drum and BREAK seeds. If length is OFF, this die activates Last1Beat. **ROLL PATTERN** also regenerates enabled, unlocked fill. To disable it, choose OFF, unlock it and press ROLL PATTERN.
+**ROLL FILL ONLY** applies only the fill choices and a new seed, preserving drum and BREAK seeds. If length is OFF, this die activates Last1Beat. **ROLL PATTERN** also regenerates enabled, unlocked fill. To disable it, choose OFF; it takes effect directly.
 
-The fill lock protects applied choices and seed during both Dice operations. Different draft choices wait until unlock and Roll. An individual drum die does not apply pending fill settings.
+The fill lock protects the result during Dice. Direct length, amount and instrument edits still apply with the same seed; they do not reroll any drum.
 
 A fill replaces eligible attacks at the end of the **longest active cycle**, without adding bars. A3bar drum plus4bar BREAK places the fill at the end of bar4. Only loaded, enabled and rhythm-unlocked targets participate; Kick and locked drums stay intact. Missing candidates produce no added/removed notes. BREAK has priority. MIDI and WAV include the resulting pattern; XPM contains sounds, not rhythms.
 
@@ -128,7 +132,7 @@ As of0.8.1, incoming MIDI notes update the selected drum without closing BREAK o
 
 ### Existing projects
 
-Version0.8.0 removes the step grid, View Bar, note-property controls and bar copy/paste/clear from the interface. Existing manual-note and BREAK-mask data remain in project/preset state and continue playing. Opening the new interface does not regenerate them. Dice replaces unlocked old overrides using the same randomization policy. Existing parameter IDs are retained, with three controls appended (2,456total).
+Version0.8.0 removes the step grid, View Bar, note-property controls and bar copy/paste/clear from the interface. Existing manual-note and BREAK-mask data remain in project/preset state and continue playing. Older pending-only controls synchronize to their saved applied snapshot on recall, preserving the audible pattern. Opening the new interface does not regenerate them. Dice replaces unlocked old overrides using the same randomization policy. Existing parameter IDs are retained, with three controls appended (2,456total).
 
 ## Save and recall
 
@@ -150,6 +154,11 @@ Exporting samples does not grant new redistribution rights. Personal commercial 
 
 ## Verification and limits
 
+Version0.9.0 passes the full UBSan suite,44live-edit isolation/seed/lock/recall checks,5,000rapid knob sweeps with concurrent audio,32KiBrender stress and58navigation checks. Native and bothARM builds pass; SDK reports zeroerrors/warnings and host simulation18PASS/1knownWARN/0FAIL. Live updates are coalesced on the worker; no audio-thread generation is added.
+
+Actual MPC XL OS3.10.1.12: after changing Closed Hat Density100%to0% without pressing Dice, native MIDI exports show16hat attacks becoming0. Every other drum's note times, velocities and note-offs match, and both files remain four bars. The original kit/settings were restored fromLiveqa.xpl.691installed files match hashes;194originalContent files remain intact; noSDaccess or apprestart. PhysicalQ-Link rotation, worst-case hardwareCPU and quantitative latency/FPS remain unmeasured.
+
+
 Version0.8.0 passes native/ARM32/ARM64 builds, SDK validation (zeroerrors/warnings), the UBSan regression suite and host simulation (**18PASS /1known state-normalization WARN /0FAIL**). Tests cover pending/applied settings,5,000rapid knob changes alongside audio,100Roll operations, longest-cycle phase, END FILL/BREAK, MIDI, WAV and processed XPM exports.
 
 Actual MPC XL OS3.10.1.12 remote checks cover MAIN-first loading, the16drum GROOVE overview, instrument selection, four control groups, exclusive END FILL/BREAK pages and native MIDI export. The installed candidate matched691files and preserved194personal Content files; no SD access or app restart was required. A native User preset was saved and restored. Unchanged host parameter reads now bypass full dirty-flag scans. A native-computer benchmark of245,600reads decreased from377.357ms to0.433ms; this is not a device frame-rate measurement. Owner-reported progress-line stutter with normal audio has this avoidable overhead removed; quantitative hardware FPS acceptance remains open. Physical Q-Link rotation, held-pad Note Repeat, whole-project recall and worst-case hardware CPU remain uncertified. Other MPC models were not tested. This release remains a **public preview**.
@@ -163,3 +172,7 @@ MAIN **A SOUND** offers **SOFT / HARD / FOLD** for the selected pad, with amount
 SOFT preserves the former rounded saturation. HARD drives into clipping for aggressive distortion; FOLD folds the driven waveform for a metallic, fractured character. Amount0bypasses distortion in every type. Mode/amount changes are smoothed. Pad Dice and rhythm Dice preserve FX.
 
 Named kit v6 saves all16pad types; older kits default toSOFT. Master type saves in the full host/project state, alongside master amounts. XPM prints the pad type and excludes masterFX; WAV prints both. Full-velocity/pitch and PCM24 limitations above still apply. Actual remote MPC XL checks, exact installation hashes and remaining physical/CPU/project-recall limits are recorded under the source project's design/device-0.6.4.
+
+### Individual rhythm Dice in 0.9.0
+
+Each drum’s GROOVE die changes its onset pattern while keeping the sample, Rule, Division, Density, Roll Amount and Length settings. It compares onset timings and tries up to sixteen seeds. Snare keeps the 2/4 backbeat and varies a quiet ghost note; auxiliary drums receive seeded gaps or bounded in-cell variation. Other drums stay unchanged. OFF remains OFF, locks block Dice, and a fully masked or otherwise fixed lane reports that no alternative was found. These commands are separate from MAIN sample Dice.

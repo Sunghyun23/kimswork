@@ -1,0 +1,52 @@
+{
+  "version": "0.8.1",
+  "status": "published 0.8.1 public preview; installed and visual playback checked",
+  "parameters": 2456,
+  "identity": {
+    "vendor": "kim",
+    "uid": "K5br"
+  },
+  "builds": [
+    "native",
+    "arm32",
+    "arm64"
+  ],
+  "host": "18PASS/1known state-normalizationWARN/0FAIL",
+  "sdk": "0errors/0warnings",
+  "tests": [
+    "Failure reproduced before fix: loop-start MIDI unexpectedly closed current editor",
+    "58 MIDI/loop/stop/reset/navigation assertions pass",
+    "151 pending/apply/recall assertions,5000knob/100Roll/concurrent audio pass",
+    "Skin dimensions,16generator QLink mapping/hidden overlay checks pass"
+  ],
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 691,
+    "content_preserved": 194,
+    "sd_accessed": false,
+    "restart": "none; unload/reload",
+    "native_backup": "Wrapqa.xpl",
+    "visual_checks": [
+      "New instance and native preset load open MAIN",
+      "Wrapqa.xpl restored with original samples and pending controls",
+      "Four-bar Preview loop ran across multiple cycles while BREAK remained open",
+      "PreviewOFF/FollowON restored; BREAK left open"
+    ]
+  },
+  "limits": [
+    "Loop-start MIDI path checked with native regression simulation; actual device verified Preview-loop page persistence, not physical MIDI loop injection",
+    "Physical QLink/worstCPU/whole-project recall not newly certified",
+    "No quantitative deviceFPS measurement"
+  ],
+  "publication": {
+    "authorized": true,
+    "released": true,
+    "tag": "crate-dice/v0.8.1",
+    "source_commit": "6145bf5fc7520ee0aa23ad4bf3300b270617a592",
+    "site_updated": true,
+    "open_mpc_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1453",
+    "open_mpc_state": "OPEN; maintainer review pending"
+  }
+}

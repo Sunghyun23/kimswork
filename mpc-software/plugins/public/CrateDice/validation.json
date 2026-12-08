@@ -1,52 +1,294 @@
 {
-  "version": "0.8.1",
-  "status": "published 0.8.1 public preview; installed and visual playback checked",
-  "parameters": 2456,
+  "version": "0.9.0",
+  "status": "validated 0.9.0 public preview; publication authorized 2026-12-08",
+  "parameters": 2472,
   "identity": {
     "vendor": "kim",
     "uid": "K5br"
   },
+  "native": "fullUBSan suite passed;237live/Dice isolation/seed/lock/recall assertions;5000knob/concurrentaudio;58navigation assertions;32KiBrenderstress",
   "builds": [
     "native",
     "arm32",
     "arm64"
   ],
-  "host": "18PASS/1known state-normalizationWARN/0FAIL",
+  "host": "18PASS/1knownWARN/0FAIL",
   "sdk": "0errors/0warnings",
-  "tests": [
-    "Failure reproduced before fix: loop-start MIDI unexpectedly closed current editor",
-    "58 MIDI/loop/stop/reset/navigation assertions pass",
-    "151 pending/apply/recall assertions,5000knob/100Roll/concurrent audio pass",
-    "Skin dimensions,16generator QLink mapping/hidden overlay checks pass"
-  ],
   "device": {
     "model": "MPC XL",
     "os": "3.10.1.12",
     "drive": "nvme",
-    "files_sha_matched": 691,
-    "content_preserved": 194,
+    "files_sha_matched": 695,
+    "content_files_preserved": 198,
     "sd_accessed": false,
     "restart": "none; unload/reload",
-    "native_backup": "Wrapqa.xpl",
-    "visual_checks": [
-      "New instance and native preset load open MAIN",
-      "Wrapqa.xpl restored with original samples and pending controls",
-      "Four-bar Preview loop ran across multiple cycles while BREAK remained open",
-      "PreviewOFF/FollowON restored; BREAK left open"
-    ]
+    "native_backup": "Diceqa.xpl",
+    "live_midi_comparison": {
+      "before": "Pattern-1-10.mid",
+      "after": "Pattern-1-11.mid",
+      "operation": "ClosedHat Density100to0; no Dice pressed",
+      "all_other_note_times_velocities_and_offs_identical": true,
+      "notes": [
+        {
+          "midi_note": 24,
+          "before_note_ons": 16,
+          "after_note_ons": 16,
+          "events_unchanged": true
+        },
+        {
+          "midi_note": 26,
+          "before_note_ons": 12,
+          "after_note_ons": 12,
+          "events_unchanged": true
+        },
+        {
+          "midi_note": 28,
+          "before_note_ons": 16,
+          "after_note_ons": 0,
+          "events_unchanged": false
+        },
+        {
+          "midi_note": 33,
+          "before_note_ons": 8,
+          "after_note_ons": 8,
+          "events_unchanged": true
+        },
+        {
+          "midi_note": 40,
+          "before_note_ons": 4,
+          "after_note_ons": 4,
+          "events_unchanged": true
+        }
+      ],
+      "end_beats_before": 16.0,
+      "end_beats_after": 16.0,
+      "sha256_before": "d96243086e62d8e499bf0316162ea3dbd6ca7d629e69d518b0bd905e67c5d261",
+      "sha256_after": "a87ca47ed0d2eab0483288661a4883310432242d9d21f5efabc745de28c2aa5b",
+      "comparison": "Per-note events and same-tick event multisets; serialization order of simultaneous different-note events is immaterial"
+    },
+    "original_state_restored": true,
+    "actual_screenshots": [
+      "main.png",
+      "groove.png",
+      "groove-dice-restored.png"
+    ],
+    "individual_dice_midi": {
+      "checks": [
+        {
+          "before": "Pattern-1-14.mid",
+          "after": "Pattern-1-15.mid",
+          "midi_note": 26,
+          "onset_ticks_before": [
+            960,
+            2880,
+            4800,
+            6720,
+            8640,
+            10560,
+            12480,
+            14400
+          ],
+          "onset_ticks_after": [
+            960,
+            1440,
+            2880,
+            4800,
+            5280,
+            6720,
+            8640,
+            9120,
+            10560,
+            12480,
+            12960,
+            14400
+          ],
+          "target_timing_changed": true,
+          "all_other_lane_events_identical": true
+        },
+        {
+          "before": "Pattern-1-15.mid",
+          "after": "Pattern-1-16.mid",
+          "midi_note": 26,
+          "onset_ticks_before": [
+            960,
+            1440,
+            2880,
+            4800,
+            5280,
+            6720,
+            8640,
+            9120,
+            10560,
+            12480,
+            12960,
+            14400
+          ],
+          "onset_ticks_after": [
+            960,
+            2880,
+            3360,
+            4800,
+            6720,
+            7200,
+            8640,
+            10560,
+            11040,
+            12480,
+            14400,
+            14880
+          ],
+          "target_timing_changed": true,
+          "all_other_lane_events_identical": true
+        },
+        {
+          "before": "Pattern-1-16.mid",
+          "after": "Pattern-1-17.mid",
+          "midi_note": 24,
+          "onset_ticks_before": [
+            0,
+            1440,
+            1704,
+            2400,
+            3840,
+            5280,
+            5544,
+            6240,
+            7680,
+            9120,
+            9384,
+            10080,
+            11520,
+            12960,
+            13224,
+            13920
+          ],
+          "onset_ticks_after": [
+            0,
+            1440,
+            3144,
+            3840,
+            5280,
+            6984,
+            7680,
+            9120,
+            10824,
+            11520,
+            12960,
+            14664
+          ],
+          "target_timing_changed": true,
+          "all_other_lane_events_identical": true
+        },
+        {
+          "before": "Pattern-1-17.mid",
+          "after": "Pattern-1-18.mid",
+          "midi_note": 28,
+          "onset_ticks_before": [
+            5,
+            485,
+            965,
+            1445,
+            1925,
+            2405,
+            2885,
+            3365,
+            3845,
+            4325,
+            4805,
+            4920,
+            5285,
+            5765,
+            5880,
+            6245,
+            6725,
+            7205,
+            7685,
+            8165,
+            8645,
+            8760,
+            9125,
+            9605,
+            10085,
+            10565,
+            11045,
+            11525,
+            12005,
+            12485,
+            12965,
+            13445,
+            13925,
+            14405,
+            14885,
+            15000
+          ],
+          "onset_ticks_after": [
+            5,
+            485,
+            965,
+            1080,
+            1445,
+            1925,
+            2040,
+            2885,
+            3365,
+            3845,
+            4325,
+            5285,
+            5765,
+            5880,
+            6245,
+            6360,
+            6725,
+            7205,
+            7685,
+            7800,
+            8165,
+            8645,
+            9125,
+            9605,
+            10085,
+            10200,
+            10565,
+            11525,
+            12005,
+            12120,
+            12485,
+            13445,
+            13560,
+            13925,
+            14405,
+            14885,
+            15000
+          ],
+          "target_timing_changed": true,
+          "all_other_lane_events_identical": true
+        }
+      ],
+      "files_sha_matched": 695,
+      "old_content_preserved": 198,
+      "readback_files": 700,
+      "sd_accessed": false
+    }
+  },
+  "policy": {
+    "live_edit_ms": 50,
+    "randomization": "manual edits keep seeds; globalDice explicitly rerolls unlocked groove",
+    "locks": "protect Dice; manual edits apply",
+    "legacy_recall": "audible applied snapshot restored; former pending controls synchronized",
+    "publication_authorized": true,
+    "previous_prepublication_stop_superseded": true
+  },
+  "publication": {
+    "authorized_now": true,
+    "public_version": "0.8.1",
+    "push": false,
+    "release": false,
+    "pages": false,
+    "open_mpc": false
   },
   "limits": [
-    "Loop-start MIDI path checked with native regression simulation; actual device verified Preview-loop page persistence, not physical MIDI loop injection",
-    "Physical QLink/worstCPU/whole-project recall not newly certified",
-    "No quantitative deviceFPS measurement"
-  ],
-  "publication": {
-    "authorized": true,
-    "released": true,
-    "tag": "crate-dice/v0.8.1",
-    "source_commit": "6145bf5fc7520ee0aa23ad4bf3300b270617a592",
-    "site_updated": true,
-    "open_mpc_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1453",
-    "open_mpc_state": "OPEN; maintainer review pending"
-  }
+    "Physical Q-Link rotation not performed; touch control and exact mapping verified",
+    "Worst-case hardwareCPU and quantitative device latency/FPS not certified",
+    "Whole-project recall not newly checked; native User preset restore checked"
+  ]
 }

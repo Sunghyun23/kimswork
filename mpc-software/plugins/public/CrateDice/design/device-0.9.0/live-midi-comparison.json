@@ -1,0 +1,43 @@
+{
+  "before": "Pattern-1-10.mid",
+  "after": "Pattern-1-11.mid",
+  "operation": "ClosedHat Density100to0; no Dice pressed",
+  "all_other_note_times_velocities_and_offs_identical": true,
+  "notes": [
+    {
+      "midi_note": 24,
+      "before_note_ons": 16,
+      "after_note_ons": 16,
+      "events_unchanged": true
+    },
+    {
+      "midi_note": 26,
+      "before_note_ons": 12,
+      "after_note_ons": 12,
+      "events_unchanged": true
+    },
+    {
+      "midi_note": 28,
+      "before_note_ons": 16,
+      "after_note_ons": 0,
+      "events_unchanged": false
+    },
+    {
+      "midi_note": 33,
+      "before_note_ons": 8,
+      "after_note_ons": 8,
+      "events_unchanged": true
+    },
+    {
+      "midi_note": 40,
+      "before_note_ons": 4,
+      "after_note_ons": 4,
+      "events_unchanged": true
+    }
+  ],
+  "end_beats_before": 16.0,
+  "end_beats_after": 16.0,
+  "sha256_before": "d96243086e62d8e499bf0316162ea3dbd6ca7d629e69d518b0bd905e67c5d261",
+  "sha256_after": "a87ca47ed0d2eab0483288661a4883310432242d9d21f5efabc745de28c2aa5b",
+  "comparison": "Per-note events and same-tick event multisets; serialization order of simultaneous different-note events is immaterial"
+}
