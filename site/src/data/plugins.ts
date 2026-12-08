@@ -14,9 +14,9 @@ export const plugins: Plugin[] = [
   "tagline": "Your folders. A fresh kit.",
   "summary": "Build kits from your WAV folders and generate drum grooves. Shape each drum with FX, then export processed XPM kits, MIDI or a full-FX WAV.",
   "description": "Turn personal WAV folders into playable 16-pad kits and generated grooves. Lock favorite sounds and rhythms, shape each drum and the mix, then export into MPC.",
-  "developmentVersion": "0.8.0",
-  "image": "crate-dice-main-0.8.0.webp",
-  "imageAlt": "Actual Crate Dice 0.8.0 MAIN on MPC XL",
+  "developmentVersion": "0.8.1",
+  "image": "crate-dice-main-0.8.1.webp",
+  "imageAlt": "Actual Crate Dice 0.8.1 MAIN on MPC XL",
   "intro": "Start with + FOLDER, choose a sample folder and press USE THIS FOLDER. Roll Kit fills unlocked pads within their drum roles. No sample library is bundled; the screenshots show a personal test library.",
   "mapping": [
     [
@@ -121,6 +121,10 @@ export const plugins: Plugin[] = [
   ],
   "changes": [
     {
+      "title": "0.8.1 \u00b7 Keep your editing place.",
+      "text": "Incoming MIDI notes still play and select a drum, but no longer close BREAK or END FILL. A sequence restarting at its first note keeps the current editing view. Explicit navigation changes views; new instance/preset loading still starts at MAIN."
+    },
+    {
       "title": "0.8.0 \u00b7 A groove, without the grid.",
       "text": "The new GROOVE tab puts all sixteen instruments in one view. Step editing and the bar clipboard are removed; generator controls, per-drum Dice/locks, END FILL, BREAK and MIDI/WAV export remain. The longest active phrase sets the cycle: 3 + 4 bars is 4, not 12. Redundant full-parameter scans during unchanged host UI reads are removed."
     },
@@ -164,20 +168,25 @@ export const plugins: Plugin[] = [
   "manual": "plugins/crate-dice/manual/",
   "screenshots": [
     {
-      "image": "crate-dice-main-0.8.0.webp",
-      "alt": "Actual Crate Dice 0.8.0 MAIN on MPC XL",
-      "caption": "Actual MPC XL 0.8.0: sound selection, independent sample locks, per-pad processing and master FX. Personal samples are not bundled."
+      "image": "crate-dice-main-0.8.1.webp",
+      "alt": "Actual Crate Dice 0.8.1 MAIN on MPC XL",
+      "caption": "Actual MPC XL 0.8.1: sound selection, independent sample locks, per-pad processing and master FX. Personal samples are not bundled."
     },
     {
       "image": "crate-dice-groove-0.8.0.webp",
       "alt": "Actual Crate Dice 0.8.0 GROOVE on MPC XL",
       "caption": "Actual MPC XL 0.8.0: all sixteen drums in one generator overview, separate rhythm locks/Dice and four Q-Link control groups. No step editor."
+    },
+    {
+      "image": "crate-dice-break-0.8.1.webp",
+      "alt": "Actual Crate Dice 0.8.1 BREAK editor on MPC XL",
+      "caption": "Actual MPC XL 0.8.1: BREAK stays open during looping; MIDI notes no longer force the GROOVE overview. Phrase, gap size, count and placement remain touch-selectable."
     }
   ],
   "release": {
-    "version": "0.8.0",
-    "tag": "crate-dice/v0.8.0",
-    "asset": "crate-dice-0.8.0-mpc.zip",
+    "version": "0.8.1",
+    "tag": "crate-dice/v0.8.1",
+    "asset": "crate-dice-0.8.1-mpc.zip",
     "preview": true
   }
 },

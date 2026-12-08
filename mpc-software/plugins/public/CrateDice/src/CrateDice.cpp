@@ -25,7 +25,7 @@ thread_local bool internalChange=false;
 struct InternalScope{bool old=internalChange;InternalScope(){internalChange=true;}~InternalScope(){internalChange=old;}};
 using Bank=crate::AudioBank;
 using Voice=crate::AudioVoice;
-mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=800;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
+mpc::PluginInfo identity(){mpc::PluginInfo i;i.name="Crate Dice";i.vendor="kim";i.uniqueId=MPC_FOURCC('K','5','b','r');i.version=801;i.isInstrument=true;i.numInputs=0;i.numOutputs=2;i.wantsMidi=true;return i;}
 std::string caption(std::string s,size_t limit=30){if(s.size()<=limit)return s;return s.substr(0,limit/2-2)+"..."+s.substr(s.size()-(limit-limit/2-1));}
 }
 class CrateDice final:public mpc::Plugin{
@@ -349,7 +349,7 @@ class CrateDice final:public mpc::Plugin{
             for(int i=0;i<crate::Count;++i)if(events[i].load()!=seen[i]){work=true;selectionOnly=false;if(!generatedParameter(i))draftOnly=false;}
             if(work)try{
                 if(restoreReady.exchange(false)){didRestore=true;restoredPulse=uint32_t(getInt(crate::Pulse));std::string state;std::array<uint32_t,crate::Count> cutoff;{std::lock_guard<std::mutex> lock(control);state=std::move(pendingRestore);cutoff=restoreCutoff;}model=decodeStateKit(state);sources=model.sources;if(!sources.empty())scanSources();else inferSources();restoreAppliedPattern(state);dirty=false;setView(0);bankDirty=true;poolDirty=true;for(int i=0;i<crate::Count;++i)seen[i]=cutoff[i];}
-                if(playedPad>=0&&!didRestore){put(crate::FillEditor,0);put(crate::BreakEditor,0);put(selectParam,float(playedPad+1));put(crate::EditorPage,float(playedPad/4));poolDirty=true;uiDirty=true;}
+                if(playedPad>=0&&!didRestore){put(selectParam,float(playedPad+1));put(crate::EditorPage,float(playedPad/4));poolDirty=true;uiDirty=true;}
                 pullPadValues();
                 for(int i=0;i<crate::Count;++i){auto now=events[i].load();if(now==seen[i])continue;seen[i]=now;uiDirty=true;
                     if(i>=crate::BreakPageCmd0&&i<crate::BreakPageCmdEnd){int page=i-crate::BreakPageCmd0;put(crate::FillEditor,0);put(crate::BreakEditor,page==4?1:0);if(page<4){put(crate::EditorPage,page);put(selectParam,page*4+1);poolDirty=true;}continue;}

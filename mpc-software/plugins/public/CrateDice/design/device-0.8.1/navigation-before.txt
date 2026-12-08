@@ -1,0 +1,1 @@
+loop-start MIDI unexpectedly closed current editor

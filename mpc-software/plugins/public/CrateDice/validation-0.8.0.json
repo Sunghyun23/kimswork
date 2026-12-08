@@ -1,0 +1,78 @@
+{
+  "version": "0.8.0",
+  "status": "published 0.8.0 public preview; installed on MPC XL NVMe",
+  "parameters": 2456,
+  "permanent_prefix": 2453,
+  "identity": {
+    "vendor": "kim",
+    "uid": "K5br"
+  },
+  "builds": [
+    "native",
+    "arm32",
+    "arm64"
+  ],
+  "host": "18 PASS / 1 known state-normalization WARN / 0 FAIL",
+  "sdk": "0 errors / 0 warnings",
+  "tests": [
+    "Full UBSan regression suite passed",
+    "151 pending/recall checks including 5000 draft knob sweeps and concurrent audio",
+    "Generator proxy/legacy group/hidden-page guards and bank selection passed",
+    "Skin image sizing, direct16pad selection, exact16QLink mapping and removed step editor contract passed",
+    "Longest active phrase, END FILL, BREAK, FX, XPM, WAV, MIDI regression suite passed"
+  ],
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 691,
+    "content_files_preserved": 194,
+    "sd_accessed": false,
+    "restart": "none; unloaded and reloaded only",
+    "native_backup": "Grooveqa.xpl and newer Lagqa.xpl saved/restored",
+    "verified": [
+      "MAIN loads first",
+      "GROOVE replaces PATTERN",
+      "All16 drum selectors and independent rhythm locks/Dice visible",
+      "Kick/Hat selection updates selected drum",
+      "A/B/C/D control groups switch",
+      "BREAK and END FILL render without underlying knobs or grid",
+      "Export menu opens and native MIDI saved as Pattern-1-9.mid"
+    ],
+    "midi_export": {
+      "native_export": "Pattern-1-9.mid",
+      "format": 0,
+      "ppq": 960,
+      "note_on_count": 15,
+      "end_beats": 4.0,
+      "sha256": "b0feaf6c0bbcf103f82114b49e76c599e018de1d496c5921eb236aa0425ccac9"
+    }
+  },
+  "limits": [
+    "Physical Q-Link rotation not tested in this revision; static routing and proxy integration passed",
+    "No new hardware CPU or latency certification",
+    "Native plugin-preset recall checked; whole-project recall not newly tested",
+    "Owner reported device progress-line stutter with normal audio; redundant host polling removed. Device FPS improvement not quantitatively measured."
+  ],
+  "publication": {
+    "new_release": true,
+    "public_release": "crate-dice/v0.8.0",
+    "site_updated": true,
+    "source_commit": "7171383ca11e2d07197e53ae77cc116bd3761ca6",
+    "open_mpc_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1452",
+    "open_mpc_state": "OPEN; maintainer review pending"
+  },
+  "ui_poll_benchmark": {
+    "before": {
+      "reads": 245600,
+      "milliseconds": 377.357
+    },
+    "after": {
+      "reads": 245600,
+      "milliseconds": 0.432583
+    },
+    "scope": "Native computer benchmark of unchanged parameter reads, NOT device FPS or audio latency",
+    "speedup": 872.33432659166,
+    "fix": "Pending-notification fast path avoids scanning2456 dirty flags on each unchanged host read; UI-thread callback safety retained"
+  }
+}

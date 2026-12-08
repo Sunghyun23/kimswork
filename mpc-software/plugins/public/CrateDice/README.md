@@ -1,6 +1,6 @@
 # Crate Dice
 
-**0.8.0 public preview** · manufacturer **kim** · permanent UID **K5br**
+**0.8.1 public preview** · manufacturer **kim** · permanent UID **K5br**
 
 A folder-based 16-pad drum sampler, kit randomizer and automatic rhythm generator for MPC standalone. Bring your own WAV folders; no sample library is bundled.
 
@@ -112,3 +112,7 @@ This supersedes the historical step-editor instructions above. The PATTERN tab b
 See validation.json and design/device-0.8.0 for automated and actual MPC verification limits.
 
 0.8.0 also avoids scanning all2,456dirty flags on every unchanged host parameter read. The native245,600-read benchmark improved from377.357ms to0.433ms; cached UI selection still delivers through host idle with12notifications. This is not a measured device-FPS improvement. Final NVMe691files match hashes and194personalContent files remain intact; latest owner state was saved/restored asLagqa.xpl.
+
+### New in 0.8.1 navigation correction
+
+Incoming MIDI selects and plays a drum without closing BREAK or END FILL. Repeated host-sequence notes at a loop boundary no longer force the GROOVE overview. Only explicit navigation changes these editing views; loading a new instance/preset still starts at MAIN. 

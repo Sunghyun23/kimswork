@@ -1,6 +1,6 @@
 # Crate Dice manual
 
-Version 0.8.0 · public preview · manufacturer kim
+Version 0.8.1 · public preview · manufacturer kim
 
 Build playable drum kits from WAV folders on your MPC, generate rhythms, then export a sound kit as XPM a performance as MIDI or the complete processed pattern as WAV. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
 
@@ -19,7 +19,7 @@ Before upgrading, back up the existing plugin folder. Merge the new program file
 5. Lock favorite samples. Use the small die beside a lock to change just one sound, or **ROLL KIT** to change all unlocked sounds.
 6. Save a named kit or export XPM. Open **GROOVE** to generate a rhythm.
 
-![Actual Crate Dice 0.8.0 MAIN on MPC XL](/images/crate-dice-main-0.8.0.webp)
+![Actual Crate Dice 0.8.1 MAIN on MPC XL](/images/crate-dice-main-0.8.1.webp)
 
 The bottom row is pads 1–4; the top row is 13–16. Default roles are Kick/Snare/Closed Hat/Open Hat, Clap/Snap/Hat 2/Snare 2, Perc 1–4, and FX/Texture/Sub/Crash. Family colors do not control physical pad LEDs. Waveform bars describe assigned audio; incoming MIDI flashes a pad’s outline. A missing role can legitimately show **No sample**.
 
@@ -121,6 +121,10 @@ The fill lock protects applied choices and seed during both Dice operations. Dif
 A fill replaces eligible attacks at the end of the **longest active cycle**, without adding bars. A3bar drum plus4bar BREAK places the fill at the end of bar4. Only loaded, enabled and rhythm-unlocked targets participate; Kick and locked drums stay intact. Missing candidates produce no added/removed notes. BREAK has priority. MIDI and WAV include the resulting pattern; XPM contains sounds, not rhythms.
 
 END FILL is a touch-choice page. Hidden drum/BREAK Q-Link edits are guarded; return with **GROOVE** or **BREAK**.
+
+### Keep the current editing view
+
+As of0.8.1, incoming MIDI notes update the selected drum without closing BREAK or END FILL. Host-loop restart, transport stop and reset preserve the current editor. Use GROOVE / END FILL / BREAK to navigate explicitly. Loading a new instance or host preset still opens MAIN.
 
 ### Existing projects
 
