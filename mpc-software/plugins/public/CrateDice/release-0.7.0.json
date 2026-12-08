@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-08",
+  "version": "0.7.0",
+  "status": "published public preview",
+  "source_commit": "b9ec1168405b6acbe09123523bfb862d3a32fe21",
+  "implementation_commit": "fb338413f26a7493348ed85e7eecb9d43859246b",
+  "tag": "crate-dice/v0.7.0",
+  "release_url": "https://github.com/Sunghyun23/kimswork/releases/tag/crate-dice/v0.7.0",
+  "packages": {
+    "crate-dice-0.7.0-mpc.zip": {
+      "sha256": "781ab843eeae550594485c68de6936663c538be0562da93e43e8ccad14c80c25",
+      "bytes": 3654677,
+      "entries": 556
+    },
+    "crate-dice-0.7.0-mpc-aarch64.zip": {
+      "sha256": "9f09a4d0bb20352b1cdc1c0ea7588786b2b61b80d300b7af54120ef9cbf17290",
+      "bytes": 3358670,
+      "entries": 562
+    },
+    "crate-dice-0.7.0-mpc-armv7.zip": {
+      "sha256": "e8edf98f34d02ea51d10742fdcc9d28010d758a4bb64015537b7b30f6810724a",
+      "bytes": 3318864,
+      "entries": 562
+    }
+  },
+  "anonymous_downloads_match": true,
+  "matched_installed_runtime_files": 554,
+  "catalog_user_data": [
+    "Content"
+  ],
+  "pages": {
+    "run_id": 47950759176,
+    "result": "success",
+    "source_commit": "8d0b57fc503fb81e955033f9f74d9344398a6ed0",
+    "local_links_checked": 541,
+    "responsive_route_width_checks": 24,
+    "widths": [
+      320,
+      360,
+      390,
+      540,
+      690,
+      768,
+      1024,
+      1440
+    ],
+    "live_checks": [
+      {
+        "path": "plugins/crate-dice/",
+        "bytes": 15012,
+        "sha256": "06c0212a5af1437f16f616ff39f42f5035de39f6aa896d4ffa24af5861ecbdde",
+        "matches_local_build": true
+      },
+      {
+        "path": "plugins/crate-dice/manual/",
+        "bytes": 25303,
+        "sha256": "00cd031ad4ee70749050c53161649d36527339867a4482957b29bf670826c6db",
+        "matches_local_build": true
+      },
+      {
+        "path": "software/",
+        "bytes": 7233,
+        "sha256": "38c26b9d0d4aa9b65261db35b1799b06262fa99b7f35ef6d21d7fc608d46b097",
+        "matches_local_build": true
+      },
+      {
+        "path": "images/crate-dice-break-0.7.0.webp",
+        "bytes": 62594,
+        "sha256": "88d752f07a03832209aec8a02735781a740f4bdc15aa58814efeb3429cb17d01",
+        "matches_local_build": true
+      }
+    ]
+  },
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 685,
+    "prior_content_preserved": 135,
+    "sd": "untouched",
+    "checks": [
+      "native0.6.6plugin preset Breakqa.xpl restores original samples and3bar groove",
+      "no separateBREAK tab",
+      "PATTERN fifth selector opens global16step BREAK row",
+      "manual steps15/16 light and auto-enable row",
+      "one-bar BREAK yields0.298s digital silence every2.4s at100BPM",
+      "EnabledOFF restores original groove; stored cells retained",
+      "lock disables row Dice",
+      "unlocked RANDOM row Dice moves only BREAK cells",
+      "regular drum pattern retained after BREAK Dice",
+      "4bar Break creates12bar common cycle with3bar drums",
+      "final caption BAR4OF4 and cells15/16 visible; PreviewOFF/FollowON at handoff"
+    ]
+  },
+  "verification_limits": [
+    "physical Q-Link rotation not performed",
+    "worst-case hardware CPU not certified",
+    "native whole-project recall not tested; native plugin-preset recall was checked"
+  ],
+  "open_mpc": {
+    "pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1446",
+    "state": "OPEN; review/merge pending",
+    "head": "7ffcd2c17ea359ae4812d9b3e05925fcfb49654b",
+    "tool_commit": "25ee6a3b",
+    "package_checks": "both portable ZIPs:0warnings",
+    "release_resolution": "1entry checked;0problems",
+    "registry": "467entries,12collections,58listings,0problems",
+    "precheck": "SUCCESS; author ownership clarified in PR body; no registry errors",
+    "build": "SUCCESS",
+    "build_run_id": 47951128218,
+    "precheck_run_id": 47951127968
+  },
+  "private_content_published": false,
+  "sd_accessed": false
+}

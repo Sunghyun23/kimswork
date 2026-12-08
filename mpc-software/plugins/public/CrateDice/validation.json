@@ -1,6 +1,6 @@
 {
   "version": "0.7.0",
-  "status": "0.7.0 release candidate; installed and verified; publication authorized",
+  "status": "0.7.0 public preview released; NVMe installation verified",
   "parameters": 2444,
   "compatibility": "first2322public and2329prototype indices unchanged; old projects reset new BREAK state safely",
   "design": "two bottom tabs only; PATTERN has four drum pages plus one global BREAK row",
@@ -40,8 +40,11 @@
     "native whole-project recall not tested; native plugin-preset recall was checked"
   ],
   "publication": {
-    "release": "0.7.0 being prepared",
-    "record": "release-0.7.0.json"
+    "release": "crate-dice/v0.7.0",
+    "record": "release-0.7.0.json",
+    "website": "https://kimswork.app/plugins/crate-dice/",
+    "open_mpc_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1446",
+    "review": "pending"
   },
   "private_recordings": "kept only on owner computer and ignored build paths"
 }

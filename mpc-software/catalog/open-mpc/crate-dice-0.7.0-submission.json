@@ -1,0 +1,13 @@
+{
+  "pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1446",
+  "state": "OPEN; review/merge pending",
+  "head": "7ffcd2c17ea359ae4812d9b3e05925fcfb49654b",
+  "tool_commit": "25ee6a3b",
+  "package_checks": "both portable ZIPs:0warnings",
+  "release_resolution": "1entry checked;0problems",
+  "registry": "467entries,12collections,58listings,0problems",
+  "precheck": "SUCCESS; author ownership clarified in PR body; no registry errors",
+  "build": "SUCCESS",
+  "build_run_id": 47951128218,
+  "precheck_run_id": 47951127968
+}
