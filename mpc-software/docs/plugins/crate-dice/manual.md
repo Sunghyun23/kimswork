@@ -1,6 +1,6 @@
 # Crate Dice manual
 
-Version 0.7.0 · public preview · manufacturer kim
+Version 0.7.1 · public preview · manufacturer kim
 
 Build playable drum kits from WAV folders on your MPC, generate and edit rhythms, then export a sound kit as XPM a performance as MIDI or the complete processed pattern as WAV. No sample library is included. The screenshots below are actual MPC XL captures of a personal test library, which is not part of the download.
 
@@ -95,6 +95,24 @@ This page uses touch controls; existing drum Q-Link assignments remain on the dr
 
 MIDI export omits attacks inside BREAK cells. WAV renders the same mute envelope and effect tails. Sound-kit and XPM exports are unchanged: BREAK is pattern information, not a change to the saved drum sounds.
 
+### END FILL (0.7.1)
+
+Select **PATTERN → END FILL**, the sixth selector. Choose **OFF / Last ½ Beat / Last 1 Beat / Last 2 Beats**, **Sparse / Medium / Busy** and **Snare / Hats + Perc / Mixed**. Default is OFF. Choices prepare the next fill; they do not regenerate the playing phrase while you adjust them.
+
+![Actual Crate Dice 0.7.1 END FILL page on MPC XL](/images/crate-dice-end-fill-0.7.1.webp)
+
+Press the small **ROLL FILL ONLY** die to apply only these choices and a new fill seed. Drum patterns, sample assignments and BREAK seeds stay intact. If the length is OFF, this die starts with Last 1 Beat, retaining the current amount and instrument choice. **ROLL PATTERN** also regenerates an enabled, unlocked fill. To turn it off, choose OFF and press ROLL PATTERN; the fill must be unlocked to apply that change.
+
+The padlock protects the **applied** fill choices and seed during both Dice operations. You can prepare different choices while locked; they wait until you unlock and roll. An individual drum-lane die does not commit pending fill choices.
+
+A fill replaces eligible attacks at the end of the **complete common cycle**. It does not stack extra notes or lengthen the pattern. For example, a three-bar drum phrase and four-bar BREAK meet every twelve bars, so END FILL appears only at the end of bar twelve. To hear it more often, use compatible shorter phrase lengths.
+
+Only loaded, enabled and rhythm-unlocked target lanes participate. Kick and locked drums remain intact. If no suitable targets exist, no notes are removed or added. Sparse fills leave space; Medium and Busy introduce more subdivisions with varied velocity. BREAK has priority and can silence fill attacks. Existing Room/master tails continue.
+
+The drum-page steps show the applied fill. Underlying manual notes in that end window reappear when the fill is disabled. MIDI exports the resulting note sequence, and WAV renders it through the same sampler and FX. XPM and sound-kit export contain sounds rather than this pattern. MPC project/preset state retains both pending and applied choices; older projects default to OFF.
+
+This is a touch page: drum Q-Link guides and bar clipboard buttons are hidden, and hidden drum Q-Link edits are guarded. Return with PADS 1–4, 5–8, 9–12, 13–16 or BREAK. MAIN and PATTERN remain the only bottom tabs.
+
 ### Lane length and density
 
 In 0.6.6, each lane has direct **1 / 2 / 3 / 4** bar buttons. Generation settings wait until **ROLL PATTERN** (or that lane’s die) is pressed. Short phrases repeat exactly at their own period; the cycle closes when all active loaded lanes meet, up to twelve bars for three- and four-bar phrases. Disabled or missing lanes do not extend the cycle. **VIEW BAR** shows four bars at a time; arrows expose later cycle bars. It changes the editing window only; editing bar 3 of a one-bar lane edits that lane’s sole bar.
@@ -140,9 +158,11 @@ Exporting samples does not grant new redistribution rights. Personal commercial 
 
 ## Verification and limits
 
+0.7.1 adds 22,460,502 fill assertions plus pending/applied, lock and recall regressions. Actual MPC XL touch tests and four native MIDI exports confirm that fill Dice preserves kick notes and everything before the final two beats; a locked fill produces identical MIDI. Actual stereo PCM24 WAV export is nonzero. The final NVMe installation matched761files and preserved135original Content files. A native User preset was saved/restored, and no app restart or SD access was needed. Physical Q-Link rotation, full-project recall and worst-case device CPU remain uncertified.
+
 0.7.0 global BREAK was checked on MPC XL OS3.10.1.12: touch-step editing, bypass, lock, independent Dice, old native plugin-preset recall and mixed phrase lengths. Actual USB audio measured a 0.298-second mute every 2.4 seconds at 100 BPM with two lit steps; bypass restored the original drums. The final NVMe installation matched all685staged files and retained135existing Content files. SD was not accessed. Native tests include2,335,895BREAK assertions, concurrent knob/Roll stress and live-versus-WAV agreement within6.71e-8. Whole-project recall, physical Q-Link rotation and worst-case hardware CPU remain uncertified.
 
-0.7.0 passes native/ARM32/ARM64 builds, SDK validation and the automated regression suite. Host simulation reports **18 PASS /1 WARN /0 FAIL**: non-parameter kit-state normalization on re-save; all2,444parameters restore.98,496XPM-FX assertions cover mono/stereo and multiple sample rates. Humanized hits retain logical cell addresses for display/erase; cursor publication uses a single audio-derived bar/step snapshot.
+0.7.0 passes native/ARM32/ARM64 builds, SDK validation and the automated regression suite. Host simulation reports **18 PASS /1 WARN /0 FAIL**: non-parameter kit-state normalization on re-save; all2,453parameters restore.98,496XPM-FX assertions cover mono/stereo and multiple sample rates. Humanized hits retain logical cell addresses for display/erase; cursor publication uses a single audio-derived bar/step snapshot.
 
 Actual MPC XL OS3.10.1.12 checks cover pad/master FX, independent pad amounts, MAIN/PATTERN export dialogs and step alignment. The same14-sound kit was exported dry and with kick Filter/Distortion: all dependencies resolved,13unmodified drum WAVs were byte-identical, and the processed kick matched the shared-DSP calculation within2.38419e−7. Full-FX WAV export was also checked on0.6.1.548installed/original files matched readback;85personalContent files were preserved. No SD access. Earlier individual Dice/lock/pad-selection acceptance remains applicable.
 

@@ -1,0 +1,18 @@
+{
+  "model": "MPC XL",
+  "os": "3.10.1.12",
+  "midi_files": 4,
+  "cycle_beats": 48.0,
+  "unchanged_before_final_two_beats": true,
+  "kick_notes_identical": true,
+  "locked_fill_midi_identical": true,
+  "one_and_two_beat_fills_differ": true,
+  "actual_WAV_export": {
+    "channels": 2,
+    "bits": 24,
+    "sample_rate": 44100,
+    "frames": 1384200,
+    "nonzero": true
+  },
+  "private_payloads": "kept in ignored build paths; public evidence contains aggregates only"
+}

@@ -6,11 +6,11 @@ struct BreakPlan {
  std::array<uint16_t,12> muted{};uint16_t targets=65535;int bars=1;bool enabled=false;
  uint16_t at(double beat)const{if(!enabled||!std::isfinite(beat)||beat<0)return 0;double local=std::fmod(beat,bars*4.);int bar=std::clamp(int(local/4.),0,bars-1),step=std::clamp(int(std::fmod(local,4.)*4+1.e-9),0,15);return muted[bar]&(1u<<step)?targets:0;}
 };
-inline BreakPlan applyBreakTrack(PerformancePattern&pattern,const std::array<uint16_t,4>&steps,int bars,bool on){
+inline BreakPlan applyBreakTrack(PerformancePattern&pattern,const std::array<uint16_t,4>&steps,int bars,bool on,bool filterHits=true){
  BreakPlan plan;plan.bars=pattern.bars;bool any=false;bars=std::clamp(bars,1,4);for(int bar=0;bar<bars;++bar)any|=steps[bar]!=0;if(!on||!any)return plan;
  const int oldBars=pattern.bars,oldCount=pattern.count;plan.bars=std::lcm(oldBars,bars);plan.enabled=true;
  for(int offset=oldBars;offset<plan.bars;offset+=oldBars)for(int i=0;i<oldCount;++i){auto h=pattern.hits[i];h.beat+=offset*4.;h.gridBar=uint8_t(hitGridBar(pattern.hits[i])+offset);if(pattern.count<int(pattern.hits.size()))pattern.hits[pattern.count++]=h;}
- pattern.bars=plan.bars;for(int bar=0;bar<plan.bars;++bar)plan.muted[bar]=steps[bar%bars];int kept=0;for(int i=0;i<pattern.count;++i)if(!plan.at(pattern.hits[i].beat))pattern.hits[kept++]=pattern.hits[i];pattern.count=kept;return plan;
+ pattern.bars=plan.bars;for(int bar=0;bar<plan.bars;++bar)plan.muted[bar]=steps[bar%bars];if(filterHits){int kept=0;for(int i=0;i<pattern.count;++i)if(!plan.at(pattern.hits[i].beat))pattern.hits[kept++]=pattern.hits[i];pattern.count=kept;}return plan;
 }
 inline std::array<uint16_t,4> randomBreakTrack(int bars,int gap,int count,bool randomPosition,uint32_t seed){
  std::array<uint16_t,4>mask{};bars=std::clamp(bars,1,4);gap=std::clamp(gap,1,4);count=std::clamp(count,1,bars);std::array<int,4>order{{0,1,2,3}};uint32_t rng=seed;

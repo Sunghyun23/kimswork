@@ -14,7 +14,7 @@ export const plugins: Plugin[] = [
   "tagline": "Your folders. A fresh kit.",
   "summary": "Build kits from your WAV folders, shape each drum with FX and edit patterns. Export processed XPM kits, MIDI rhythms or a full-FX WAV.",
   "description": "Turn personal WAV folders into playable16-pad kits and editable drum patterns. Lock favorite sounds, shape individual drums and the master mix, then export the result into MPC.",
-  "developmentVersion": "0.7.0",
+  "developmentVersion": "0.7.1",
   "image": "crate-dice-main-0.6.6.webp",
   "imageAlt": "Actual Crate Dice0.6.6 MAIN screen on MPC XL with Level, Tune, Decay and per-pad Distortion",
   "intro": "Start with + FOLDER, choose a sample folder and press USE THIS FOLDER. Roll Kit fills unlocked pads within their drum roles. No sample library is bundled; the screenshots show a personal test library.",
@@ -86,6 +86,7 @@ export const plugins: Plugin[] = [
   ],
   "verifiedDevice": "MPC XL / OS3.10.1.12: actual touch controls, pad/master FX, processed XPM and full-FX WAV export checked. Both ARM builds validated. Physical Q-Link rotation, project recall and worst-case hardware CPU are not certified.",
   "features": [
+    {"title": "An ending, without losing your groove.", "text": "Generate a restrained end-of-cycle fill with its own Dice and lock. Change only the last half, one or two beats; keep kicks and locked lanes intact. MIDI and WAV include the same result."},
     {"title": "Make space for the next hit.", "text": "Add short rhythmic silences in a global BREAK row. Touch its steps or generate restrained gaps; lock the result without changing your sixteen drum lanes."},
     {
       "title": "Choose your folders.",
@@ -113,6 +114,7 @@ export const plugins: Plugin[] = [
     }
   ],
   "changes": [
+    {"title": "0.7.1 · Give the phrase an ending.", "text": "END FILL replaces the last half, one or two beats of the complete cycle with a Sparse, Medium or Busy variation. Choose Snare, Hats + Perc or Mixed; roll only the fill and lock it independently. Kick and locked drums stay intact. Settings wait for Dice, and BREAK takes priority."},
     {"title": "0.7.0 · Leave room for the drop.", "text": "PATTERN → BREAK adds one global mute row outside the sixteen drums. Touch steps for rhythmic silence, generate gaps with its own Dice, or lock them while rolling the pattern. MIDI and full-FX WAV follow the same applied breaks; room tails and the clock continue."},
     {
       "title": "0.6.6 · Set it. Then roll.",
@@ -154,6 +156,7 @@ export const plugins: Plugin[] = [
       "alt": "Actual Crate Dice0.6.6 MAIN screen with per-pad distortion on MPC XL",
       "caption": "Actual MPC XL0.6.6 MAIN. Independent pad SOFT/HARD/FOLD above A=Level/Tune/Decay/Pad Dist. The personal test samples are not bundled."
     },
+    {"image": "crate-dice-end-fill-0.7.1.webp", "alt": "Actual Crate Dice 0.7.1 END FILL page on MPC XL", "caption": "Actual MPC XL 0.7.1: end-of-cycle fill length, amount, instruments, dedicated Dice and lock. Settings wait for Dice; no drum Q-Link guides overlay this touch page."},
     {"image": "crate-dice-break-0.7.0.webp", "alt": "Actual Crate Dice 0.7.0 global BREAK sequencer on MPC XL", "caption": "Actual MPC XL 0.7.0: a separate global BREAK row, with its own 1/2/3/4-bar phrase, Dice and lock. Lit steps mute all drums; no sample library is bundled."},
     {
       "image": "crate-dice-master-0.6.4.webp",
@@ -172,9 +175,9 @@ export const plugins: Plugin[] = [
     }
   ],
   "release": {
-    "version": "0.7.0",
-    "tag": "crate-dice/v0.7.0",
-    "asset": "crate-dice-0.7.0-mpc.zip",
+    "version": "0.7.1",
+    "tag": "crate-dice/v0.7.1",
+    "asset": "crate-dice-0.7.1-mpc.zip",
     "preview": true
   }
 },

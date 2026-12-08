@@ -1,0 +1,38 @@
+{
+  "version": "0.7.1",
+  "status": "local END FILL candidate; not installed or publicly released",
+  "parameters": 2453,
+  "permanent_prefix": 2444,
+  "defaults": "OFF; own Dice activates last1beat/Sparse/Mixed",
+  "design": "PATTERN sixth selector END FILL; two bottom tabs retained; touch selectors and independent Dice/lock",
+  "engine": "worker-only bounded replacement after common cycle/manual edits and before BREAK filter; no process generation",
+  "native": [
+    "full UBSan regression suite passed",
+    "22460502 END FILL checks",
+    "135 pending/applied and concurrent5000knob/100Roll assertions",
+    "18 WAV/FX/state checks; live error6.70552e-8",
+    "32KiB render stack stress passed"
+  ],
+  "builds": [
+    "native",
+    "arm32",
+    "arm64"
+  ],
+  "host": "18PASS/1known state-normalizationWARN/0FAIL",
+  "sdk": "0errors/0warnings",
+  "skin": "runtime artwork/overlay/hit-target/hidden-QLink guards passed",
+  "verified": [
+    "Fill own Dice keeps all drum and BREAK seeds",
+    "locked Fill preserves applied seed and choices on global Roll",
+    "draft/applied Fill restore independently",
+    "old projects disable new Fill",
+    "length does not extend cycle",
+    "Kick and locked/ineligible drums retained",
+    "BREAK silences generated fill hits too"
+  ],
+  "limits": [
+    "MPC installation and real-screen/touch acceptance pending",
+    "physical Q-Link and worst-case device CPU uncertified",
+    "no public0.7.0 release/site changes"
+  ]
+}

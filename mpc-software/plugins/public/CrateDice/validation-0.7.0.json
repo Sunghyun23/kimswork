@@ -1,0 +1,50 @@
+{
+  "version": "0.7.0",
+  "status": "0.7.0 public preview released; NVMe installation verified",
+  "parameters": 2444,
+  "compatibility": "first2322public and2329prototype indices unchanged; old projects reset new BREAK state safely",
+  "design": "two bottom tabs only; PATTERN has four drum pages plus one global BREAK row",
+  "native": [
+    "full UBSan regression suite passed",
+    "2335895global BREAK random/mask/bounds/ramp/room checks",
+    "107pending/apply/independentDice/lock/clipboard/hidden-QLink checks plus5000knob writes and100Roll cycles",
+    "final16WAV/export/legacy checks; live audio error6.70552e-8",
+    "32KiB stack stress passed"
+  ],
+  "host": "18PASS/1known state-normalizationWARN/0FAIL",
+  "sdk": "0errors/0warnings",
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 685,
+    "prior_content_preserved": 135,
+    "sd": "untouched",
+    "checks": [
+      "native0.6.6plugin preset Breakqa.xpl restores original samples and3bar groove",
+      "no separateBREAK tab",
+      "PATTERN fifth selector opens global16step BREAK row",
+      "manual steps15/16 light and auto-enable row",
+      "one-bar BREAK yields0.298s digital silence every2.4s at100BPM",
+      "EnabledOFF restores original groove; stored cells retained",
+      "lock disables row Dice",
+      "unlocked RANDOM row Dice moves only BREAK cells",
+      "regular drum pattern retained after BREAK Dice",
+      "4bar Break creates12bar common cycle with3bar drums",
+      "final caption BAR4OF4 and cells15/16 visible; PreviewOFF/FollowON at handoff"
+    ]
+  },
+  "limits": [
+    "physical Q-Link rotation not performed",
+    "worst-case hardware CPU not certified",
+    "native whole-project recall not tested; native plugin-preset recall was checked"
+  ],
+  "publication": {
+    "release": "crate-dice/v0.7.0",
+    "record": "release-0.7.0.json",
+    "website": "https://kimswork.app/plugins/crate-dice/",
+    "open_mpc_pr": "https://github.com/open-mpc/mpc-vst-plugins/pull/1446",
+    "review": "pending"
+  },
+  "private_recordings": "kept only on owner computer and ignored build paths"
+}

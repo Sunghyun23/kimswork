@@ -299,10 +299,10 @@ for group in range(3):
  if group<2:
   entry=conditional(radio('>',group*4+4,12,'View Bar','1060 6 56 40'),'RangedEnabling/'+str(group*4+5)+'/1023/1024/'+H('Cycle Length'))
   patternUI.append(conditional(entry,gate))
-for i in range(5):
- name='CDRhythmPage'+str(i);key='Rhythm Page '+str(i);local='Local/2/rhythmPage'+str(i);text='BREAK' if i==4 else 'PADS '+str(i*4+1)+' - '+str(i*4+4)
+for i in range(6):
+ name='CDRhythmPage'+str(i);key='Open End Fill' if i==5 else 'Rhythm Page '+str(i);local='Local/2/rhythmPage'+str(i);text='END FILL' if i==5 else 'BREAK' if i==4 else 'PADS '+str(i*4+1)+' - '+str(i*4+4);lit='Fill Editor' if i==5 else 'Rhythm Page Lit '+str(i)
  surface=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','ResetOnGestureEnd/'+local))
- define(name,[g.entry('selected page','Button',g.button_data(plate(240,44,'selected'),plate(240,44),1,1),'0 0 240 44','No','Show','Always',remap=[('Data',H('Rhythm Page Lit '+str(i)))]),heading(text,'0 0 240 44',21),g.entry('page touch','Slider',surface,'0 0 240 44','No','Show','Always')],[g.action('Mouse Down','Toggle Switch',H(key),'')]);patternUI.append(inst(name,f'{20+i*250} 57 240 44'))
+ define(name,[g.entry('selected page','Button',g.button_data(plate(198,44,'selected'),plate(198,44),1,1),'0 0 198 44','No','Show','Always',remap=[('Data',H(lit))]),heading(text,'0 0 198 44',20),g.entry('page touch','Slider',surface,'0 0 198 44','No','Show','Always')],[g.action('Mouse Down','Toggle Switch',H(key),'')]);patternUI.append(inst(name,f'{20+i*208} 57 198 44'))
 regularStart=len(patternUI)
 
 for i in range(16):patternUI.append(heading(str(i+1),f'{324+i*58} 105 54 25',17))
@@ -351,7 +351,8 @@ for bank,(titles,keys) in enumerate(banks):
   define('CDLaneAnchor',anchor,hide=True)
   children=[conditional(inst('CDLaneAux','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Auxiliary Lane')),conditional(inst('CDLaneAnchor','0 0 1280 628'),'IndexedEnabling/0/2/'+H('Auxiliary Lane'))]+lengthControls
  define('CDStepBank'+str(bank),children);patternUI.append(conditional(inst('CDStepBank'+str(bank),'0 0 1280 628'),'IndexedEnabling/'+str(bank)+'/4/'+H('Edit Bank')))
-for index in range(regularStart,len(patternUI)):patternUI[index]=conditional(patternUI[index],'IndexedEnabling/0/2/'+H('Break Editor'))
+for index in range(regularStart,len(patternUI)):
+ patternUI[index]=conditional(conditional(patternUI[index],'IndexedEnabling/0/2/'+H('Break Editor')),'IndexedEnabling/0/2/'+H('Fill Editor'))
 breakRow=[heading('BREAK','24 132 178 24',20),radio('ENABLED',1,1,'Break Lane On','24 162 174 42'),g.entry('break lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),'210 141 48 48','No','Show','Always',remap=[('Data',H('Break Lane Lock'))])]
 breakRow.extend(diceButton('Roll Break','Break Lane Lock','264 145 40 40'))
 for step in range(16):
@@ -373,10 +374,23 @@ define('CDBreakLane',breakRow,hide=True)
 patternUI.append(conditional(inst('CDBreakLane','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Break Editor')))
 replacements.append(O(('key',H('Break Gap Steps')),('value',['1','2','3','4'])))
 replacements.append(O(('key',H('Break Gaps')),('value',['1','2','3','4'])))
+fillUI=[heading('END FILL','20 124 1240 42',30),heading('A SHORT VARIATION AT THE END OF THE COMPLETE PATTERN.','20 174 1240 36',22),label('','20 220 1240 32',21,H('Fill Context'),left=True),heading('LENGTH','20 278 390 30',22),heading('AMOUNT','440 278 390 30',22),heading('INSTRUMENTS','860 278 398 30',22)]
+for i,title in enumerate(['OFF','LAST 1/2 BEAT','LAST 1 BEAT','LAST 2 BEATS']):fillUI.append(radio(title,i,4,'End Fill',f'20 {318+i*48} 390 42'))
+for col,key,choices in [(1,'Fill Amount',['SPARSE','MEDIUM','BUSY']),(2,'Fill Instruments',['SNARE','HATS + PERC','MIXED'])]:
+ for i,title in enumerate(choices):fillUI.append(radio(title,i,3,key,f'{20+col*420} {318+i*48} 390 42'))
+fillUI.append(g.entry('fill lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),'450 471 48 48','No','Show','Always',remap=[('Data',H('Fill Lock'))]))
+fillUI.extend(diceButton('Roll End Fill','Fill Lock','510 475 40 40'))
+fillUI.append(heading('ROLL FILL ONLY','564 477 270 36',20))
+fillUI.append(heading('KICK + LOCKED DRUMS STAY. BREAK TAKES PRIORITY.','440 518 816 28',19))
+define('CDEndFill',fillUI,hide=True)
+patternUI.append(conditional(inst('CDEndFill','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Fill Editor')))
 patternUI.append(label('','20 548 1240 24',17,H('Status'),left=True))
 for title,key,b,kind in [('PREVIEW','Pattern Preview','20 579 166 44','dark'),('FOLLOW HOST','Follow Host','198 579 194 44','dark'),('COPY','Copy Bar','404 579 100 44','dark'),('PASTE','Paste Bar','512 579 100 44','dark'),('CLEAR BAR','Clear Bar','624 579 120 44','dark'),('EXPORT','Export Menu','756 579 204 44','dark'),('ROLL PATTERN','Roll Pattern','972 579 286 44','amber')]:
  if key in ('Pattern Preview','Follow Host'):patternUI.append(radio(title,1,1,key,b))
- else:patternUI.append(button(title,key,b,kind))
+ else:
+  entry=button(title,key,b,kind)
+  if key in ('Copy Bar','Paste Bar','Clear Bar'):entry=conditional(entry,'IndexedEnabling/0/2/'+H('Fill Editor'))
+  patternUI.append(entry)
 for view in range(1,10):
  modal='CDExportMenu' if view==9 else ('CDSide'+str(view) if view in (3,7,8) else ('CDForm'+str(view) if view in (5,6) else 'CDList'+str(view)))
  patternUI.append(conditional(inst(modal,'0 0 1280 628'),'IndexedEnabling/'+str(view)+'/10/'+H('View')))

@@ -1,6 +1,6 @@
 # Crate Dice
 
-**0.7.0 public preview** · manufacturer **kim** · permanent UID **K5br**
+**0.7.1 public preview** · manufacturer **kim** · permanent UID **K5br**
 
 A folder-based 16-pad drum sampler, kit randomizer and touch pattern sequencer for MPC standalone. Bring your own WAV folders; no sample library is bundled.
 
@@ -65,7 +65,7 @@ Exports use unique names and preserve earlier files. XPM import into Crate Dice 
 
 ## Verification and limits
 
-Native/ARM32/ARM64 builds and SDK validation pass. Host simulator: **18 PASS / 1 WARN / 0 FAIL**, with a known extra-kit-state normalization warning; all 2,444 parameters restore. Full regression suite includes 98,496 printed-XPM-FX and 313,016 FX assertions.
+Native/ARM32/ARM64 builds and SDK validation pass. Host simulator: **18 PASS / 1 WARN / 0 FAIL**, with a known extra-kit-state normalization warning; all 2,453 parameters restore. Full regression suite includes 98,496 printed-XPM-FX and 313,016 FX assertions.
 
 Actual MPC XL OS 3.10.1.12 checks cover independent pad/master type selection, old-kit loading, new-kit save/recall, audition, pattern preview and XPM/WAV exports. HARD kick and FOLD snare printed PCM matched shared DSP within4.34e−7, with12other drums byte-identical. Three same-pattern master WAVs were nonzero and different. All480clean runtime files and592staged installation files matched readback;116existing Content files were preserved. No SD access. See [0.6.4 verification](design/device-0.6.4/README.md).
 
@@ -88,3 +88,11 @@ The row has its own1/2/3/4-bar phrase, Enabled switch, Dice and lock. Its Dice r
 Choose Phrase Length, Gap Size, Max Gaps and Placement using touch buttons, then the row Dice applies/generates them. Randomization protects first beats and uses at most one gap per bar. Manual cells and contextual COPY/PASTE/CLEAR BAR edit BREAK immediately. Existing drum Q-Links remain unchanged on drum pages; their editing controls are inactive while the dedicated touch BREAK row is selected.
 
 MIDI export omits the muted attacks; WAV includes the same pad fades and room/master tails. Sound-kit/XPM export remains unchanged. No separate BREAK tab or performance-hold button is included. The five rejected automatic-settings/hold controls are retained inactive; Active/Seed are reused for compatibility; new IDs append. Actual hardware evidence belongs in design/device-0.7.0; see the version-specific release and verification records.
+
+### New in 0.7.1: END FILL
+
+PATTERN → END FILL opens a touch page. Choose OFF / last ½ beat / 1 beat / 2 beats, Sparse / Medium / Busy and Snare / Hats + Perc / Mixed. Choices stay pending until ROLL PATTERN or the dedicated die. Its die applies only fill choices and seed, preserving drum and BREAK seeds; when OFF, pressing that die starts with last 1 beat. The lock protects applied fill choices and seed during both Dice operations. Default is OFF.
+
+The fill replaces eligible target attacks in the end of the complete common cycle, rather than stacking extra notes. Only loaded, enabled, unlocked drum lanes participate; Kick and locked lanes remain intact. No eligible targets means no fill or deletion. The fill does not change lane lengths or extend the cycle. BREAK filters the final notes and has priority; existing room tails still behave as documented. MIDI and WAV use this same completed pattern. XPM/sound-kit export is unchanged. Direct drum edits in the fill window remain underneath the generated fill until it is disabled. Draft and applied choices persist separately in host state; older projects default to OFF.
+
+0.7.1 is installed and verified on MPC XL NVMe. See design/device-0.7.1 for actual touch, MIDI/WAV and file checks. The two bottom tabs and prior2444parameter IDs remain;9controls append (2453total). The sixth PATTERN selector opens END FILL; return using any drum page or BREAK. Drum Q-Link guides/edits and bar copy/paste/clear are hidden/guarded on the fill page.
