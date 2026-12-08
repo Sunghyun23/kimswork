@@ -1,0 +1,13 @@
+{
+  "before": {
+    "reads": 245600,
+    "milliseconds": 377.357
+  },
+  "after": {
+    "reads": 245600,
+    "milliseconds": 0.432583
+  },
+  "scope": "Native computer benchmark of unchanged parameter reads, NOT device FPS or audio latency",
+  "speedup": 872.33432659166,
+  "fix": "Pending-notification fast path avoids scanning2456 dirty flags on each unchanged host read; UI-thread callback safety retained"
+}

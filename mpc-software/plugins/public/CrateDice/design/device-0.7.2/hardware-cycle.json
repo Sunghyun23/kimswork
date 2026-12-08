@@ -1,0 +1,14 @@
+{
+  "old_cycle_bars": 12,
+  "new_cycle_bars": 4,
+  "native_MIDI_eot_beats": 16.0,
+  "notes_before_final2beats_unchanged": true,
+  "kick_notes_match_old_first4bars": true,
+  "actual_WAV_export": {
+    "channels": 2,
+    "bits": 24,
+    "seconds_with_tail": 11.795918367346939,
+    "nonzero": true
+  },
+  "private_payloads_in_source": false
+}

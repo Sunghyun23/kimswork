@@ -1,0 +1,8 @@
+Skin assets, 16 independent48px locks, overlays and Q-Link routing passed
+16 pad overview selectors and generator-only Q-Link map passed
+32 individual Dice commands, disabled hit surfaces and page/lock visibility passed
+PATTERN overlays use nine explicit view conditions; no nested MAIN root
+Pad/master SOFT/HARD/FOLD touch groups bind separate type handles; amount Q-Links unchanged
+16 pattern touch knobs gate their own hit surface and never select a hidden Q-Link bank
+Global BREAK choice page, independent Dice/lock; no step editing
+END FILL touch page hides drum Q-Link guides and retains two bottom tabs

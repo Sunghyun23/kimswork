@@ -10,70 +10,70 @@ export const plugins: Plugin[] = [
   "slug": "crate-dice",
   "name": "Crate Dice",
   "kind": "instrument",
-  "category": "DRUM KIT SAMPLER & PATTERN SEQUENCER",
+  "category": "DRUM KIT SAMPLER & GROOVE GENERATOR",
   "tagline": "Your folders. A fresh kit.",
-  "summary": "Build kits from your WAV folders, shape each drum with FX and edit patterns. Export processed XPM kits, MIDI rhythms or a full-FX WAV.",
-  "description": "Turn personal WAV folders into playable16-pad kits and editable drum patterns. Lock favorite sounds, shape individual drums and the master mix, then export the result into MPC.",
-  "developmentVersion": "0.7.1",
-  "image": "crate-dice-main-0.6.6.webp",
-  "imageAlt": "Actual Crate Dice0.6.6 MAIN screen on MPC XL with Level, Tune, Decay and per-pad Distortion",
+  "summary": "Build kits from your WAV folders and generate drum grooves. Shape each drum with FX, then export processed XPM kits, MIDI or a full-FX WAV.",
+  "description": "Turn personal WAV folders into playable 16-pad kits and generated grooves. Lock favorite sounds and rhythms, shape each drum and the mix, then export into MPC.",
+  "developmentVersion": "0.8.0",
+  "image": "crate-dice-main-0.8.0.webp",
+  "imageAlt": "Actual Crate Dice 0.8.0 MAIN on MPC XL",
   "intro": "Start with + FOLDER, choose a sample folder and press USE THIS FOLDER. Roll Kit fills unlocked pads within their drum roles. No sample library is bundled; the screenshots show a personal test library.",
   "mapping": [
     [
-      "MAIN A · Sound",
+      "MAIN A \u00b7 Sound",
       "Level",
       "Tune",
       "Decay",
       "Pad Dist"
     ],
     [
-      "MAIN B · Play / FX",
+      "MAIN B \u00b7 Play / FX",
       "Repeat Rate",
       "Pan",
       "Filter",
       "Room Send"
     ],
     [
-      "MAIN C · Master FX",
+      "MAIN C \u00b7 Master FX",
       "Compress",
       "Distortion",
       "Dust",
       "Room"
     ],
     [
-      "MAIN D · Output",
+      "MAIN D \u00b7 Output",
       "Clipper",
       "Output",
-      "—",
-      "—"
+      "\u2014",
+      "\u2014"
     ],
     [
-      "PATTERN A · Step",
-      "Velocity",
-      "Nudge",
-      "Chance",
-      "Ratchet"
-    ],
-    [
-      "PATTERN B · Groove",
+      "GROOVE A \u00b7 Rhythm",
       "Rule",
-      "Swing",
-      "Accent",
-      "Humanize"
-    ],
-    [
-      "PATTERN C · Auxiliary lane",
       "Division",
       "Density",
-      "Roll Amount",
       "Length"
     ],
     [
-      "PATTERN D · More",
-      "BPM",
-      "Mode",
+      "GROOVE B \u00b7 Feel",
+      "Swing",
+      "Accent",
+      "Humanize",
+      "Roll Amount"
+    ],
+    [
+      "GROOVE C \u00b7 Play",
+      "Preview BPM",
+      "Select Pad",
       "Enabled",
-      "Select Pad"
+      "Mode"
+    ],
+    [
+      "GROOVE D \u00b7 Break",
+      "Phrase",
+      "Gap Steps",
+      "Max Gaps",
+      "Placement"
     ]
   ],
   "limitations": [
@@ -81,13 +81,19 @@ export const plugins: Plugin[] = [
     "Bring your own WAV files. The personal test samples visible in screenshots are not included.",
     "Use LOAD KIT / SAVE KIT for named sound kits; the MPC header PRESET contains Startup Kit only. Host projects preserve patterns.",
     "EXPORT MIDI creates a file to import into a sequence; the plugin does not send live generated MIDI into MPC tracks.",
-    "Existing XPM import is not supported. Generated onset separation does not prevent natural sample-tail overlap; manual edits may overlap.",
+    "Existing XPM import is not supported. Generated onset separation does not prevent natural sample-tail overlap.",
     "XPM prints pad FX at full velocity; later native velocity/tuning act after the baked effects. Room Send and master FX require WAV export."
   ],
   "verifiedDevice": "MPC XL / OS3.10.1.12: actual touch controls, pad/master FX, processed XPM and full-FX WAV export checked. Both ARM builds validated. Physical Q-Link rotation, project recall and worst-case hardware CPU are not certified.",
   "features": [
-    {"title": "An ending, without losing your groove.", "text": "Generate a restrained end-of-cycle fill with its own Dice and lock. Change only the last half, one or two beats; keep kicks and locked lanes intact. MIDI and WAV include the same result."},
-    {"title": "Make space for the next hit.", "text": "Add short rhythmic silences in a global BREAK row. Touch its steps or generate restrained gaps; lock the result without changing your sixteen drum lanes."},
+    {
+      "title": "An ending, without losing your groove.",
+      "text": "Generate a restrained end-of-cycle fill with its own Dice and lock. Change only the last half, one or two beats; keep kicks and locked lanes intact. MIDI and WAV include the same result."
+    },
+    {
+      "title": "Make space for the next hit.",
+      "text": "Generate short rhythmic silences in a global BREAK lane using phrase length, gap size, count and placement. Roll it independently or lock it while changing the drums."
+    },
     {
       "title": "Choose your folders.",
       "text": "Index several WAV folders recursively, manage active sources and restrict each pad by drum role or source. No sample library is bundled."
@@ -101,8 +107,8 @@ export const plugins: Plugin[] = [
       "text": "Normalize individual hits, set Pan/Filter/Room Send and drive pad Distortion. Choose SOFT/HARD/FOLD independently for each drum and the master. Master Compress, Distortion, Dust, Room and Clipper finish the mix."
     },
     {
-      "title": "Build a rhythm, then shape it.",
-      "text": "Edit four lanes at a time across all sixteen pads. Each lane has its own 1/2/3/4-bar length and rhythm Dice. Touch steps or use Q-Link for velocity, nudge, chance and ratchets."
+      "title": "A groove, without the grid.",
+      "text": "Select any of sixteen drums in one overview. Set Rule, Division, Density, Length and feel with four Q-Link groups; press Roll Pattern to apply. Each rhythm has its own Dice and lock."
     },
     {
       "title": "Control the complexity.",
@@ -114,31 +120,37 @@ export const plugins: Plugin[] = [
     }
   ],
   "changes": [
-    {"title": "0.7.1 · Give the phrase an ending.", "text": "END FILL replaces the last half, one or two beats of the complete cycle with a Sparse, Medium or Busy variation. Choose Snare, Hats + Perc or Mixed; roll only the fill and lock it independently. Kick and locked drums stay intact. Settings wait for Dice, and BREAK takes priority."},
-    {"title": "0.7.0 · Leave room for the drop.", "text": "PATTERN → BREAK adds one global mute row outside the sixteen drums. Touch steps for rhythmic silence, generate gaps with its own Dice, or lock them while rolling the pattern. MIDI and full-FX WAV follow the same applied breaks; room tails and the clock continue."},
     {
-      "title": "0.6.6 · Set it. Then roll.",
-      "text": "Generation knobs prepare settings without rebuilding the playing rhythm. Roll Pattern applies them; direct step edits stay immediate. Pattern construction now runs outside audio processing. Direct 1/2/3/4-bar buttons replace the host menu, mixed lengths close at up to twelve bars, and Preview keeps your current knob bank."
+      "title": "0.8.0 \u00b7 A groove, without the grid.",
+      "text": "The new GROOVE tab puts all sixteen instruments in one view. Step editing and the bar clipboard are removed; generator controls, per-drum Dice/locks, END FILL, BREAK and MIDI/WAV export remain. The longest active phrase sets the cycle: 3 + 4 bars is 4, not 12. Redundant full-parameter scans during unchanged host UI reads are removed."
     },
     {
-      "title": "0.6.5 · One-shots in your Dice pool.",
+      "title": "0.7.1 \u00b7 Give the phrase an ending.",
+      "text": "END FILL replaces the last half, one or two beats of the complete cycle with a Sparse, Medium or Busy variation. Choose Snare, Hats + Perc or Mixed; roll only the fill and lock it independently. Kick and locked drums stay intact. Settings wait for Dice, and BREAK takes priority."
+    },
+    {
+      "title": "0.7.0 \u00b7 Leave room for the drop.",
+      "text": "Adds a shared rhythmic silence lane with its own Dice and lock. In 0.8.0, configure gaps with touch choices instead of step cells; MIDI and WAV include the applied breaks."
+    },
+    {
+      "title": "0.6.6 \u00b7 Set it. Then roll.",
+      "text": "Generation knobs prepare settings without rebuilding the playing rhythm. Roll Pattern applies them. Pattern construction runs outside audio processing. Version 0.8.0 replaces the older editor and common-multiple cycle with a generator overview and longest-active-phrase cycle."
+    },
+    {
+      "title": "0.6.5 \u00b7 One-shots in your Dice pool.",
       "text": "Loop and BPM tags in filenames/folders keep loops out of kit randomization and MATCH ROLE. ALL WAVS retains manual access. Long crashes and textures stay eligible; existing assignments and locks are preserved. Untagged loops are not detected by audio analysis."
     },
     {
-      "title": "0.6.4 · Three ways to break a drum.",
+      "title": "0.6.4 \u00b7 Three ways to break a drum.",
       "text": "Choose SOFT, HARD or FOLD separately for every pad and the master. Existing Q-Link amounts stay in place; type switches are smoothed. Named kits save pad types, XPM prints them, and WAV includes master processing. Older kits load with SOFT."
     },
     {
-      "title": "0.6.3 · Pad FX, master FX and audio export.",
+      "title": "0.6.3 \u00b7 Pad FX, master FX and audio export.",
       "text": "A4 adds per-pad Distortion. XPM includes printed Filter/Distortion, while WAV renders the complete mix and its tail. Step display and erasure now follow logical cells even with humanized timing; PATTERN export dialogs no longer draw behind MAIN."
     },
     {
-      "title": "0.5.8 · Individual Dice, separate locks.",
-      "text": "Try another sample on MAIN or regenerate one lane on PATTERN. Locked Dice are disabled. Individual rhythm Dice replaces that lane’s manual edits while preserving Enabled, Division, Density, Roll Amount and Length."
-    },
-    {
-      "title": "Touch sequencing across sixteen pads.",
-      "text": "Four pages of four lanes, independent 1/2/3/4-bar phrases, step velocity/nudge/chance/ratchets, bar copy/paste/clear and MIDI export."
+      "title": "0.5.8 \u00b7 Individual Dice, separate locks.",
+      "text": "Try another sample on MAIN or regenerate one lane on PATTERN. Locked Dice are disabled. Individual rhythm Dice replaces that lane\u2019s manual edits while preserving Enabled, Division, Density, Roll Amount and Length."
     },
     {
       "title": "Less clutter. Better feedback.",
@@ -152,32 +164,20 @@ export const plugins: Plugin[] = [
   "manual": "plugins/crate-dice/manual/",
   "screenshots": [
     {
-      "image": "crate-dice-main-0.6.6.webp",
-      "alt": "Actual Crate Dice0.6.6 MAIN screen with per-pad distortion on MPC XL",
-      "caption": "Actual MPC XL0.6.6 MAIN. Independent pad SOFT/HARD/FOLD above A=Level/Tune/Decay/Pad Dist. The personal test samples are not bundled."
-    },
-    {"image": "crate-dice-end-fill-0.7.1.webp", "alt": "Actual Crate Dice 0.7.1 END FILL page on MPC XL", "caption": "Actual MPC XL 0.7.1: end-of-cycle fill length, amount, instruments, dedicated Dice and lock. Settings wait for Dice; no drum Q-Link guides overlay this touch page."},
-    {"image": "crate-dice-break-0.7.0.webp", "alt": "Actual Crate Dice 0.7.0 global BREAK sequencer on MPC XL", "caption": "Actual MPC XL 0.7.0: a separate global BREAK row, with its own 1/2/3/4-bar phrase, Dice and lock. Lit steps mute all drums; no sample library is bundled."},
-    {
-      "image": "crate-dice-master-0.6.4.webp",
-      "alt": "Actual Crate Dice0.6.4 master distortion type controls on MPC XL",
-      "caption": "Actual MPC XL0.6.4 C MASTER FX. Master type is independent of the selected drum; C2 controls its amount."
+      "image": "crate-dice-main-0.8.0.webp",
+      "alt": "Actual Crate Dice 0.8.0 MAIN on MPC XL",
+      "caption": "Actual MPC XL 0.8.0: sound selection, independent sample locks, per-pad processing and master FX. Personal samples are not bundled."
     },
     {
-      "image": "crate-dice-all-wavs-0.6.5.webp",
-      "alt": "Actual Crate Dice0.6.5 ALL WAVS browser with manually selectable loops on MPC XL",
-      "caption": "Actual MPC XL0.6.5: loop files remain available in ALL WAVS for manual selection, while Dice and MATCH ROLE exclude them. Personal samples are not bundled."
-    },
-    {
-      "image": "crate-dice-pattern-0.6.6.webp",
-      "alt": "Actual Crate Dice0.6.6 PATTERN with direct 1/2/3/4-bar choices on MPC XL",
-      "caption": "Actual MPC XL0.6.6 PATTERN. Direct 1/2/3/4-bar choices; generation settings wait for Roll Pattern. Manual step editing stays immediate."
+      "image": "crate-dice-groove-0.8.0.webp",
+      "alt": "Actual Crate Dice 0.8.0 GROOVE on MPC XL",
+      "caption": "Actual MPC XL 0.8.0: all sixteen drums in one generator overview, separate rhythm locks/Dice and four Q-Link control groups. No step editor."
     }
   ],
   "release": {
-    "version": "0.7.1",
-    "tag": "crate-dice/v0.7.1",
-    "asset": "crate-dice-0.7.1-mpc.zip",
+    "version": "0.8.0",
+    "tag": "crate-dice/v0.8.0",
+    "asset": "crate-dice-0.8.0-mpc.zip",
     "preview": true
   }
 },

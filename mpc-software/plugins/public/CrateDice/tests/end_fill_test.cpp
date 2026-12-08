@@ -14,6 +14,6 @@ int main(){int checks=0;auto ck=[&](bool v){++checks;if(!v)throw std::runtime_er
  }
  // No missing/locked candidates can delete notes. Kicks never become fill targets.
  p->bars=1;p->count=1;p->hits[0]={3.75,1,.8f};ck(crate::applyEndFill(*p,{2,2,2,17},roles,1)==0&&p->count==1);
- std::array<uint16_t,4>mute{};mute[3]=0xc000;p->bars=3;p->count=1;p->hits[0]={11.75,1,.8f};auto plan=crate::applyBreakTrack(*p,mute,4,true,false);ck(p->bars==12);crate::applyEndFill(*p,{3,2,2,41},roles,15);int kept=0;for(int i=0;i<p->count;++i)if(!plan.at(p->hits[i].beat))p->hits[kept++]=p->hits[i];p->count=kept;for(int i=0;i<p->count;++i)ck(!plan.at(p->hits[i].beat));
+ std::array<uint16_t,4>mute{};mute[3]=0xc000;p->bars=3;p->count=1;p->hits[0]={11.75,1,.8f};auto plan=crate::applyBreakTrack(*p,mute,4,true,false);ck(p->bars==4);crate::applyEndFill(*p,{3,2,2,41},roles,15);int kept=0;for(int i=0;i<p->count;++i)if(!plan.at(p->hits[i].beat))p->hits[kept++]=p->hits[i];p->count=kept;for(int i=0;i<p->count;++i)ck(!plan.at(p->hits[i].beat));
  std::cout<<checks<<" END FILL length/density/target/seed/kick/precedence checks passed\n";
 }

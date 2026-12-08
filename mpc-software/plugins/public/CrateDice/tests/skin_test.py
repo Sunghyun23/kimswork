@@ -35,25 +35,24 @@ for definition in knobs:
   assert entry["handle remapping"]["map"] == [], 'Child knobs inherit Data; a self-remap isolates the host parameter'
   assert entry["componentData"]["data"]["handleName"] == "Data"
 
-assert [t["tabName"] for t in doc["tabs"]]==["MAIN","PATTERN"]
+assert [t["tabName"] for t in doc["tabs"]]==["MAIN","GROOVE"]
 assert len([e for e in main if e["componentData"].get("data",{}).get("image")=="pad-hit.png"])==16
 assert len(q["Screen Mode Q-Links"]["map"])==2
 
 sequence=defs["CDPattern"]["componentsData"]
-assert len([e for e in sequence if e["componentData"].get("data",{}).get("onImage")=="lock-on.png"])==4
-assert len([name for name in defs if name.startswith("CDStepCell")])==64
-assert "CDLengthMenu" not in defs, "Length choices must never open the host browser"
-
-assert defs["CDLaneAnchor"]["hideQLinkBounds"] is True
-
-for page in range(4):
- for row in range(4):
-  selector=defs[f"CDLaneSelect{page}_{row}"]
-  hit=selector["componentsData"][-1]
-  assert hit["componentData"]["data"]["buttonId"]==page*4+row
-  assert hit["componentData"]["data"]["numButtonsInGroup"]==16
-  assert hit["handle remapping"]["map"]==[{"key":"Data","value":"Parameter 65"}]
-print("16 lane-title selection surfaces target Selected Pad without step commands")
+assert len([e for e in sequence if e["componentData"].get("data",{}).get("onImage")=="lock-on.png"])==16
+assert not any(name.startswith(("CDStepCell","CDLaneSelect","CDBreakStep")) for name in defs)
+assert "CDLengthMenu" not in defs
+selectors=[e for e in sequence if e['componentData']['name']=='select groove pad']
+assert len(selectors)==16
+assert sorted(e['componentData']['data']['buttonId'] for e in selectors)==list(range(16))
+assert all(e['handle remapping']['map']==[{"key":"Data","value":"Parameter 65"}] for e in selectors)
+assert len([n for n in defs if n.startswith('CDGrooveNav')])==3
+expected=['Groove Rule','Pattern Division','Density','Selected Length','Pattern Swing','Pattern Accent','Pattern Humanize','Roll Amount','Preview BPM','Selected Pad','Selected Pattern On','Pattern Mode','Break Phrase','Break Gap Steps','Break Gaps','Break Placement']
+route=q['Screen Mode Q-Links']['map'][1]['Q-Links']
+assert [route[f'Q-Link {n}'] for n in [13,9,5,1,14,10,6,2,15,11,7,3,16,12,8,4]]==[65 if n=="Selected Pad" else ids[n] for n in expected]
+assert not any(ids[n] in route.values() for n in ['Velocity','Nudge','Chance','Ratchet'])
+print('16 pad overview selectors and generator-only Q-Link map passed')
 
 dice={name:value for name,value in defs.items() if name.startswith('CDDice')}
 assert len(dice)==68
@@ -71,7 +70,7 @@ for page_name in ('CDMain','CDPattern'):
  assert len(entries)==32
  for e in entries:
   assert list(map(int,e['bounds']['bounds'].split()))[2:]==[40,40]
-  assert len(e['bounds'].get('additionalInvalidatingHandles',[]))==(4 if page_name=='CDPattern' else 1)
+  assert len(e['bounds'].get('additionalInvalidatingHandles',[]))==(3 if page_name=='CDPattern' else 1)
 print('32 individual Dice commands, disabled hit surfaces and page/lock visibility passed')
 
 assert not any(e['componentData']['type']=='CDRoot' for e in sequence), 'Never reuse the full MAIN root as a conditional PATTERN overlay'
@@ -100,10 +99,10 @@ print('16 pattern touch knobs gate their own hit surface and never select a hidd
 
 assert 'CDBreak' not in defs and 'CDBreakHold' not in defs
 assert defs['CDBreakLane']['hideQLinkBounds'] is True
-assert len([name for name in defs if name.startswith('CDBreakStep')])==16
-assert len([name for name in defs if name.startswith('CDRhythmPage')])==6
-print('Global BREAK lane outside16drums; touch steps, independent Dice/lock; no separate tab')
+assert not any(name.startswith('CDBreakStep') for name in defs)
+assert not any(name.startswith('CDRhythmPage') for name in defs)
+print('Global BREAK choice page, independent Dice/lock; no step editing')
 
 assert defs["CDEndFill"]["hideQLinkBounds"] is True
-assert len([name for name in defs if name.startswith("CDRhythmPage")])==6
+assert not any(name.startswith("CDRhythmPage") for name in defs)
 print("END FILL touch page hides drum Q-Link guides and retains two bottom tabs")

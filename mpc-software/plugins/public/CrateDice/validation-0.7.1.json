@@ -1,0 +1,67 @@
+{
+  "version": "0.7.1",
+  "status": "0.7.1 public preview released; installed and verified on MPC XL",
+  "parameters": 2453,
+  "permanent_prefix": 2444,
+  "defaults": "OFF; own Dice activates last1beat/Sparse/Mixed",
+  "design": "PATTERN sixth selector END FILL; two bottom tabs retained; touch selectors and independent Dice/lock",
+  "engine": "worker-only bounded replacement after common cycle/manual edits and before BREAK filter; no process generation",
+  "native": [
+    "full UBSan regression suite passed",
+    "22460502 END FILL checks",
+    "135 pending/applied and concurrent5000knob/100Roll assertions",
+    "18 WAV/FX/state checks; live error6.70552e-8",
+    "32KiB render stack stress passed"
+  ],
+  "builds": [
+    "native",
+    "arm32",
+    "arm64"
+  ],
+  "host": "18PASS/1known state-normalizationWARN/0FAIL",
+  "sdk": "0errors/0warnings",
+  "skin": "runtime artwork/overlay/hit-target/hidden-QLink guards passed",
+  "verified": [
+    "Fill own Dice keeps all drum and BREAK seeds",
+    "locked Fill preserves applied seed and choices on global Roll",
+    "draft/applied Fill restore independently",
+    "old projects disable new Fill",
+    "length does not extend cycle",
+    "Kick and locked/ineligible drums retained",
+    "BREAK silences generated fill hits too"
+  ],
+  "limits": [
+    "physical Q-Link rotation and worst-case device CPU uncertified",
+    "native whole-project recall not tested; native plugin-preset recall tested",
+    "three chat demos rendered with native0.7.1pattern/FX engine on computer, not USB recordings"
+  ],
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "nvme",
+    "files_sha_matched": 761,
+    "original_content_preserved": 135,
+    "sd_accessed": false,
+    "restart": "not needed; unload/reload verified",
+    "native_preset_backup": "Endfillqa.xpl saved and restored",
+    "checks": [
+      "MAIN opens after new instance",
+      "END FILL touch page and six navigation selectors visible",
+      "generation choices remain pending until Dice",
+      "one-beat own Dice changes applied state",
+      "lock disables Dice; MIDI stays byte-identical",
+      "unlock applies pending two-beat Medium fill",
+      "4actualMIDIexports: unchanged before final2beats; all kick notes unchanged",
+      "actual stereoPCM24WAVexport nonzero",
+      "original owner kit restored; final one-beat Sparse Mixed fill applied",
+      "final shorter status caption fully visible; no drum Q-Link guides on Fill page"
+    ],
+    "personal_examples": "3portablekits plus3native-exportMIDI files in Content/Examples/END FILL Demos",
+    "screenshots": "design/device-0.7.1/end-fill.png"
+  },
+  "publication": {
+    "release": "crate-dice/v0.7.1",
+    "website": "https://kimswork.app/plugins/crate-dice/",
+    "record": "release-0.7.1.json"
+  }
+}

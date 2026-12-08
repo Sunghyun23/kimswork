@@ -53,14 +53,14 @@ inline void makeOneBarPadPatternInto(OneBarPerformancePattern&out,const PatternS
 }
 inline OneBarPerformancePattern makeOneBarPadPattern(const PatternSettings&g,const std::array<PadPatternSetting,16>&s,const std::array<Role,16>&r,uint16_t a,bool sixteen){OneBarPerformancePattern out;makeOneBarPadPatternInto(out,g,s,r,a,sixteen);return out;}
 // Repeat each lane at its own length, extending short lanes to the longest active lane.
-inline void makePadPatternInto(PerformancePattern&out,const PatternSettings&global,const std::array<PadPatternSetting,16>&settings,const std::array<Role,16>&roles,uint16_t available,bool sixteen,OneBarPerformancePattern&phrase){
- out.count=0;out.bars=1;
+inline void makePadPatternInto(PerformancePattern&out,const PatternSettings&global,const std::array<PadPatternSetting,16>&settings,const std::array<Role,16>&roles,uint16_t available,bool sixteen,OneBarPerformancePattern&phrase,int minimumBars=1){
+ out.count=0;out.bars=std::clamp(minimumBars,1,4);
  std::array<int,16> lengths{};std::array<bool,16> enabled{};
  std::array<bool,4> found{};
  for(int pad=0;pad<16;++pad){auto r=roles[pad];int group=r==Role::Kick?0:r==Role::Snare?1:(r==Role::ClosedHat||r==Role::Hat)?2:r==Role::Perc?3:-1;
   enabled[pad]=(available&(1u<<pad))&&(sixteen?(settings[pad].enabled&&settings[pad].rule>0&&r!=Role::Loop):(group>=0&&!found[size_t(group)]&&global.rules[size_t(group)]>0));
   if(!sixteen&&group>=0&&(available&(1u<<pad)))found[size_t(group)]=true;
-  lengths[pad]=std::clamp(settings[pad].bars,1,4);if(enabled[pad])out.bars=std::lcm(out.bars,lengths[pad]);
+  lengths[pad]=std::clamp(settings[pad].bars,1,4);if(enabled[pad])out.bars=std::max(out.bars,lengths[pad]);
  }
  for(int bar=0;bar<out.bars;++bar){auto local=settings;
   // A lane's local bar determines its seed, so a short phrase repeats exactly.

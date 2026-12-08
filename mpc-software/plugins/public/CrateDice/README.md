@@ -1,13 +1,13 @@
 # Crate Dice
 
-**0.7.1 public preview** · manufacturer **kim** · permanent UID **K5br**
+**0.8.0 public preview** · manufacturer **kim** · permanent UID **K5br**
 
-A folder-based 16-pad drum sampler, kit randomizer and touch pattern sequencer for MPC standalone. Bring your own WAV folders; no sample library is bundled.
+A folder-based 16-pad drum sampler, kit randomizer and automatic rhythm generator for MPC standalone. Bring your own WAV folders; no sample library is bundled.
 
 - Index up to 32 source folders recursively; constrain each drum by role and source.
 - Roll the kit or one sound. Independent sample and rhythm locks protect favorites.
-- Edit all 16 rhythm lanes across four pages, with individual 1/2/3/4-bar phrases.
-- Straight/dotted/triplet grids, manual density, short rolls, velocity, nudge, chance and ratchets.
+- Select all 16 drums in one GROOVE overview, with individual 1/2/3/4-bar phrases.
+- Straight/dotted/triplet divisions, manual density, short rolls, swing, accent and humanize.
 - Per-pad Normalize, Pan, Filter, Room Send and Distortion; separate master effects.
 - Save reference/portable sound kits. Export processed XPM sounds, MIDI rhythms or a full-FX WAV.
 
@@ -36,7 +36,7 @@ Back up your existing folder before upgrading. Merge program files while preserv
 1. Use **+ FOLDER → USE THIS FOLDER** to index your own WAV folder.
 2. Press **ROLL KIT** to fill unlocked pads. Select a pad and use **PLAY**, arrows or **CHOOSE**.
 3. Lock favorite sounds; individual Dice changes one pad only.
-4. Open **PATTERN**, use **ROLL PATTERN**, then edit its four visible lanes or select another pad page.
+4. Open **GROOVE**, select a drum, adjust its generator settings and press **ROLL PATTERN** or its individual die.
 5. Save a named sound kit, an MPC project for the complete pattern, or export XPM/MIDI/WAV.
 
 ## MAIN Q-Link banks
@@ -48,11 +48,11 @@ Back up your existing folder before upgrading. Merge program files while preserv
 | C MASTER FX | Compress | Distortion | Dust | Room |
 | D OUTPUT | Clipper | Output | — | — |
 
-A4 affects the selected drum; C2 affects the complete mix. Normalize targets −3 dBFS source peak with a 32x near-silence cap, without modifying original files. Dice preserves these settings. Each drum has its own held-pad Repeat switch/rate. Groove Swing/Accent/Humanize live on PATTERN.
+A4 affects the selected drum; C2 affects the complete mix. Normalize targets −3 dBFS source peak with a 32x near-silence cap, without modifying original files. Dice preserves these settings. Each drum has its own held-pad Repeat switch/rate. Groove Swing/Accent/Humanize live on GROOVE.
 
 Default C Major MIDI notes are `24,26,28,29,31,33,35,36,38,40,41,43,45,47,48,50`; optional Chromatic uses 36–51. The plugin receives MIDI notes, not physical pad identifiers. Incoming notes select and flash their pad. Normal hits are one-shots; held Repeat stops scheduling new hits on release.
 
-PATTERN banks: A Velocity/Nudge/Chance/Ratchet; B Rule/Swing/Accent/Humanize; C auxiliary Division/Density/Roll Amount/Length; D BPM/Mode/Enabled/Select Pad. Sample Dice and rhythm Dice are separate. Humanized steps remain displayed and erased at their logical cell addresses.
+GROOVE banks: **A RHYTHM** Rule / Division / Density / Length; **B FEEL** Swing / Accent / Humanize / Roll Amount; **C PLAY** Preview BPM / Select Pad / Enabled / Mode; **D BREAK** Phrase / Gap Steps / Max Gaps / Placement. Division, Density and Roll Amount apply to auxiliary sounds, not Kick/Snare. The rule proxy targets the selected drum (or its role group in legacy4PART mode). Settings remain pending until the relevant Dice operation. Sample Dice and rhythm Dice are separate.
 
 ## Export and recall
 
@@ -96,3 +96,19 @@ PATTERN → END FILL opens a touch page. Choose OFF / last ½ beat / 1 beat / 2 
 The fill replaces eligible target attacks in the end of the complete common cycle, rather than stacking extra notes. Only loaded, enabled, unlocked drum lanes participate; Kick and locked lanes remain intact. No eligible targets means no fill or deletion. The fill does not change lane lengths or extend the cycle. BREAK filters the final notes and has priority; existing room tails still behave as documented. MIDI and WAV use this same completed pattern. XPM/sound-kit export is unchanged. Direct drum edits in the fill window remain underneath the generated fill until it is disabled. Draft and applied choices persist separately in host state; older projects default to OFF.
 
 0.7.1 is installed and verified on MPC XL NVMe. See design/device-0.7.1 for actual touch, MIDI/WAV and file checks. The two bottom tabs and prior2444parameter IDs remain;9controls append (2453total). The sixth PATTERN selector opens END FILL; return using any drum page or BREAK. Drum Q-Link guides/edits and bar copy/paste/clear are hidden/guarded on the fill page.
+
+### Local 0.7.2: longest phrase sets the cycle
+
+This supersedes the older LCM cycle policy above. The active cycle is the longest enabled, loaded drum phrase or enabled nonempty BREAK phrase: 3 + 4 bars means **4 bars**, never12. Each shorter lane repeats its local phrase; its last repetition is cut at the maximum cycle boundary, where all lanes restart. END FILL occupies the selected last½/1/2beat of that cycle without extending it. Empty/disabled BREAK and disabled/missing drums do not extend playback. MIDI, WAV, step display and audio share the same length. Existing1/2/3/4 choices and2453parameter IDs remain unchanged; older out-of-range VIEW BAR values clamp to the new last bar.
+
+A longer BREAK phrase is included before generating drums so a2bar lane keeps its correct second-bar phase at bar4. Generation choices still wait for Dice; state recall recalculates the cycle using the revised longest-phrase policy. Public release/site remain0.7.1 until separately published.
+
+### New in 0.8.0: generator-focused GROOVE
+
+This supersedes the historical step-editor instructions above. The PATTERN tab becomes **GROOVE**. All16 drums are directly selectable in MPC pad order, each with a rhythm lock and individual die. Direct step cells, View Bar, note velocity/nudge/chance/ratchet editing and bar clipboard buttons are removed from the UI and Q-Link map. Physical drum input still selects the corresponding sound; no pad step-entry mode is added.
+
+**GROOVE / END FILL / BREAK** select the three views. BREAK is configured with phrase length, gap size, maximum gaps and placement, plus Enabled, lock and its own Dice. END FILL keeps its existing choices and acts at the end of the longest active phrase. PREVIEW, FOLLOW HOST, EXPORT and ROLL PATTERN remain on the bottom row. Existing manual-note and BREAK-mask project data are retained for recall; the editor-only parameters remain in their original positions for compatibility, but are no longer exposed. The first2453 IDs remain unchanged; three navigation/proxy parameters append (2456total). Existing notes do not regenerate just because the new UI is opened.
+
+See validation.json and design/device-0.8.0 for automated and actual MPC verification limits.
+
+0.8.0 also avoids scanning all2,456dirty flags on every unchanged host parameter read. The native245,600-read benchmark improved from377.357ms to0.433ms; cached UI selection still delivers through host idle with12notifications. This is not a measured device-FPS improvement. Final NVMe691files match hashes and194personalContent files remain intact; latest owner state was saved/restored asLagqa.xpl.

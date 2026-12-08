@@ -2,7 +2,7 @@
 #define CRATE_DICE_PATTERN_TEST
 #include "../src/CrateDice.cpp"
 #include <iostream>
-static_assert(crate::FillLength==2444&&crate::Count==2453,"Public parameter prefix must remain unchanged");
+static_assert(crate::FillLength==2444&&crate::GrooveRule==2453&&crate::Count==2456,"Public parameter prefix must remain unchanged");
 int main(){auto root=crate::fs::temp_directory_path()/("crate-pending-"+std::to_string(std::random_device{}()));int checks=0;
  try{crate::fs::create_directories(root);auto sample=root/"pulse.wav";{std::ofstream f(sample,std::ios::binary);auto word=[&](uint32_t v,int n){for(int i=0;i<n;++i)f.put(char(v>>(i*8)));};f<<"RIFF";word(36+2048,4);f<<"WAVEfmt ";word(16,4);word(1,2);word(1,2);word(44100,4);word(88200,4);word(2,2);word(16,2);f<<"data";word(2048,4);for(int i=0;i<1024;++i)word(6000,2);}
  auto kit=crate::emptyKit();for(int i=0;i<3;++i)kit.pads[i].sample=sample;kit.pads[2].role=crate::Role::ClosedHat;crate::saveKit(kit,root/"Kit.cdkit");setenv("MPC_PLUGIN_FOLDER",root.c_str(),1);setenv("CRATE_DICE_KIT",(root/"Kit.cdkit").c_str(),1);setenv("CRATE_DICE_TEST_MODE","1",1);unsetenv("CRATE_DICE_METADATA");
@@ -32,5 +32,29 @@ int main(){auto root=crate::fs::temp_directory_path()/("crate-pending-"+std::to_
  p->set(crate::FillLock,0);roll(crate::FillRoll);check(p->testActive(crate::FillLength)==3&&p->testActive(crate::FillAmount)==2,"Unlocked Fill Dice applies choices");
  p->set(crate::FillLength,1);settle();p->beginHostSave();auto fillstate=p->internalSaveState();p->endHostSave();roll(crate::FillRoll);check(p->loadState(fillstate.data(),fillstate.size()),"Fill project state restore");settle();check(p->getInt(crate::FillLength)==1&&p->testActive(crate::FillLength)==3,"Fill draft/applied states stay separate on recall");
  roll(crate::FillPage);check(p->getBool(crate::FillEditor)&&!p->getBool(crate::BreakEditor),"Fill navigation excludes BREAK page");auto fswing=p->get(crate::PatternSwing);p->set(crate::PatternSwing,61);check(p->get(crate::PatternSwing)==fswing,"Fill page guards hidden drum Q-Link");roll(crate::BreakPageCmd0+4);check(!p->getBool(crate::FillEditor)&&p->getBool(crate::BreakEditor),"BREAK closes Fill page");roll(crate::BreakPageCmd0);p->set(crate::FillLength,0);roll(crate::PatternRoll);check(p->testActive(crate::FillLength)==0,"Roll can disable Fill without automatically re-enabling it");
+ // Longest active phrase replaces the former LCM; saved out-of-range views clamp.
+ p->set(crate::BreakTrackOn,0);for(int i=0;i<3;++i){p->set(crate::PatternLength0+i,3);roll(crate::LaneRoll0+i);}check(p->testBreakPlan().bars==3,"three-bar drums stay three bars without BREAK");
+ p->set(crate::BreakTrackLength,2);roll(crate::BreakRoll);check(p->testBreakPlan().bars==4,"three-bar drums plus four-bar BREAK must be four, not twelve");
+ p->set(crate::PatternBar,11);settle();check(p->getInt(crate::PatternBar)==3,"saved twelve-bar view clamps to final fourth bar");
+ p->set(crate::FillLength,2);roll(crate::FillRoll);check(p->testBreakPlan().bars==4,"END FILL never extends longest active cycle");
+ // Generator-only UI proxies preserve old IDs and keep changes pending until Roll.
+ roll(crate::GrooveHome);p->set(65,3);p->set(crate::PatternMode,1);settle();
+ const auto previousRule=p->getInt(id+2);const auto nextRule=(previousRule+1)%4;
+ auto generated=p->testFingerprint();p->set(crate::GrooveRule,nextRule);settle();
+ check(p->getInt(id+2)==nextRule,"Groove Rule targets selected lane");
+ check(p->testFingerprint()==generated,"Groove Rule remains pending until Roll");
+ check(p->getInt(crate::GrooveBank)==0,"Rule shows Rhythm controls");
+ p->set(crate::PatternHumanize,23);settle();check(p->getInt(crate::GrooveBank)==1,"Humanize shows Feel controls");
+ p->set(crate::PatternTempo,107);settle();check(p->getInt(crate::GrooveBank)==2,"Tempo shows Play controls");
+ p->set(65,2);settle();check(p->getInt(crate::GrooveBank)==2,"Selecting a pad preserves visible control bank");
+ p->set(crate::PatternMode,0);settle();p->set(crate::GrooveRule,1);settle();
+ check(p->getInt(crate::PatternRule0+1)==1,"Legacy mode selected snare routes its own global rule");
+ p->set(crate::PatternEnabledProxy,0);settle();check(p->getInt(crate::PatternRule0+1)==0,"Legacy enabled switch turns selected group off");
+ p->set(crate::PatternEnabledProxy,1);settle();check(p->getInt(crate::PatternRule0+1)>0,"Legacy enabled switch restores selected group");
+ roll(crate::FillPage);auto hiddenRule=p->get(crate::GrooveRule),hiddenLength=p->get(crate::BreakTrackLength);
+ p->set(crate::GrooveRule,3);p->set(crate::BreakTrackLength,(int(hiddenLength)+1)%4);settle();
+ check(p->get(crate::GrooveRule)==hiddenRule&&p->get(crate::BreakTrackLength)==hiddenLength,"Fill guards hidden Groove and Break Q-Links");
+ roll(crate::GrooveHome);check(!p->getBool(crate::FillEditor)&&!p->getBool(crate::BreakEditor)&&p->getInt(65)==2,"Groove navigation exits subpages and preserves selected pad");
+ p->set(crate::BreakTrackLength,(int(hiddenLength)+1)%4);settle();check(p->getInt(crate::GrooveBank)==3,"Break Q-Link reveals Break controls");
  settle();p.reset();crate::fs::remove_all(root);std::cout<<checks<<" pending/applied, 5000 knob sweeps, concurrent audio, recall and 100 Roll stress checks passed\n";return 0;
  }catch(const std::exception&e){std::cerr<<e.what()<<'\n';crate::fs::remove_all(root);return 1;}}

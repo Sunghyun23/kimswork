@@ -284,94 +284,44 @@ for key in ['Repeat Rate','Rate']:
  replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
 replacements.append(O(('key',H('Repeat')),('value',['Off','On'])))
 tab=O(('version',3),('tabName','MAIN'),('fnKeyIndex',0),('fnKeySubIndex',0),('qlinkBoundsData',['941 409 314 113']*4),('componentName','CDRoot'),('initialSize','0 0 1280 628'),('scale',1.0))
-# Soulfi-inspired step editor: four lanes, 16 native-size touch cells, independent phrase lengths.
+# Generator-focused GROOVE: no step cells, note clipboard or bar editor.
 logo=Image.new('RGBA',(56,44));d=ImageDraw.Draw(logo);d.ellipse((13,5,43,35),outline='#c5eaf3',width=2);d.ellipse((2,16,54,29),outline='#82d7e8',width=2);d.ellipse((44,6,50,12),fill='#74f0f5');save(logo,'seq-orbit.png')
-patternUI=[panel('0 0 1280 628','plain'),img('seq-orbit.png','20 5 56 44'),heading('CRATE DICE / PATTERN','88 5 470 45',28),heading('VIEW BAR','618 8 120 36',18),label('','1120 8 142 36',16,H('Cycle Length'))]
-# Show four cycle bars at a time, with local page arrows for 3/4-bar polymeters.
-for group in range(3):
- gate='RangedEnabling/'+str(group*4)+'/'+str(group*4+3)+'/12/'+H('View Bar')
- for offset in range(4):
-  i=group*4+offset;b=f'{748+offset*75} 6 66 40'
-  entry=radio(str(i+1),i,12,'View Bar',b)
-  entry=conditional(entry,'RangedEnabling/'+str(i+1)+'/1023/1024/'+H('Cycle Length'))
-  patternUI.append(conditional(entry,gate))
- if group:patternUI.append(conditional(radio('<',group*4-1,12,'View Bar','676 6 56 40'),gate))
- if group<2:
-  entry=conditional(radio('>',group*4+4,12,'View Bar','1060 6 56 40'),'RangedEnabling/'+str(group*4+5)+'/1023/1024/'+H('Cycle Length'))
-  patternUI.append(conditional(entry,gate))
-for i in range(6):
- name='CDRhythmPage'+str(i);key='Open End Fill' if i==5 else 'Rhythm Page '+str(i);local='Local/2/rhythmPage'+str(i);text='END FILL' if i==5 else 'BREAK' if i==4 else 'PADS '+str(i*4+1)+' - '+str(i*4+4);lit='Fill Editor' if i==5 else 'Rhythm Page Lit '+str(i)
- surface=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','ResetOnGestureEnd/'+local))
- define(name,[g.entry('selected page','Button',g.button_data(plate(198,44,'selected'),plate(198,44),1,1),'0 0 198 44','No','Show','Always',remap=[('Data',H(lit))]),heading(text,'0 0 198 44',20),g.entry('page touch','Slider',surface,'0 0 198 44','No','Show','Always')],[g.action('Mouse Down','Toggle Switch',H(key),'')]);patternUI.append(inst(name,f'{20+i*208} 57 198 44'))
+patternUI=[panel('0 0 1280 628','plain'),img('seq-orbit.png','20 5 56 44'),heading('CRATE DICE / GROOVE','88 5 650 45',28),label('','1040 8 220 36',20,H('Cycle Length'))]
+for title,key,lit,x in [('GROOVE','Open Groove','Rhythm Page Lit 0',20),('END FILL','Open End Fill','Fill Editor',436),('BREAK','Rhythm Page 4','Break Editor',852)]:
+ name='CDGrooveNav'+str(x);local='Local/2/grooveNav'+str(x);surface=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','ResetOnGestureEnd/'+local))
+ define(name,[g.entry('selected view','Button',g.button_data(plate(406,44,'selected'),plate(406,44),1,1),'0 0 406 44','No','Show','Always',remap=[('Data',H(lit))]),heading(title,'0 0 406 44',22),g.entry('view touch','Slider',surface,'0 0 406 44','No','Show','Always')],[g.action('Mouse Down','Toggle Switch',H(key),'')]);patternUI.append(inst(name,f'{x} 57 406 44'))
 regularStart=len(patternUI)
-
-for i in range(16):patternUI.append(heading(str(i+1),f'{324+i*58} 105 54 25',17))
-# Velocity height is data-driven, not a decorative equalizer glyph.
-strip=Image.new('RGBA',(54,54*128))
-for frame in range(128):
- cell=Image.open(out/plate(54,54)).convert('RGBA');d=ImageDraw.Draw(cell)
- if frame:
-  height=max(3,round(40*frame/127));d.rounded_rectangle((10,47-height,44,47),3,fill='#51dbe8');d.rounded_rectangle((1,1,53,52),5,outline='#3c9eae',width=1)
- strip.alpha_composite(cell,(0,frame*54))
-save(strip,'seq-velocity.png')
-sel=Image.new('RGBA',(54,54));ImageDraw.Draw(sel).rounded_rectangle((1,1,53,52),5,outline='#f1bd67',width=3);save(sel,'seq-selection.png')
-def dynamicCommand(key,handle,b,size=20):
- entry=button('',key,b);typ=next(v for k,v in next(v for k,v in entry if k=='componentData') if k=='type');definition=next(v for k,v in next(d for d in defs if next(v for k,v in d if k=='key')==typ) if k=='value');parts=next(v for k,v in definition if k=='componentsData');x,y,w,h=map(int,b.split());parts.insert(-1,label('',f'6 0 {w-12} {h}',size,handle,left=True));return entry
-# Explicit local choices avoid the host's unrelated generic browser overlay.
 for row in range(4):
- y=132+row*70;patternUI.append(panel(f'20 {y} 1240 66'))
- # Direct Selected Pad binding works without a note edit, and lights the row title.
- for page in range(4):
-  name=f'CDLaneSelect{page}_{row}'
-  define(name,[g.entry('selected lane','Button',g.button_data(plate(178,24,'selected'),plate(178,24),page*4+row,16),'0 0 178 24','No','Show','Always',remap=[('Data','Parameter 65')]),label('','6 0 166 24',18,H('Lane Title '+str(row)),left=True),g.entry('select lane hit','Button',g.button_data('hit.png','hit.png',page*4+row,16),'0 0 178 24','No','Show','Always',remap=[('Data','Parameter 65')])])
-  patternUI.append(conditional(inst(name,f'24 {y} 178 24'),'IndexedEnabling/'+str(page)+'/4/'+H('Pad Page')))
- # Direct, touch-sized 1/2/4-bar choices; no native MenuOverlay dispatch.
- for column,length in enumerate([0,1,3,2]):
-  patternUI.append(radio(str([1,2,4,3][length]),length,4,'Lane Length '+str(row),f'{24+column*44} {y+24} 42 42'))
- patternUI.append(g.entry('lane lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'210 {y+9} 48 48','No','Show','Always',remap=[('Data',H('Lane Lock '+str(row)))]))
- for page in range(4):
-  for entry in diceButton('Roll Lane '+str(page*4+row+1),'Pattern Pad Lock '+str(page*4+row+1),f'264 {y+13} 40 40'):
-   patternUI.append(conditional(entry,'IndexedEnabling/'+str(page)+'/4/'+H('Pad Page')))
- for col in range(16):
-  cell=row*16+col;x=324+col*58
-  children=[img('seq-velocity.png','0 0 54 54',H('Cell Level '+str(cell)),128),conditional(img('seq-selection.png','0 0 54 54'),'IndexedEnabling/1/2/'+H('Pattern Cell '+str(cell)))]
-  children.append(g.entry('step touch','Button',g.button_data('hit.png','hit.png',1,1),'0 0 54 54','No','Show','Always',remap=[('Data',H('Edit Cell '+str(cell)))]))
-  name='CDStepCell'+str(cell);define(name,children);patternUI.append(inst(name,f'{x} {y+6} 54 54'))
-for col in range(16):patternUI.append(conditional(panel(f'{324+col*58} 410 54 4','amber'),'IndexedEnabling/'+str(col+1)+'/17/'+H('Pattern Step')))
-patternUI.append(label('','20 417 502 38',20,H('Edit Context'),left=True))
-for i,title in enumerate(['A STEP','B GROOVE','C LANE','D MORE']):patternUI.append(radio(title,i,4,'Edit Bank',f'{548+i*178} 417 170 40'))
-banks=[(['VELOCITY','NUDGE','CHANCE','RATCHET'],['Velocity','Nudge','Chance','Ratchet']),(['RULE','SWING','ACCENT','HUMANIZE'],['Pattern Rule Q 1','Pattern Swing','Pattern Accent','Pattern Humanize']),(['DIVISION','DENSITY','ROLL AMOUNT','LENGTH'],['Pattern Division','Density','Roll Amount','Selected Length']),(['PREVIEW BPM','MODE','ENABLED','SELECT PAD'],['Preview BPM','Pattern Mode','Selected Pattern On','Selected Pad'])]
+ for col in range(4):
+  pad=(3-row)*4+col;x=14+col*225;y=110+row*80;w=219;h=70
+  patternUI.extend([g.entry('groove pad artwork','Button',g.button_data(plate(w,h,'selected'),plate(w,h),pad,16),f'{x} {y} {w} {h}','No','Show','Always',remap=[('Data','Parameter 65')]),img('role-'+str(pad)+'.png',f'{x} {y} 219 36',H('Role Frame '+str(pad+1)),16),label('',f'{x+108} {y+36} 36 26',16,H('Pattern Pad On '+str(pad+1)),left=True),label('',f'{x+145} {y+36} 70 26',16,H('Pattern Length '+str(pad+1)))])
+  patternUI.append(g.entry('select groove pad','Button',g.button_data('hit.png','hit.png',pad,16),f'{x} {y} {w} {h}','No','Show','Always',remap=[('Data','Parameter 65')]))
+  patternUI.append(g.entry('rhythm lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),f'{x+8} {y+8} 48 48','No','Show','Always',remap=[('Data',H('Pattern Pad Lock '+str(pad+1)))]))
+  patternUI.extend(diceButton('Roll Lane '+str(pad+1),'Pattern Pad Lock '+str(pad+1),f'{x+62} {y+12} 40 40'))
+  patternUI.append(conditional(panel(f'{x+110} {y+62} 102 6','amber'),'IndexedEnabling/1/2/'+H('Pad Activity '+str(pad+1))))
+patternUI.extend([panel('928 110 338 310'),label('','940 119 314 35',24,'Parameter 376'),radio('ENABLED',1,1,'Selected Pattern On','941 164 314 42'),radio('16 PADS',1,2,'Pattern Mode','941 216 151 42'),radio('4 PART',0,2,'Pattern Mode','1100 216 155 42'),heading('RULE','941 278 110 30',18),label('','1055 278 200 30',22,H('Groove Rule')),heading('LENGTH','941 323 110 30',18),label('','1055 323 200 30',22,H('Selected Length')),heading('SET, THEN ROLL.','941 372 314 28',19)])
+for i,title in enumerate(['A RHYTHM','B FEEL','C PLAY','D BREAK']):patternUI.append(radio(title,i,4,'Groove Bank',f'{14+i*312} 430 304 40'))
+banks=[(['RULE','DIVISION','DENSITY','LENGTH'],['Groove Rule','Pattern Division','Density','Selected Length']),(['SWING','ACCENT','HUMANIZE','ROLL AMOUNT'],['Pattern Swing','Pattern Accent','Pattern Humanize','Roll Amount']),(['PREVIEW BPM','SELECT PAD','ENABLED','MODE'],['Preview BPM','Selected Pad','Selected Pattern On','Pattern Mode']),(['PHRASE','GAP / STEPS','MAX GAPS','PLACEMENT'],['Break Phrase','Break Gap Steps','Break Gaps','Break Placement'])]
 for bank,(titles,keys) in enumerate(banks):
  children=[]
  for i,(title,key) in enumerate(zip(titles,keys)):
-  x=20+i*312;children.extend([heading(title,f'{x+76} 468 218 26',18),boundKnob(title,65 if key=='Selected Pad' else key,f'{x+12} 487 48 48',True,'IndexedEnabling/'+str(bank)+'/4/'+H('Edit Bank')),label('',f'{x+76} 500 218 40',25,'Parameter 65' if key=='Selected Pad' else H(key))])
- if bank==2:
-  lengthControls=children[-3:];define('CDLaneAux',children[:-3])
-  anchor=[heading('KICK / SNARE: EDIT RULE IN B GROOVE','20 475 920 50',22)]
-  define('CDLaneAnchor',anchor,hide=True)
-  children=[conditional(inst('CDLaneAux','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Auxiliary Lane')),conditional(inst('CDLaneAnchor','0 0 1280 628'),'IndexedEnabling/0/2/'+H('Auxiliary Lane'))]+lengthControls
- define('CDStepBank'+str(bank),children);patternUI.append(conditional(inst('CDStepBank'+str(bank),'0 0 1280 628'),'IndexedEnabling/'+str(bank)+'/4/'+H('Edit Bank')))
-for index in range(regularStart,len(patternUI)):
- patternUI[index]=conditional(conditional(patternUI[index],'IndexedEnabling/0/2/'+H('Break Editor')),'IndexedEnabling/0/2/'+H('Fill Editor'))
-breakRow=[heading('BREAK','24 132 178 24',20),radio('ENABLED',1,1,'Break Lane On','24 162 174 42'),g.entry('break lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),'210 141 48 48','No','Show','Always',remap=[('Data',H('Break Lane Lock'))])]
-breakRow.extend(diceButton('Roll Break','Break Lane Lock','264 145 40 40'))
-for step in range(16):
- x=324+step*58;breakRow.append(heading(str(step+1),f'{x} 105 54 25',17))
- name='CDBreakStep'+str(step);pressed='Local/2/breakStep'+str(step)
- surface=O(('version',2),('sliderType','ColourBar'),('direction','Horizontal'),('backgroundColour','00000000'),('outlineColour','00000000'),('valueColour','00000000'),('isBipolar',False),('handleName','ResetOnGestureEnd/'+pressed))
- define(name,[g.entry('mute step','Button',g.button_data(plate(54,54,'amber'),plate(54,54),1,1),'0 0 54 54','No','Show','Always',remap=[('Data',H('Break Cell '+str(step)))]),g.entry('step touch','Slider',surface,'0 0 54 54','No','Show','Always')],[g.action('Mouse Down','Toggle Switch',H('Break Tap '+str(step)),'')]);breakRow.append(inst(name,f'{x} 138 54 54'))
- breakRow.append(conditional(panel(f'{x} 198 54 4','amber'),'IndexedEnabling/'+str(step+1)+'/17/'+H('Pattern Step')))
-breakRow.extend([label('','20 225 1240 36',21,H('Break Context'),left=True),heading('LIT STEPS SILENCE ALL DRUMS. TOUCH TO ADD OR REMOVE.','20 267 1240 36',22),heading('PHRASE LENGTH','20 322 1240 28',20)])
-for column,index in enumerate([0,1,3,2]):breakRow.append(radio(str([1,2,4,3][index])+' BAR',index,4,'Break Phrase',f'{20+column*150} 358 142 44'))
+  x=20+i*312;items=[heading(title,f'{x+76} 478 218 25',18),boundKnob(title,65 if key=='Selected Pad' else key,f'{x+12} 490 48 48',True,'IndexedEnabling/'+str(bank)+'/4/'+H('Groove Bank')),label('',f'{x+76} 505 218 36',24,'Parameter 65' if key=='Selected Pad' else H(key))]
+  if bank==0 and i in (1,2) or bank==1 and i==3:
+   for item in items:children.append(conditional(item,'IndexedEnabling/1/2/'+H('Auxiliary Lane')))
+   children.append(conditional(heading('—',f'{x+76} 505 218 36',24),'IndexedEnabling/0/2/'+H('Auxiliary Lane')))
+  else:children.extend(items)
+ define('CDGrooveBank'+str(bank),children);patternUI.append(conditional(inst('CDGrooveBank'+str(bank),'0 0 1280 628'),'IndexedEnabling/'+str(bank)+'/4/'+H('Groove Bank')))
+for index in range(regularStart,len(patternUI)):patternUI[index]=conditional(conditional(patternUI[index],'IndexedEnabling/0/2/'+H('Break Editor')),'IndexedEnabling/0/2/'+H('Fill Editor'))
+breakRow=[heading('BREAK','20 124 1240 42',30),heading('SHORT GAPS, GENERATED WITHOUT EDITING STEPS.','20 174 1240 36',22),label('','20 220 1240 32',21,H('Break Context'),left=True),radio('ENABLED',1,1,'Break Lane On','20 270 246 44'),g.entry('break lock','Button',g.button_data('lock-on.png','lock-off.png',1,1),'282 268 48 48','No','Show','Always',remap=[('Data',H('Break Lane Lock'))])]
+breakRow.extend(diceButton('Roll Break','Break Lane Lock','342 272 40 40'));breakRow.append(heading('ROLL BREAK ONLY','396 275 360 36',20));breakRow.append(heading('PHRASE LENGTH','20 332 1240 28',20))
+for column,index in enumerate([0,1,3,2]):breakRow.append(radio(str([1,2,4,3][index])+' BAR',index,4,'Break Phrase',f'{20+column*150} 370 142 44'))
 for column,(title,key) in enumerate([('GAP SIZE / STEPS','Break Gap Steps'),('MAX GAPS / ONE PER BAR','Break Gaps'),('PLACEMENT','Break Placement')]):
- x=20+column*416;breakRow.append(heading(title,f'{x} 430 400 28',20))
+ x=20+column*416;breakRow.append(heading(title,f'{x} 438 400 28',20))
  if column<2:
-  for choice in range(4):breakRow.append(radio(str(choice+1),choice,4,key,f'{x+choice*98} 468 90 44'))
+  for choice in range(4):breakRow.append(radio(str(choice+1),choice,4,key,f'{x+choice*98} 476 90 44'))
  else:
-  for choice,title in enumerate(['PHRASE END','RANDOM']):breakRow.append(radio(title,choice,2,key,f'{x+choice*200} 468 192 44'))
-# Touch sequencer: hide drum Q-Link guides; the engine guards their hidden edits.
-define('CDBreakLane',breakRow,hide=True)
-patternUI.append(conditional(inst('CDBreakLane','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Break Editor')))
+  for choice,title in enumerate(['PHRASE END','RANDOM']):breakRow.append(radio(title,choice,2,key,f'{x+choice*200} 476 192 44'))
+define('CDBreakLane',breakRow,hide=True);patternUI.append(conditional(inst('CDBreakLane','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Break Editor')))
 replacements.append(O(('key',H('Break Gap Steps')),('value',['1','2','3','4'])))
 replacements.append(O(('key',H('Break Gaps')),('value',['1','2','3','4'])))
 fillUI=[heading('END FILL','20 124 1240 42',30),heading('A SHORT VARIATION AT THE END OF THE COMPLETE PATTERN.','20 174 1240 36',22),label('','20 220 1240 32',21,H('Fill Context'),left=True),heading('LENGTH','20 278 390 30',22),heading('AMOUNT','440 278 390 30',22),heading('INSTRUMENTS','860 278 398 30',22)]
@@ -385,17 +335,14 @@ fillUI.append(heading('KICK + LOCKED DRUMS STAY. BREAK TAKES PRIORITY.','440 518
 define('CDEndFill',fillUI,hide=True)
 patternUI.append(conditional(inst('CDEndFill','0 0 1280 628'),'IndexedEnabling/1/2/'+H('Fill Editor')))
 patternUI.append(label('','20 548 1240 24',17,H('Status'),left=True))
-for title,key,b,kind in [('PREVIEW','Pattern Preview','20 579 166 44','dark'),('FOLLOW HOST','Follow Host','198 579 194 44','dark'),('COPY','Copy Bar','404 579 100 44','dark'),('PASTE','Paste Bar','512 579 100 44','dark'),('CLEAR BAR','Clear Bar','624 579 120 44','dark'),('EXPORT','Export Menu','756 579 204 44','dark'),('ROLL PATTERN','Roll Pattern','972 579 286 44','amber')]:
+for title,key,b,kind in [('PREVIEW','Pattern Preview','20 579 236 44','dark'),('FOLLOW HOST','Follow Host','268 579 236 44','dark'),('EXPORT','Export Menu','640 579 300 44','dark'),('ROLL PATTERN','Roll Pattern','952 579 306 44','amber')]:
  if key in ('Pattern Preview','Follow Host'):patternUI.append(radio(title,1,1,key,b))
- else:
-  entry=button(title,key,b,kind)
-  if key in ('Copy Bar','Paste Bar','Clear Bar'):entry=conditional(entry,'IndexedEnabling/0/2/'+H('Fill Editor'))
-  patternUI.append(entry)
+ else:patternUI.append(button(title,key,b,kind))
 for view in range(1,10):
  modal='CDExportMenu' if view==9 else ('CDSide'+str(view) if view in (3,7,8) else ('CDForm'+str(view) if view in (5,6) else 'CDList'+str(view)))
  patternUI.append(conditional(inst(modal,'0 0 1280 628'),'IndexedEnabling/'+str(view)+'/10/'+H('View')))
 define('CDPattern',patternUI)
-patternTab=O(('version',3),('tabName','PATTERN'),('fnKeyIndex',1),('fnKeySubIndex',0),('qlinkBoundsData',['20 465 1240 80']*4),('componentName','CDPattern'),('initialSize','0 0 1280 628'),('scale',1.0))
+patternTab=O(('version',3),('tabName','GROOVE'),('fnKeyIndex',1),('fnKeySubIndex',0),('qlinkBoundsData',['20 476 1240 66']*4),('componentName','CDPattern'),('initialSize','0 0 1280 628'),('scale',1.0))
 for key in ['Kick Rule','Snare Rule','Hat Rule','Perc Rule','Pattern Rule Q 1']:replacements.append(O(('key',H(key)),('value',['Off','Sparse','Groove','Busy'])))
 for key in ['Hat Division','Pattern Division']:replacements.append(O(('key',H(key)),('value',['1/4','1/4T','1/4 DOT','1/8','1/8T','1/8 DOT','1/16','1/16T','1/16 DOT','1/32','1/32T','1/32 DOT','1/64','1/64T','1/64 DOT'])))
 for row in range(4):replacements.append(O(('key',H('Lane Length '+str(row))),('value',['1 BAR','2 BARS','4 BARS','3 BARS'])))
@@ -406,7 +353,7 @@ for number,key in zip([13,9,5,1],['Level','Tune','Decay','Pad Dist']):q[number]=
 for number,key in zip([14,10,6,2,15,11,7,3,16,12],['Rate','Pan','Filter','Room Send','Compress','Distortion','Dust','Room','Clipper','Output']):q[number]=names[key]
 qlinks=O(('version',4),('info',O(('version',1),('type','CompleteDescription'))),('Screen Mode Q-Links',O(('version',4),('map',[O(('Tab',1),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))]))),('Program Mode Q-Links',O(*[(f'Q-Link {k}',v)for k,v in q.items()])))
 patternQ={i:-1 for i in range(1,17)}
-for number,key in zip([13,9,5,1,14,10,6,2,15,11,7,3,16,12,8,4],['Velocity','Nudge','Chance','Ratchet','Pattern Rule Q 1','Pattern Swing','Pattern Accent','Pattern Humanize','Pattern Division','Density','Roll Amount','Selected Length','Preview BPM','Pattern Mode','Selected Pattern On','Selected Pad']):patternQ[number]=65 if key=='Selected Pad' else names[key]
+for number,key in zip([13,9,5,1,14,10,6,2,15,11,7,3,16,12,8,4],['Groove Rule','Pattern Division','Density','Selected Length','Pattern Swing','Pattern Accent','Pattern Humanize','Roll Amount','Preview BPM','Selected Pad','Selected Pattern On','Pattern Mode','Break Phrase','Break Gap Steps','Break Gaps','Break Placement']):patternQ[number]=65 if key=='Selected Pad' else names[key]
 page=next(v for k,v in qlinks if k=='Screen Mode Q-Links');maps=next(v for k,v in page if k=='map');maps.append(O(('Tab',2),('SubTab',1),('Bank Direction','Column'),('Q-Links',O(*[(f'Q-Link {k}',v)for k,v in patternQ.items()]))))
 (out/'TUI.json').write_text(g.dump_json(tui)+'\n');(out/'Q-Links.json').write_text(g.dump_json(qlinks)+'\n')
 print('Crate Dice MAIN, paged browsers, forms and native-size assets:',out)

@@ -1,67 +1,76 @@
 {
-  "version": "0.7.1",
-  "status": "0.7.1 public preview released; installed and verified on MPC XL",
-  "parameters": 2453,
-  "permanent_prefix": 2444,
-  "defaults": "OFF; own Dice activates last1beat/Sparse/Mixed",
-  "design": "PATTERN sixth selector END FILL; two bottom tabs retained; touch selectors and independent Dice/lock",
-  "engine": "worker-only bounded replacement after common cycle/manual edits and before BREAK filter; no process generation",
-  "native": [
-    "full UBSan regression suite passed",
-    "22460502 END FILL checks",
-    "135 pending/applied and concurrent5000knob/100Roll assertions",
-    "18 WAV/FX/state checks; live error6.70552e-8",
-    "32KiB render stack stress passed"
-  ],
+  "version": "0.8.0",
+  "status": "0.8.0 release candidate; owner authorized publication",
+  "parameters": 2456,
+  "permanent_prefix": 2453,
+  "identity": {
+    "vendor": "kim",
+    "uid": "K5br"
+  },
   "builds": [
     "native",
     "arm32",
     "arm64"
   ],
-  "host": "18PASS/1known state-normalizationWARN/0FAIL",
-  "sdk": "0errors/0warnings",
-  "skin": "runtime artwork/overlay/hit-target/hidden-QLink guards passed",
-  "verified": [
-    "Fill own Dice keeps all drum and BREAK seeds",
-    "locked Fill preserves applied seed and choices on global Roll",
-    "draft/applied Fill restore independently",
-    "old projects disable new Fill",
-    "length does not extend cycle",
-    "Kick and locked/ineligible drums retained",
-    "BREAK silences generated fill hits too"
-  ],
-  "limits": [
-    "physical Q-Link rotation and worst-case device CPU uncertified",
-    "native whole-project recall not tested; native plugin-preset recall tested",
-    "three chat demos rendered with native0.7.1pattern/FX engine on computer, not USB recordings"
+  "host": "18 PASS / 1 known state-normalization WARN / 0 FAIL",
+  "sdk": "0 errors / 0 warnings",
+  "tests": [
+    "Full UBSan regression suite passed",
+    "151 pending/recall checks including 5000 draft knob sweeps and concurrent audio",
+    "Generator proxy/legacy group/hidden-page guards and bank selection passed",
+    "Skin image sizing, direct16pad selection, exact16QLink mapping and removed step editor contract passed",
+    "Longest active phrase, END FILL, BREAK, FX, XPM, WAV, MIDI regression suite passed"
   ],
   "device": {
     "model": "MPC XL",
     "os": "3.10.1.12",
     "drive": "nvme",
-    "files_sha_matched": 761,
-    "original_content_preserved": 135,
+    "files_sha_matched": 691,
+    "content_files_preserved": 194,
     "sd_accessed": false,
-    "restart": "not needed; unload/reload verified",
-    "native_preset_backup": "Endfillqa.xpl saved and restored",
-    "checks": [
-      "MAIN opens after new instance",
-      "END FILL touch page and six navigation selectors visible",
-      "generation choices remain pending until Dice",
-      "one-beat own Dice changes applied state",
-      "lock disables Dice; MIDI stays byte-identical",
-      "unlock applies pending two-beat Medium fill",
-      "4actualMIDIexports: unchanged before final2beats; all kick notes unchanged",
-      "actual stereoPCM24WAVexport nonzero",
-      "original owner kit restored; final one-beat Sparse Mixed fill applied",
-      "final shorter status caption fully visible; no drum Q-Link guides on Fill page"
+    "restart": "none; unloaded and reloaded only",
+    "native_backup": "Grooveqa.xpl and newer Lagqa.xpl saved/restored",
+    "verified": [
+      "MAIN loads first",
+      "GROOVE replaces PATTERN",
+      "All16 drum selectors and independent rhythm locks/Dice visible",
+      "Kick/Hat selection updates selected drum",
+      "A/B/C/D control groups switch",
+      "BREAK and END FILL render without underlying knobs or grid",
+      "Export menu opens and native MIDI saved as Pattern-1-9.mid"
     ],
-    "personal_examples": "3portablekits plus3native-exportMIDI files in Content/Examples/END FILL Demos",
-    "screenshots": "design/device-0.7.1/end-fill.png"
+    "midi_export": {
+      "native_export": "Pattern-1-9.mid",
+      "format": 0,
+      "ppq": 960,
+      "note_on_count": 15,
+      "end_beats": 4.0,
+      "sha256": "b0feaf6c0bbcf103f82114b49e76c599e018de1d496c5921eb236aa0425ccac9"
+    }
   },
+  "limits": [
+    "Physical Q-Link rotation not tested in this revision; static routing and proxy integration passed",
+    "No new hardware CPU or latency certification",
+    "Native plugin-preset recall checked; whole-project recall not newly tested",
+    "Owner reported device progress-line stutter with normal audio; redundant host polling removed. Device FPS improvement not quantitatively measured."
+  ],
   "publication": {
-    "release": "crate-dice/v0.7.1",
-    "website": "https://kimswork.app/plugins/crate-dice/",
-    "record": "release-0.7.1.json"
+    "new_release": false,
+    "public_release": "crate-dice/v0.7.1",
+    "site_updated": false,
+    "authorized": true
+  },
+  "ui_poll_benchmark": {
+    "before": {
+      "reads": 245600,
+      "milliseconds": 377.357
+    },
+    "after": {
+      "reads": 245600,
+      "milliseconds": 0.432583
+    },
+    "scope": "Native computer benchmark of unchanged parameter reads, NOT device FPS or audio latency",
+    "speedup": 872.33432659166,
+    "fix": "Pending-notification fast path avoids scanning2456 dirty flags on each unchanged host read; UI-thread callback safety retained"
   }
 }
