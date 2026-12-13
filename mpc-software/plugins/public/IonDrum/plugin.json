@@ -1,0 +1,17 @@
+{
+  "name": "ION DRUM",
+  "manufacturer": "kim",
+  "version": "0.3.4",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "KkLU",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/ion-drum-arm32.so",
+  "file64": "VST/ion-drum-arm64.so",
+  "description": "Original six-operator FM percussion with 16 pads, separate sound and rhythm Dice, and XPM/WAV/MIDI export.",
+  "author": "kim",
+  "url": "https://kimswork.app/plugins/ion-drum/",
+  "license": "MIT"
+}

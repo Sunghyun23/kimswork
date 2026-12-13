@@ -1,0 +1,1 @@
+Space Grotesk (SIL OFL1.1), reused from the repository's pinned original type assets. Static labels are rasterized independently at native pixel size. See source.json and OFL.txt for provenance; the font binary is build-only and is not copied to runtime skins. Dynamic labels use the MPC's built-in font; offline preview approximates these with the build font.

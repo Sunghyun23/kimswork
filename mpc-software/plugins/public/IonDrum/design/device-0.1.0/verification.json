@@ -1,0 +1,46 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-13",
+  "device": {
+    "model": "MPC XL",
+    "os": "3.10.1.12",
+    "drive": "NVMe",
+    "installed_runtime_files": 270,
+    "installed_sha256": "270 runtime files match final local build; actual export compared",
+    "evidence": "design/device-0.1.0",
+    "checks_passed": [
+      "fresh instance opens MAIN",
+      "five pages render",
+      "screen pad selection and proxy readback",
+      "selected operator editing",
+      "PAD and KIT Dice",
+      "macro lock preserves55percent Tone",
+      "Undo restores generated values",
+      "Unlock All refreshes nonselected pad icons",
+      "local kit arrows synchronize native header",
+      "native preset list shows four programs",
+      "native ionqa.xpl save/reload restores FM settings",
+      "actual Remote Screen PCM audio is nonzero and unclipped"
+    ],
+    "physical_pads": "pending owner input",
+    "physical_qlink": "pending owner input",
+    "guide_bounds": "source/layout checked; hardware focus highlight not certified",
+    "cpu": "maximum hardware CPU not benchmarked",
+    "host_project_recall": "native plugin preset checked, full XPJ reopening not checked",
+    "audio": "actual Remote Screen recording, peak -28.17 dBFS; subjective/style approval pending"
+  },
+  "fixes": [
+    "Queue UI readback notifications outside audio callbacks",
+    "Notify all16 canonical pad locks after bulk unlock",
+    "Use unique component IDs across detail pages",
+    "Request native program-header refresh only after explicit local program changes"
+  ],
+  "source_sha256": {
+    "src/IONDRUM.cpp": "0d74af08db7417f404e277f31cdafd1f3ef621df1a2ac6b363ca7e92cb41363b",
+    "src/FMEngine.h": "27afed7df1bd900953761df3d2d48ddcde43af4a9d4248dd371565452b23b7c3"
+  },
+  "public_release": false,
+  "sd_accessed": false,
+  "ssd_modified": false,
+  "qa_user_file": "ionqa.xpl saved through native UI in plugin root; back up before any later upgrade"
+}

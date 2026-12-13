@@ -1,0 +1,7 @@
+{
+  "source": "actual MPC Remote Screen PCM recording",
+  "duration_seconds": 30.914467120181406,
+  "peak_dbfs": -24.023225480244403,
+  "rms_dbfs": -45.933645099334505,
+  "file": "build/device-pattern.wav"
+}

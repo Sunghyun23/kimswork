@@ -1,0 +1,47 @@
+{
+  "version": "0.3.4",
+  "status": "local development; not device tested",
+  "checks": {
+    "material": {
+      "exit": 0,
+      "log": "build/material.log"
+    },
+    "pattern": {
+      "exit": 0,
+      "log": "build/pattern.log"
+    },
+    "engine": {
+      "exit": 0,
+      "log": "build/engine.log"
+    },
+    "notify": {
+      "exit": 0,
+      "log": "build/notify.log"
+    },
+    "ui": {
+      "exit": 0,
+      "log": "build/ui.log"
+    },
+    "export": {
+      "exit": 0,
+      "log": "build/export.log"
+    },
+    "export_xml": {
+      "exit": 0,
+      "log": "build/export_xml.log"
+    },
+    "host128": {
+      "exit": 0,
+      "log": "build/host128.log"
+    },
+    "skin": {
+      "exit": 0,
+      "log": "build/skin.log"
+    }
+  },
+  "hardware": {
+    "tested": false,
+    "cpu": "not measured on MPC",
+    "touch_qlink": "pending"
+  }
+}

@@ -6,6 +6,96 @@ export interface Plugin {
  release: null | { version: string; tag: string; asset: string; preview?: boolean };
 }
 export const plugins: Plugin[] = [
+{
+  "slug": "ion-drum",
+  "name": "ION DRUM",
+  "kind": "instrument",
+  "category": "SIX-OPERATOR FM DRUM SYNTH",
+  "tagline": "Elastic. Metallic. Synthesized.",
+  "summary": "Original 16-pad FM percussion with six operators, independent sound/rhythm Dice and XPM/WAV/MIDI export.",
+  "description": "Synthesize elastic kicks and plastic, rubber, glass and metal percussion, then regenerate individual sounds or the kit while preserving roles and locks.",
+  "developmentVersion": "0.3.4",
+  "image": "ion-drum-fm-device-0.3.0.webp",
+  "imageAlt": "ION DRUM FM routing on MPC XL",
+  "intro": "Six independent operators per pad, selected-pad Q-Link editing and a consistent bottom action row. No sample library is included. The artistic sound target is still under review.",
+  "mapping": [
+    [
+      "A / Character",
+      "Pitch",
+      "Tone",
+      "Shape",
+      "Feedback"
+    ],
+    [
+      "B / Envelope",
+      "Attack",
+      "Decay",
+      "Punch",
+      "Bend"
+    ],
+    [
+      "C / Texture",
+      "Metal",
+      "Noise",
+      "Drive",
+      "Filter"
+    ],
+    [
+      "D / Mix",
+      "Level",
+      "Pan",
+      "Send",
+      "Choke"
+    ]
+  ],
+  "limitations": [
+    "Physical Q-Link rotation, velocity-layer audition and worst-case MPC CPU remain unverified.",
+    "The internal send is a short stereo echo."
+  ],
+  "verifiedDevice": "MPC XL / OS 3.10.1.12: routing and operator editing checked on 0.3.0. Pattern playback and XPM loading checked on 0.2.0. The 0.3.4 package passed desktop verification.",
+  "features": [
+    {
+      "title": "Six operators per pad.",
+      "text": "Edit ratio or fixed frequency, envelopes, feedback, waveform, velocity and phase through eight original acyclic FM algorithms."
+    },
+    {
+      "title": "Roll with a purpose.",
+      "text": "PAD and KIT Dice preserve instrument roles, pad/macro/operator locks and the mix. Undo returns to the previous generated sound."
+    },
+    {
+      "title": "Direct editing.",
+      "text": "Sixteen pads and four Q-Link banks on MAIN, with dedicated FM, ENVELOPE, MOD and FX pages."
+    }
+  ],
+  "changes": [
+    {
+      "title": "Impact percussion",
+      "text": "A15 combines a low body with a separate short metallic FM strike in Glass Room and Elastic."
+    },
+    {
+      "title": "Rhythm without timing jitter",
+      "text": "Sound and rhythm Dice work independently. Pattern timing follows the grid and Swing in playback and export."
+    },
+    {
+      "title": "FM routing and export",
+      "text": "Touch the diagram to select an operator. Export a drum program, pad WAV or MIDI pattern."
+    }
+  ],
+  "manual": "plugins/ion-drum/manual/",
+  "screenshots": [
+    {
+      "image": "ion-drum-fm-device-0.3.0.webp",
+      "alt": "ION DRUM interactive FM routing on MPC XL",
+      "caption": "Actual MPC XL screen · OS 3.10.1.12 · 0.3.0 device build."
+    }
+  ],
+  "release": {
+    "version": "0.3.4",
+    "tag": "ion-drum/v0.3.4",
+    "asset": "ion-drum-0.3.4-mpc.zip",
+    "preview": true
+  }
+},
   {
     "slug": "crate-dice",
     "name": "Crate Dice",

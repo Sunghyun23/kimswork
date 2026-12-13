@@ -48,6 +48,10 @@ Install developer dependencies from `mpc-software/requirements-dev.txt`. Follow 
 
 [Crate Dice](https://kimswork.app/plugins/crate-dice/) is a folder-based 16-pad drum sampler and groove generator by kim. Version0.9.1 public preview adds native MPC project export, named MIDI/WAV saving with folder selection, long one-shot support and Follow Host enabled by default, alongside an independent end-of-cycle fill generator and a separate global BREAK mute lane and excludes loop/BPM-tagged files from randomization and provides independent SOFT/HARD/FOLD pad/master distortion, per-pad normalization/Distortion/Filter/Pan, master FX, full-FX WAV export and processed XPM kits, alongside individual sound/rhythm Dice, locks and touch sequencing. No sample library is bundled. See the [manual](mpc-software/docs/plugins/crate-dice/manual.md) and [verification](mpc-software/plugins/public/CrateDice/validation.json) for actual MPC XL tests and remaining physical-input limits.
 
+## ION DRUM
+
+[ION DRUM](mpc-software/plugins/public/IonDrum/README.md) is a new original six-operator FM percussion instrument by kim. The approved design targets elastic and material-like electronic drums, with per-pad/kit Dice and locks. Version 0.3.4 is a [public preview](https://github.com/Sunghyun23/kimswork/releases/tag/ion-drum/v0.3.4) with independent rhythm Dice and XPM/WAV/MIDI export. See its validation record for desktop and actual device coverage.
+
 ## Products
 
 | Product | Status | Documentation |
